@@ -6,6 +6,12 @@ def read(db):
     return dict(db.execute('SELECT rev,chunk_bytes,delay_ms FROM profile').fetchone())
 
 
+def latest():
+    """Read the currently committed transmission revision in a fresh connection."""
+    with catalog.open_db() as db:
+        return read(db)
+
+
 def replace(settings):
     rev, chunk, delay = [settings.get(field) for field in ('rev', 'chunk_bytes', 'delay_ms')]
     if type(rev) is not int or type(chunk) is not int or not 1024 <= chunk <= 65536 or type(delay) is not int or not 0 <= delay <= 60:

@@ -36,7 +36,18 @@ curl -sS http://127.0.0.1:8095/cape/state
 ```sh
 docker compose run --rm --no-deps client
 docker compose run --rm --no-deps client python -m drill.run --lanes 6 --details
+# r006 三次演示：热调档接管 + 断开释放 + 六路首发（标准输出最后一行为证据 JSON）
+docker compose run --rm --no-deps client python -m drill.r006 --lanes 6
+# 也可走工作流别名：python -m drill.run --workflow r006
 ```
+
+`drill.r006` 依次执行三场演示并在任一断言失败时以非零码退出：
+
+1. **接管提速**：发布约 850,000 字节标定包并完成开双送、补齐、校验；先置慢档（8192 字节/段、30 ms），换线前后各发一个 128 KiB 节奏探针（头部 `X-Cape-Line`/`X-Cape-Profile` 与到达间隔可区分旧线慢节奏和新线快节奏）；设备以原慢档带 `Range: bytes=0-849999` 与精确强 `If-Range` 开始读，收到首个 8 KiB 后才执行换线并提交快档（65536 字节/段、0 ms）。断言完整旧流从首字节起 1.8 秒内结束、字节与源一致、响应仍锁定原线路/代次/范围/ETag，且网关 `transfers` trace 记录旧流中段切换到快档修订；随后用旧修订提交 `PUT /cape/profile`，保留 `409 stale-profile` 证据。
+2. **主动断开**：另开一条 1024 字节/段、60 ms 的慢档旧线流，在换线与设定更新同窗口由客户端关闭套接字；轮询 `/cape/state` 的旧线在途计数必须在数秒内归零（trace 结局为 `aborted:BrokenPipeError`），随后 `finish` 顺利回到独送，不等待残留连接。
+3. **六路首发**：在同一轮运行内调用 `drill.run.scenario(6)` 官方六路全流程，六路首发标记全部成功、`first_errors=0`，并完成两侧卷的独立字节核验。
+
+每场演示另含一次六路并发首发小批次（6/6 回执）。证据 JSON 含全部时间戳、探针到达序列、trace 修订切换、断开释放轨迹、旧修订拒绝响应与六路演练摘要；设置 `CAPE_R006_EVIDENCE=/path/r006-evidence.json` 可额外落盘。
 
 演练须在独送阶段启动，在结束时回到原当前路由与独送阶段。每轮使用新的系列与输入。独立客户端并发发布并回读范围，发布流覆盖开放双送、正反向切流和原地重载。演练安排有意冲突、暂缓复制、证据边界后新写、尝试提前收尾、旧请求继续读取以及两端的独立内容核算。详细结果包含每次首发回执、请求起止与延迟、读取的线路和代次、操作窗口、每侧卷身份与字节核验。客户端使用同一单调钟给并发事件打时间戳，延迟以首次请求为口径。常用检查可用 `--workflow` 选择 `publish`、`retry`、`ranges`、`pair`、`hold`、`inspect`、`switch`、`drain`、`reload` 或 `evidence` 获取该工作流的摘要。
 
