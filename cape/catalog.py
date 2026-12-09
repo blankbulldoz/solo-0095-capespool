@@ -21,6 +21,16 @@ CREATE TABLE IF NOT EXISTS profile(singleton INTEGER PRIMARY KEY CHECK(singleton
     rev INTEGER NOT NULL, chunk_bytes INTEGER NOT NULL, delay_ms INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS event(id INTEGER PRIMARY KEY, event TEXT NOT NULL,
     generation INTEGER NOT NULL, recorded REAL NOT NULL, details TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS handover(
+    manifest_id TEXT PRIMARY KEY, side TEXT NOT NULL, volume TEXT NOT NULL,
+    created_receipt INTEGER NOT NULL, item_count INTEGER NOT NULL,
+    present_count INTEGER NOT NULL, missing_count INTEGER NOT NULL,
+    digest TEXT NOT NULL, recorded REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS handover_item(
+    manifest_id TEXT NOT NULL REFERENCES handover(manifest_id),
+    ordinal INTEGER NOT NULL, family TEXT NOT NULL, edition TEXT NOT NULL,
+    receipt INTEGER NOT NULL, digest TEXT NOT NULL, bytes INTEGER NOT NULL,
+    present INTEGER NOT NULL, PRIMARY KEY(manifest_id, ordinal)) WITHOUT ROWID;
 '''
 
 

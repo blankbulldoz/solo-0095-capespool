@@ -27,4 +27,9 @@ def notify():
 
 
 def wait():
-    command('BLPOP', KEY, 1)
+    # A missing or quiet bell is a wake-timeout path, not a delivery failure:
+    # the catalog remains the authority and the caller recomputes its backlog.
+    try:
+        command('BLPOP', KEY, 1)
+    except OSError:
+        pass

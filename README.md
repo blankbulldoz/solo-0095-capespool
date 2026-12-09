@@ -31,6 +31,28 @@ curl -sS http://127.0.0.1:8095/cape/state
 
 在网页开通双送，待复制落地后校验候选。操作也可通过 `POST /cape/operation/{pair|pause|resume|inspect|switch|finish}` 执行，正文为 `{"generation": 当前线路代次}`。`inspect` 的 `checked` 以去重后的字节对象计数，`edge` 是纳入读证据的最后回执。暂停后可验证候选缺失和超出校验边界的积压。换线后新请求改走新侧，旧线在途数归零且补齐后才能结束收尾。`PUT /cape/profile` 接收 `rev,chunk_bytes,delay_ms`，影响后续请求。状态与操作返回的机读 `reason` 可纳入证据。
 
+## 冻结交付清单与离线核对
+
+值守人员按一张固定版本清单从指定存储卷取走标定包，接收方断网后仍能核对每个版本的内容与来源卷。同一份清单可分别冻结到连续布局（`headland`）和分片布局（`channel`），清单内版本与字节不会随之后的路由漂移。
+
+```sh
+# 冻结清单：side 为 headland 或 channel，editions 是固定的系列/版号列表
+curl -sS -X POST http://127.0.0.1:8095/cape/manifest \
+  -H 'Content-Type: application/json' \
+  -d '{"side":"channel","editions":[{"family":"mast","edition":"v1"}]}'
+# 取走自描述离线包（tar，含 manifest.json、objects/<摘要> 与 *.missing 缺项标记）
+curl -sS http://127.0.0.1:8095/cape/bundle/<manifest_id> -o handover.tar
+# 断网重取时核对每个版本的已核收、原缺项与源卷更换状态
+curl -sS http://127.0.0.1:8095/cape/manifest/status/<manifest_id>
+# 按冻结卷逐件重取（支持 begin/end 区间），断线后可只补取未完成的单件
+curl -sS 'http://127.0.0.1:8095/cape/manifest/<manifest_id>/object/<摘要>?begin=0&end=1024'
+```
+
+- `POST /cape/manifest` 对目标卷做真实读取后冻结，返回的 `manifest_id` 由规范版本列表、`side` 与冻结时的卷身份共同决定；相同清单重复冻结得到同一 id。`present`/`missing_count` 如实反映目标卷缺项，另一侧或目录里已有对应字节也不会掩盖缺项。
+- 离线包内 `manifest.json` 记录每个版本的摘要、大小、序号与冻结来源卷；缺项只写 `objects/<摘要>.missing` 标记而不伪造字节。离线核对重算每件摘要即可定位单件损坏，并可重算 `manifest_id` 发现被篡改的清单本身。
+- `GET /cape/manifest/status/<id>` 区分 `verified`（冻结时已核收）、`recovered`（原缺项后补齐）、`missing`（仍缺）、`corrupt`（字节与摘要不符）和 `volume-changed`（源卷已更换）；冻结卷被替换后逐件重取返回 409 `manifest-volume-changed`。
+- `GET /cape/manifest/<id>/object/<摘要>` 固定从冻结时的卷读取，并回 `X-Cape-Line`、`X-Cape-Volume` 与强 `ETag`；清单外摘要返回 404，冻结缺项返回 409，非法区间返回带总长的 416。
+
 ## 独立容器演练
 
 ```sh

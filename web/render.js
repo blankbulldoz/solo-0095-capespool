@@ -1,4 +1,4 @@
-export const opLabels = {pair:'开通双送',pause:'暂缓复制',resume:'恢复复制',inspect:'校验候选',switch:'换线',finish:'结束收尾',profile:'更新传输设置',inspection:'校验候选','new-volume':'发现新卷'};
+export const opLabels = {pair:'开通双送',pause:'暂缓复制',resume:'恢复复制',inspect:'校验候选',switch:'换线',finish:'结束收尾',profile:'更新传输设置',inspection:'校验候选','new-volume':'发现新卷',manifest:'冻结交付清单'};
 const sideNames = {headland:'岬侧',channel:'航道侧'};
 const phaseNames = {solo:'独送',paired:'双送',draining:'收尾'};
 const $ = id => document.getElementById(id);

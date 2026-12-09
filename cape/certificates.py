@@ -1,5 +1,14 @@
 import json
-from itertools import batched
+
+try:
+    from itertools import batched
+except ImportError:  # Python < 3.12 local verification fallback
+    from itertools import islice
+
+    def batched(iterable, size):
+        iterator = iter(iterable)
+        while batch := tuple(islice(iterator, size)):
+            yield batch
 
 from cape import catalog, depotclient, journal, publications, route
 from cape.failures import Rejected

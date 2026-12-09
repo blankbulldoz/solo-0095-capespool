@@ -1,13 +1,28 @@
 import json
-from itertools import batched
+import os
+
+try:
+    from itertools import batched
+except ImportError:  # Python < 3.12 local verification fallback
+    from itertools import islice
+
+    def batched(iterable, size):
+        iterator = iter(iterable)
+        while batch := tuple(islice(iterator, size)):
+            yield batch
 
 from drill.client import json_call, require
+
+DEPOT_ORIGINS = {
+    'headland': os.environ.get('CAPE_HEADLAND', 'http://headland:8080'),
+    'channel': os.environ.get('CAPE_CHANNEL', 'http://channel:8080'),
+}
 
 
 def inventories(expected):
     reports = {}
     for side in ('headland', 'channel'):
-        endpoint = f'http://{side}:8080'
+        endpoint = DEPOT_ORIGINS[side]
         _, result, _ = json_call('/inventory', origin=endpoint)
         rows = {entry['digest']:entry for entry in result['objects']}
         require(expected.keys() <= rows.keys(), f'{side} inventory missing confirmed bytes')

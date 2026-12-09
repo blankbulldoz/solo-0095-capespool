@@ -67,6 +67,26 @@ class Handler(BaseHTTPRequestHandler):
         self.start(status, len(raw), content_type, headers)
         self.wfile.write(raw)
 
+    def stream(self, status, size, content_type, producer, headers=None):
+        self.send_response(status)
+        self.send_header('Content-Type', content_type)
+        if size is not None:
+            self.send_header('Content-Length', str(size))
+        else:
+            self.send_header('Transfer-Encoding', 'chunked')
+        for name, value in (headers or {}).items():
+            self.send_header(name, str(value))
+        self.end_headers()
+        for chunk in producer:
+            if size is None:
+                self.wfile.write(f'{len(chunk):x}\r\n'.encode())
+                self.wfile.write(chunk)
+                self.wfile.write(b'\r\n')
+            else:
+                self.wfile.write(chunk)
+        if size is None:
+            self.wfile.write(b'0\r\n\r\n')
+
     def json(self, status, value, headers=None):
         self.send(status, json.dumps(value, ensure_ascii=False).encode(), 'application/json', headers)
 
