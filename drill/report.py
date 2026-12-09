@@ -13,6 +13,11 @@ def summarize(name, result):
         'drain': lambda: {'refused_when_busy':result['finish_while_streaming_refused'],'completed_bytes':result['long_bytes_verified']},
         'reload': lambda: {'overlap_ms':result['reload_crossing_ms'],'new_profile':result['range_switched']['profile']},
         'evidence': lambda: {'sides':result['volumes'],'distinct_receipts':result['distinct_receipts']},
+        'subscribe': lambda: {key:result[key] for key in ('first_ok','first_errors','lanes','history_not_replayed',
+            'replay_not_announced','subscriber_sets_agree','subscriber_order_agree','resume_from_processed',
+            'resync_boundary','line_reports','versions_announced','p99_ms')},
     }
     require(result['first_errors'] == 0, 'foreground publication failed')
+    if name == 'subscribe':
+        require(result['p99_ms'] <= 500, f"feed-to-visible p99 {result['p99_ms']} exceeded 500 ms")
     return {'workflow':name} | reports[name]()

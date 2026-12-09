@@ -70,6 +70,12 @@
       "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow evidence",
       "expected": "两侧对象内容相同且每侧实际落地一次",
       "evidence": "真实多容器演练工作流的可观察摘要"
+    },
+    {
+      "workflow_id": "subscribe",
+      "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow subscribe",
+      "expected": "两个订阅者同序见到本系列新版本与生效线路变化，重连可接续，超时重投不当作新发",
+      "evidence": "真实多容器演练工作流的可观察摘要"
     }
   ]
 }

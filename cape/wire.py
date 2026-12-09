@@ -1,7 +1,7 @@
 import json
 import socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from cape.failures import Rejected
 
@@ -19,6 +19,10 @@ class Handler(BaseHTTPRequestHandler):
     @property
     def path_parts(self):
         return urlsplit(self.path).path.strip('/').split('/')
+
+    @property
+    def query(self):
+        return parse_qs(urlsplit(self.path).query)
 
     def setup(self):
         super().setup()

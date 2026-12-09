@@ -1,4 +1,4 @@
-from cape import blobkey, catalog, depotclient, landings, route
+from cape import blobkey, catalog, depotclient, feed, landings, route
 from cape.failures import Rejected
 
 
@@ -20,8 +20,11 @@ def publish(family, edition, ticket, raw):
         receipt = db.execute('''INSERT INTO publication(family,edition,digest,bytes,ticket)
             VALUES(?,?,?,?,?) RETURNING receipt''', (family, edition, key, len(raw), ticket)).fetchone()[0]
         landings.confirm(db, state.active, state.active_volume, key)
-        return True, {'receipt': receipt, 'family': family, 'edition': edition,
-                      'digest': key, 'bytes': len(raw), 'ticket': ticket}
+        result = {'receipt': receipt, 'family': family, 'edition': edition,
+                  'digest': key, 'bytes': len(raw), 'ticket': ticket}
+        feed.announce(db, state, result)
+        feed.compact(db)
+        return True, result
 
 
 def resolve(db, locator):

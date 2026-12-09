@@ -10,7 +10,8 @@
       "paths": [
         "cape/gateway.py",
         "cape/wire.py",
-        "cape/assets.py"
+        "cape/assets.py",
+        "cape/feed.py"
       ]
     },
     {
@@ -32,7 +33,8 @@
       "consumers": "向下载与候选校验交付版本和真实的字节身份",
       "paths": [
         "cape/publications.py",
-        "cape/blobkey.py"
+        "cape/blobkey.py",
+        "cape/feed.py"
       ]
     },
     {
@@ -114,7 +116,17 @@
         "drill/client.py",
         "drill/evidence.py",
         "drill/overlap.py",
-        "drill/report.py"
+        "drill/report.py",
+        "drill/subscribe.py"
+      ]
+    },
+    {
+      "id": "subscription",
+      "name": "设备订阅",
+      "responsibility": "记录可领取版本与线路生效位置，供断线设备接续或重同步",
+      "consumers": "由网关交付给现场设备，与发布、换线共用目录提交顺序",
+      "paths": [
+        "cape/feed.py"
       ]
     }
   ],
@@ -301,6 +313,28 @@
       "success": "两侧对象内容相同且每侧实际落地一次",
       "failure": "证据发现缺项、身份变化或字节差异即失败",
       "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow evidence"
+    },
+    {
+      "id": "subscribe",
+      "name": "设备订阅",
+      "entry": "GET /cape/feed?cursor={位置}",
+      "module_ids": [
+        "http",
+        "subscription",
+        "publication",
+        "handoff",
+        "catalog",
+        "download",
+        "drill"
+      ],
+      "steps": [
+        "发布与换线在同一提交里追加一条带线路快照的位置",
+        "设备按位置增量读取并跳过尚未在该线路落地的版本",
+        "位置已不可续时返回可辨认的重同步边界"
+      ],
+      "success": "两个订阅者拿到同一顺序的本系列新版本与生效线路变化，重连可接续",
+      "failure": "位置被保留裁剪或纪元不符时明确要求重同步，不静默跳缺口",
+      "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow subscribe"
     }
   ],
   "complexity": {
@@ -314,7 +348,8 @@
       "resource_lifecycle",
       "snapshot_consistency",
       "state_machine",
-      "versioning_audit"
+      "versioning_audit",
+      "resumable_stream"
     ]
   }
 }

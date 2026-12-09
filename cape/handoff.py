@@ -1,6 +1,4 @@
-from dataclasses import asdict
-
-from cape import catalog, certificates, depotclient, journal, landings, leases, route
+from cape import catalog, certificates, depotclient, feed, journal, landings, leases, route
 from cape.config import opposite
 from cape.failures import Rejected
 
@@ -45,6 +43,12 @@ ACTIONS = {'pair': (('solo',), start), 'switch': (('paired',), switch),
            'resume': (('paired', 'draining'), resume)}
 
 
+def public(state):
+    return {'phase': state.phase, 'active': state.active, 'active_volume': state.active_volume,
+            'other': state.other, 'other_volume': state.other_volume, 'generation': state.generation,
+            'paused': state.paused, 'clearance': state.clearance}
+
+
 def execute(action, expected):
     if action not in ACTIONS:
         raise Rejected(404, 'operation-missing')
@@ -56,4 +60,7 @@ def execute(action, expected):
         now = route.current(db)
         journal.event(db, action, now.generation, from_side=before.active, to_side=now.active,
                       phase=now.phase, other=now.other, volume=now.other_volume)
-        return asdict(now)
+        result = public(now)
+        if action in feed.CONTROL:
+            result['position'] = feed.control(db, now, action)
+        return result
