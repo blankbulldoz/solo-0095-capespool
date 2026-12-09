@@ -21,12 +21,20 @@ def adopt(state):
 def work():
     with catalog.open_db() as db:
         state = route.current(db)
-    if state.phase == 'solo' or state.paused or not adopt(state):
+    if state.phase == 'solo':
+        return 0
+    # Volume adoption must keep working while replication itself is held:
+    # a swapped candidate invalidates standing evidence even when paused.
+    if not adopt(state):
         return 0
     with catalog.open_db() as db:
         state = route.current(db)
-        if state.phase == 'solo' or state.paused:
+        live_volume = depotclient.identity(state.other)
+        if live_volume != state.other_volume:
             return 0
+    if state.paused:
+        return 0
+    with catalog.open_db() as db:
         keys = landings.missing(db, state.other, state.other_volume, 32)
     delivered = []
     for key in keys:
@@ -54,4 +62,8 @@ if __name__ == '__main__':
                 bell.wait()
         except (Rejected, OSError) as error:
             print(f'replication retry: {error}', flush=True)
-            time.sleep(0.25)
+            # Do not spin when the bell itself is unavailable.
+            try:
+                bell.wait()
+            except OSError:
+                time.sleep(0.5)

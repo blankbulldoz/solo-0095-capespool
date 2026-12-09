@@ -2,6 +2,16 @@ def confirm(db, side, volume, key):
     db.execute('INSERT OR IGNORE INTO landing VALUES (?, ?, ?)', (side, volume, key))
 
 
+def forget(db, side, volume, keys):
+    """Retire landing facts after candidate bytes were removed out of band."""
+    removed = 0
+    for key in keys:
+        removed += db.execute(
+            'DELETE FROM landing WHERE side=? AND volume=? AND digest=?',
+            (side, volume, key)).rowcount
+    return removed
+
+
 def missing(db, side, volume, limit=None):
     query = '''SELECT b.digest FROM blob b WHERE NOT EXISTS
         (SELECT 1 FROM landing l WHERE l.side=? AND l.volume=? AND l.digest=b.digest)'''

@@ -1,9 +1,10 @@
 import json
+import os
 import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-ORIGIN = 'http://switchboard:8080'
+ORIGIN = os.environ.get('CAPE_DRILL_ORIGIN', 'http://switchboard:8080')
 
 
 def call(path, method='GET', raw=None, headers=None, codes=(200,), origin=ORIGIN):
@@ -30,10 +31,13 @@ def state():
     return json_call('/cape/state')[1]
 
 
-def operation(name, generation=None, codes=(200,)):
+def operation(name, generation=None, codes=(200,), edge=None):
     if generation is None:
         generation = state()['route']['generation']
-    return json_call(f'/cape/operation/{name}', 'POST', {'generation': generation}, codes)[1]
+    payload = {'generation': generation}
+    if edge is not None:
+        payload['edge'] = edge
+    return json_call(f'/cape/operation/{name}', 'POST', payload, codes)[1]
 
 
 def settings(chunk, delay):

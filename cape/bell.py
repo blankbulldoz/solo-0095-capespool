@@ -1,5 +1,6 @@
 import socket
 
+from cape import config
 from cape.config import BELL
 
 KEY = 'cape:replica-wake'
@@ -10,7 +11,7 @@ def command(*args):
     for arg in args:
         raw = str(arg).encode()
         packet += f'${len(raw)}\r\n'.encode() + raw + b'\r\n'
-    with socket.create_connection((BELL, 6379), timeout=2) as conn:
+    with socket.create_connection((BELL, config.BELL_PORT), timeout=2) as conn:
         conn.sendall(packet)
         with conn.makefile('rb') as stream:
             header = stream.readline()

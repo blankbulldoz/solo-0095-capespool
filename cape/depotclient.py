@@ -31,3 +31,16 @@ def read(side, volume, key, begin, end):
 
 def proof(side, keys):
     return json.loads(request(side, '/proof', 'POST', json.dumps({'keys': keys}).encode())[1])
+
+
+def evict(side, keys):
+    return json.loads(request(side, '/control/evict', 'POST',
+                              json.dumps({'keys': keys}).encode())[1])
+
+
+def reset_volume(side):
+    return json.loads(request(side, '/control/reset-volume', 'POST', b'')[1])
+
+
+def metrics(side):
+    return json.loads(request(side, '/metrics')[1])

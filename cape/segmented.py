@@ -2,6 +2,7 @@ WIDTH = 4096
 SCHEMA = '''CREATE TABLE IF NOT EXISTS segment(
     digest TEXT NOT NULL, ordinal INTEGER NOT NULL, data BLOB NOT NULL,
     PRIMARY KEY(digest, ordinal)) WITHOUT ROWID;'''
+TABLES = ('segment',)
 
 
 def insert(db, key, raw):
@@ -18,3 +19,7 @@ def read(db, key, begin, end):
     contents = b''.join(row[0] for row in rows)
     base = first * WIDTH
     return contents[begin - base:end - base]
+
+
+def delete(db, key):
+    db.execute('DELETE FROM segment WHERE digest=?', (key,))

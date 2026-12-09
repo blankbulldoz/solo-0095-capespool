@@ -1,13 +1,19 @@
 import json
-from itertools import batched
+import os
 
+from cape.compat import batched
 from drill.client import json_call, require
+
+DEPOT_URLS = {
+    'headland': os.environ.get('CAPE_DRILL_HEADLAND', 'http://headland:8080'),
+    'channel': os.environ.get('CAPE_DRILL_CHANNEL', 'http://channel:8080'),
+}
 
 
 def inventories(expected):
     reports = {}
     for side in ('headland', 'channel'):
-        endpoint = f'http://{side}:8080'
+        endpoint = DEPOT_URLS[side]
         _, result, _ = json_call('/inventory', origin=endpoint)
         rows = {entry['digest']:entry for entry in result['objects']}
         require(expected.keys() <= rows.keys(), f'{side} inventory missing confirmed bytes')

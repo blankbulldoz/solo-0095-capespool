@@ -27,7 +27,7 @@ export function render(state, busy){
   $('generation').textContent = `线路代次 ${route.generation}`;
   $('phase').textContent = phaseNames[route.phase];
   $('lanes').replaceChildren(card('headland', state),card('channel', state));
-  $('certificate').textContent = certificate ? `回执边界 ${certificate.edge} · 检查 ${certificate.checked} 项 · ${certificate.clear ? '校验通过' : `缺 ${certificate.missing.length} 项，内容不符 ${certificate.mismatch.length} 项`}` : '尚无交接校验';
+  $('certificate').textContent = certificate ? `回执边界 ${certificate.edge} · 检查 ${certificate.checked} 项 · 实读 ${certificate.verified_bytes.toLocaleString('zh-CN')} 字节（本次 ${certificate.read_bytes.toLocaleString('zh-CN')} · 沿用 ${certificate.reused ?? 0} · 第 ${certificate.attempts ?? 1} 次）· ${certificate.clear ? '校验通过' : `缺 ${certificate.missing.length} 项，内容不符 ${certificate.mismatch.length} 项`}` : '尚无交接校验';
   const enabled = {pair:route.phase==='solo', pause:route.other&&!route.paused, resume:route.other&&route.paused,
     inspect:route.phase==='paired', switch:route.phase==='paired'&&certificate?.clear&&!state.backlog,
     finish:route.phase==='draining'&&!state.active_downloads[route.other]&&!state.backlog};

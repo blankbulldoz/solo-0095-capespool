@@ -31,13 +31,20 @@ curl -sS http://127.0.0.1:8095/cape/state
 
 在网页开通双送，待复制落地后校验候选。操作也可通过 `POST /cape/operation/{pair|pause|resume|inspect|switch|finish}` 执行，正文为 `{"generation": 当前线路代次}`。`inspect` 的 `checked` 以去重后的字节对象计数，`edge` 是纳入读证据的最后回执。暂停后可验证候选缺失和超出校验边界的积压。换线后新请求改走新侧，旧线在途数归零且补齐后才能结束收尾。`PUT /cape/profile` 接收 `rev,chunk_bytes,delay_ms`，影响后续请求。状态与操作返回的机读 `reason` 可纳入证据。
 
+### 可续的候选核验
+
+`inspect` 正文可带 `edge` 以显式冻结证据边界；省略时沿用上一份证据的边界，否则快照为当前最大回执。每份证据通过 `parent` 链接到上一次核验，并记录 `passed`（已实读通过的摘要）、`reused`（本次直接沿用的通过项）、`rechecked`（本次实际重读的对象数）、`read_bytes`（本次从候选对象实读的逻辑字节总量，操作系统缓存命中同样计入）和 `attempts`。同代次、同候选卷、同一边界的复核只重读上一轮的 `missing`/`mismatch`，已通过项不再重复读取；候选卷身份或边界变化时旧通过项一律不得沿用。`POST /proof` 在返回逐条事实的同时给出本批 `read_bytes`，配送端 `GET /metrics` 提供独立累计口径以便交叉核对。带外丢失候选字节后，可调用 `POST /cape/control/loss`（正文 `{"side","keys"}`）退役对应落地事实并作废当前证据，分发进程随后按目录副本补齐。
+
 ## 独立容器演练
 
 ```sh
 docker compose run --rm --no-deps client
 docker compose run --rm --no-deps client python -m drill.run --lanes 6 --details
+docker compose run --rm --no-deps client python -m drill.reinspect --lanes 6
 ```
 
 演练须在独送阶段启动，在结束时回到原当前路由与独送阶段。每轮使用新的系列与输入。独立客户端并发发布并回读范围，发布流覆盖开放双送、正反向切流和原地重载。演练安排有意冲突、暂缓复制、证据边界后新写、尝试提前收尾、旧请求继续读取以及两端的独立内容核算。详细结果包含每次首发回执、请求起止与延迟、读取的线路和代次、操作窗口、每侧卷身份与字节核验。客户端使用同一单调钟给并发事件打时间戳，延迟以首次请求为口径。常用检查可用 `--workflow` 选择 `publish`、`retry`、`ranges`、`pair`、`hold`、`inspect`、`switch`、`drain`、`reload` 或 `evidence` 获取该工作流的摘要。
+
+`drill.reinspect` 专门验证可续核验：32 份独立 32 KiB 内容加 4 份引用相同字节的别名，冻结边界后令其中 2 份在候选卷不可取得并发起首次核验，再在原候选卷补齐后用同一卷、同一边界复核。首次与复核各自从发出 `inspect` 到结果返回独立计量候选对象实读逻辑字节；复核只重读 2 个缺口（64 KiB），不超过 96 KiB 预算。随后换入空卷确认旧通过项全部作废、边界后首发不被旧证据覆盖，并在有效证据下完成换线，期间六路首发持续成功。
 
 独立自动化测试套件延后。上述演练和检查均从真实运行入口执行。

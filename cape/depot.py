@@ -17,12 +17,24 @@ class DepotHandler(Handler):
             self.json(200, depot.identity)
         elif method == 'GET' and path == ['inventory']:
             self.json(200, {'identity': depot.identity, 'objects': depot.inventory()})
+        elif method == 'GET' and path == ['metrics']:
+            self.json(200, depot.metrics())
         elif method == 'POST' and path == ['proof']:
             keys = self.read_json().get('keys')
             if not isinstance(keys, list) or len(keys) > 64:
                 raise Rejected(400, 'invalid-proof-batch')
-            facts = depot.proof([blobkey.key(key) for key in keys])
-            self.json(200, {'identity': depot.identity, 'facts': facts})
+            clean = [blobkey.key(key) for key in keys]
+            facts, read_bytes = depot.proof(clean)
+            self.json(200, {'identity': depot.identity, 'facts': facts, 'read_bytes': read_bytes})
+        elif method == 'POST' and path == ['control', 'evict']:
+            keys = self.read_json().get('keys')
+            if not isinstance(keys, list) or not keys or len(keys) > 128:
+                raise Rejected(400, 'invalid-eviction')
+            removed = depot.evict([blobkey.key(key) for key in keys])
+            self.json(200, {'identity': depot.identity, 'removed': removed})
+        elif method == 'POST' and path == ['control', 'reset-volume']:
+            identity = depot.reset_volume()
+            self.json(200, {'identity': identity, 'objects': []})
         elif len(path) == 2 and path[0] == 'object' and method in {'PUT', 'GET'}:
             key = blobkey.key(path[1])
             if method == 'PUT':
@@ -42,6 +54,7 @@ class DepotHandler(Handler):
 
 
 if __name__ == '__main__':
-    with Server(('0.0.0.0', 8080), DepotHandler) as server:
+    port = int(os.environ.get('CAPE_PORT', '8080'))
+    with Server(('0.0.0.0', port), DepotHandler) as server:
         server.depot = Depot(STATE / 'payload.sqlite', os.environ['CAPE_LAYOUT'])
         server.serve_forever()
