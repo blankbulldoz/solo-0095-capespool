@@ -1,0 +1,320 @@
+{
+  "name": "CapeSpool",
+  "project_shape": "fullstack",
+  "modules": [
+    {
+      "id": "http",
+      "name": "网关",
+      "responsibility": "处理公开协议、请求体和响应边界",
+      "consumers": "依赖发布、范围、运行控制和静态资源",
+      "paths": [
+        "cape/gateway.py",
+        "cape/wire.py",
+        "cape/assets.py"
+      ]
+    },
+    {
+      "id": "catalog",
+      "name": "目录",
+      "responsibility": "保存源字节、回执、代次及副本事实",
+      "consumers": "由发布、分发、换线和状态共同读取",
+      "paths": [
+        "cape/catalog.py",
+        "cape/sqliteio.py",
+        "cape/landings.py",
+        "cape/journal.py"
+      ]
+    },
+    {
+      "id": "publication",
+      "name": "发布",
+      "responsibility": "在当前线路落地后分配目录回执并固定版本身份",
+      "consumers": "向下载与候选校验交付版本和真实的字节身份",
+      "paths": [
+        "cape/publications.py",
+        "cape/blobkey.py"
+      ]
+    },
+    {
+      "id": "depot",
+      "name": "字节存储",
+      "responsibility": "保存卷身份和独立字节布局，验证对象内容",
+      "consumers": "接收首发和补齐请求，提供独立实读",
+      "paths": [
+        "cape/depot.py",
+        "cape/depotdb.py",
+        "cape/contiguous.py",
+        "cape/segmented.py",
+        "cape/depotclient.py"
+      ]
+    },
+    {
+      "id": "download",
+      "name": "下载",
+      "responsibility": "解释范围和强验证头，分段交付",
+      "consumers": "使用封存的线路、身份及传输设置",
+      "paths": [
+        "cape/transfer.py",
+        "cape/span.py",
+        "cape/leases.py"
+      ]
+    },
+    {
+      "id": "ferry",
+      "name": "分发",
+      "responsibility": "用消息唤醒并根据目录缺口同步字节",
+      "consumers": "按候选卷确认实际落地并发现卷变化",
+      "paths": [
+        "cape/ferry.py",
+        "cape/bell.py"
+      ]
+    },
+    {
+      "id": "handoff",
+      "name": "交接",
+      "responsibility": "管理阶段、代次及候选校验",
+      "consumers": "依赖实读、副本落地与在途下载以授权拓扑变化",
+      "paths": [
+        "cape/route.py",
+        "cape/handoff.py",
+        "cape/certificates.py"
+      ]
+    },
+    {
+      "id": "runtime",
+      "name": "传输设定",
+      "responsibility": "比较修订并更新后续下载的设定",
+      "consumers": "下载固定设置，状态界面观测修订",
+      "paths": [
+        "cape/profile.py",
+        "cape/status.py"
+      ]
+    },
+    {
+      "id": "console",
+      "name": "操作台",
+      "responsibility": "提交交接操作、发布版本并呈现实际响应",
+      "consumers": "使用网关机读状态和拒绝原因",
+      "paths": [
+        "web/index.html",
+        "web/console.js",
+        "web/render.js",
+        "web/actions.js"
+      ]
+    },
+    {
+      "id": "drill",
+      "name": "现场演练客户端",
+      "responsibility": "独立发出并发请求并直接核对两端",
+      "consumers": "记录写入、控制和设备下载的时间边界",
+      "paths": [
+        "drill/run.py",
+        "drill/input.py",
+        "drill/traffic.py",
+        "drill/client.py",
+        "drill/evidence.py",
+        "drill/overlap.py",
+        "drill/report.py"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "publish",
+      "name": "发布",
+      "entry": "PUT /cape/edition/{family}/{edition}",
+      "module_ids": [
+        "http",
+        "publication",
+        "depot",
+        "catalog"
+      ],
+      "steps": [
+        "以字节摘要落地当前线路",
+        "在事务提交目录并返回 201"
+      ],
+      "success": "同摘要同版本的首发回执可立即读",
+      "failure": "不能创建超出范围的标识或载荷",
+      "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow publish"
+    },
+    {
+      "id": "retry",
+      "name": "重投",
+      "entry": "PUT /cape/edition/{family}/{edition}",
+      "module_ids": [
+        "http",
+        "publication",
+        "catalog"
+      ],
+      "steps": [
+        "从令牌定位既有回执",
+        "判断输入与原回执绑定是否一致"
+      ],
+      "success": "同输入返回原号",
+      "failure": "不同输入或同版号占用返回 409",
+      "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow retry"
+    },
+    {
+      "id": "ranges",
+      "name": "范围读取",
+      "entry": "GET /cape/edition/{family}/{edition}",
+      "module_ids": [
+        "http",
+        "publication",
+        "depot",
+        "download"
+      ],
+      "steps": [
+        "用强验证头和总大小选择字节区间",
+        "从固定线路按范围取字节"
+      ],
+      "success": "206、后缀、ETag 及整包降级与源一致",
+      "failure": "范围不相交返回带总长的 416",
+      "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow ranges"
+    },
+    {
+      "id": "pair",
+      "name": "开双送",
+      "entry": "POST /cape/operation/pair",
+      "module_ids": [
+        "http",
+        "handoff",
+        "ferry",
+        "catalog",
+        "depot"
+      ],
+      "steps": [
+        "确认候选卷并开启新代次",
+        "分发进程补齐目录对象"
+      ],
+      "success": "历史与后续发布均在候选侧落地",
+      "failure": "已在交接时拒绝发起新交接",
+      "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow pair"
+    },
+    {
+      "id": "hold",
+      "name": "暂缓及恢复复制",
+      "entry": "POST /cape/operation/{pause|resume}",
+      "module_ids": [
+        "http",
+        "ferry",
+        "handoff",
+        "depot"
+      ],
+      "steps": [
+        "暂缓复制，活动线仍接收",
+        "恢复后重新发现缺口"
+      ],
+      "success": "目标侧稍后到达字节补齐",
+      "failure": "暂停时新增内容缺失，换线应拒绝",
+      "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow hold"
+    },
+    {
+      "id": "inspect",
+      "name": "校验候选",
+      "entry": "POST /cape/operation/inspect",
+      "module_ids": [
+        "http",
+        "handoff",
+        "depot",
+        "catalog",
+        "publication"
+      ],
+      "steps": [
+        "抓取目录边界",
+        "读取候选卷的实际字节并登记结果"
+      ],
+      "success": "同卷、同代次证据可用于换线",
+      "failure": "缺失及不匹配能独立观察",
+      "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow inspect"
+    },
+    {
+      "id": "switch",
+      "name": "线路接替",
+      "entry": "POST /cape/operation/switch",
+      "module_ids": [
+        "http",
+        "handoff",
+        "catalog",
+        "download",
+        "depot"
+      ],
+      "steps": [
+        "验证证据和落地余额",
+        "更新活动侧并观察新下载"
+      ],
+      "success": "新请求走新线，反向再次校验后归还",
+      "failure": "候选滞后或代次过期返回 409",
+      "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow switch"
+    },
+    {
+      "id": "drain",
+      "name": "收尾旧线",
+      "entry": "POST /cape/operation/finish",
+      "module_ids": [
+        "http",
+        "handoff",
+        "download",
+        "ferry"
+      ],
+      "steps": [
+        "检查旧线的在途请求",
+        "检查旧线余下待复制内容"
+      ],
+      "success": "旧下载正确完成后回独送",
+      "failure": "未结清时拒绝结束",
+      "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow drain"
+    },
+    {
+      "id": "reload",
+      "name": "传输热重载",
+      "entry": "PUT /cape/profile",
+      "module_ids": [
+        "http",
+        "runtime",
+        "download",
+        "catalog"
+      ],
+      "steps": [
+        "比较配置修订并提交",
+        "旧流留在接单设定，新流采新设定"
+      ],
+      "success": "长下载、首发和热重载重合",
+      "failure": "错误设定或旧修订被拒",
+      "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow reload"
+    },
+    {
+      "id": "evidence",
+      "name": "独立卷核验",
+      "entry": "GET /cape/state 与两个内部传输端 /proof",
+      "module_ids": [
+        "http",
+        "runtime",
+        "depot",
+        "catalog",
+        "drill"
+      ],
+      "steps": [
+        "从独立容器核对客户端回执和目录动作",
+        "直接从两个卷读取并比较摘要与大小"
+      ],
+      "success": "两侧对象内容相同且每侧实际落地一次",
+      "failure": "证据发现缺项、身份变化或字节差异即失败",
+      "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow evidence"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "atomic_commit",
+      "concurrency",
+      "export_freeze",
+      "idempotency",
+      "recovery_rollback",
+      "replica_progress",
+      "resource_lifecycle",
+      "snapshot_consistency",
+      "state_machine",
+      "versioning_audit"
+    ]
+  }
+}

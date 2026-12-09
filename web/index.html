@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>岬递 · 配送交接</title>
+  <link rel="stylesheet" href="/console.css">
+  <script type="module" src="/console.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wordmark"><span aria-hidden="true" class="signal"></span> 岬递 <span class="roman">CAPESPOOL</span></div><span id="connection" class="connection">正在连接</span></header>
+  <main>
+    <header class="heading"><div><h1>配送交接</h1><p>台站标定包的发布、换线与在途传输</p></div><span id="generation" class="generation">线路代次 —</span></header>
+    <div class="desk">
+      <section class="routes" aria-label="当前配送线路">
+        <div class="section-top"><h2>线路状态</h2><span id="phase" class="phase">等待状态</span></div>
+        <div id="lanes" class="lanes"></div>
+        <div id="certificate" class="certificate">尚无交接校验</div>
+        <div class="toolbar" id="operations">
+          <button data-op="pair">开通双送</button><button data-op="pause">暂缓复制</button><button data-op="resume">恢复复制</button><button data-op="inspect">校验候选</button><button data-op="switch">换线</button><button data-op="finish">结束收尾</button>
+        </div>
+      </section>
+      <aside class="controls">
+        <section><h2>发布标定包</h2>
+          <form id="publish"><div class="fields"><label>系列<input name="family" required value="mast"></label><label>版号<input name="edition" required placeholder="示例 v1"></label></div>
+          <label>标定文件<input name="file" type="file" required></label><button class="primary">发布版本</button></form>
+        </section>
+        <section><h2>传输设置 <small id="profile-rev"></small></h2>
+          <form id="profile"><div class="fields"><label>分段字节数<input name="chunk_bytes" type="number" min="1024" max="65536" required></label><label>段间隔（毫秒）<input name="delay_ms" type="number" min="0" max="60" required></label></div><button>在线应用</button></form>
+        </section>
+      </aside>
+    </div>
+    <p id="notice" role="status" class="notice" hidden></p>
+    <div class="details">
+      <section><div class="section-top"><h2>近期版本</h2><span id="receipt-limit"></span></div><div class="scroll"><table><thead><tr><th>回执</th><th>系列 / 版号</th><th>大小</th><th>文件</th></tr></thead><tbody id="editions"></tbody></table></div></section>
+      <section><div class="section-top"><h2>操作记录</h2></div><ol id="events" class="events"></ol></section>
+    </div>
+  </main>
+</body>
+</html>

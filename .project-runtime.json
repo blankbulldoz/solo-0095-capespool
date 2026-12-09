@@ -1,0 +1,75 @@
+{
+  "language": "Python 3.12 + HTML/CSS/JavaScript + SQLite",
+  "project_shape": "fullstack",
+  "source_extensions": [
+    ".py",
+    ".html",
+    ".css",
+    ".js"
+  ],
+  "build_command": "docker compose build switchboard",
+  "start_command": "docker compose up -d --wait",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "publish",
+      "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow publish",
+      "expected": "同摘要同版本的首发回执可立即读",
+      "evidence": "真实多容器演练工作流的可观察摘要"
+    },
+    {
+      "workflow_id": "retry",
+      "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow retry",
+      "expected": "同输入返回原号",
+      "evidence": "真实多容器演练工作流的可观察摘要"
+    },
+    {
+      "workflow_id": "ranges",
+      "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow ranges",
+      "expected": "206、后缀、ETag 及整包降级与源一致",
+      "evidence": "真实多容器演练工作流的可观察摘要"
+    },
+    {
+      "workflow_id": "pair",
+      "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow pair",
+      "expected": "历史与后续发布均在候选侧落地",
+      "evidence": "真实多容器演练工作流的可观察摘要"
+    },
+    {
+      "workflow_id": "hold",
+      "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow hold",
+      "expected": "目标侧稍后到达字节补齐",
+      "evidence": "真实多容器演练工作流的可观察摘要"
+    },
+    {
+      "workflow_id": "inspect",
+      "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow inspect",
+      "expected": "同卷、同代次证据可用于换线",
+      "evidence": "真实多容器演练工作流的可观察摘要"
+    },
+    {
+      "workflow_id": "switch",
+      "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow switch",
+      "expected": "新请求走新线，反向再次校验后归还",
+      "evidence": "真实多容器演练工作流的可观察摘要"
+    },
+    {
+      "workflow_id": "drain",
+      "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow drain",
+      "expected": "旧下载正确完成后回独送",
+      "evidence": "真实多容器演练工作流的可观察摘要"
+    },
+    {
+      "workflow_id": "reload",
+      "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow reload",
+      "expected": "长下载、首发和热重载重合",
+      "evidence": "真实多容器演练工作流的可观察摘要"
+    },
+    {
+      "workflow_id": "evidence",
+      "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow evidence",
+      "expected": "两侧对象内容相同且每侧实际落地一次",
+      "evidence": "真实多容器演练工作流的可观察摘要"
+    }
+  ]
+}

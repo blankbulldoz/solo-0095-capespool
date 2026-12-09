@@ -1,0 +1,2419 @@
+{
+  "task_source_schema_version": 1,
+  "cc_feedback_profile": "cc-feedback-2611",
+  "project_domain": "系统与存储",
+  "project_subdirection": "多容器真并发在线切流",
+  "supported_task_types": [
+    "功能开发",
+    "功能优化",
+    "代码重构",
+    "依赖升级与迁移",
+    "质量保障",
+    "项目维护",
+    "技术讨论",
+    "问题排查与诊断",
+    "部署运维",
+    "泛Agent需求"
+  ],
+  "type_coverage": {
+    "功能开发": {
+      "status": "supported",
+      "reason": "不可变版本、回执、字节目录与双线独立核验支持新的成套发放、保全、订阅及退役工作流。",
+      "source_anchors": [
+        "cape/publications.py",
+        "cape/handoff.py",
+        "cape/depotdb.py"
+      ]
+    },
+    "功能优化": {
+      "status": "supported",
+      "reason": "已有范围读取、校验重试及传输重载工作流，具备各自的在线兼容约束。",
+      "source_anchors": [
+        "cape/span.py",
+        "cape/certificates.py",
+        "cape/transfer.py"
+      ]
+    },
+    "Bugfix": {
+      "status": "no_verified_defect",
+      "reason": "健康工作流完成验证。没有确认须保留且达到困难级的基线缺陷。",
+      "source_anchors": [
+        "drill/run.py"
+      ]
+    },
+    "代码重构": {
+      "status": "supported",
+      "reason": "底层连续与分片布局共享接口。可独立迁移传输职责并对照布局边界，当前优先选择有运行交接价值的其他题。",
+      "source_anchors": [
+        "cape/contiguous.py",
+        "cape/segmented.py",
+        "cape/transfer.py"
+      ]
+    },
+    "依赖升级与迁移": {
+      "status": "supported",
+      "reason": "不同布局和卷身份允许设计在线持久格式兼容迁移。本轮卷接替题交付运行编排，未安排格式迁移。",
+      "source_anchors": [
+        "cape/depotdb.py",
+        "cape/segmented.py",
+        "compose.yaml"
+      ]
+    },
+    "质量保障": {
+      "status": "supported",
+      "reason": "公开并发回执、切流、在途与双边字节核对可构造独立验证。近期相关项目已有多道该类型。",
+      "source_anchors": [
+        "drill/run.py",
+        "drill/evidence.py"
+      ]
+    },
+    "项目维护": {
+      "status": "supported",
+      "reason": "在途、积压、卷不可达与校验状态对交班决策有不同影响，可交付运行复核手册。",
+      "source_anchors": [
+        "cape/status.py",
+        "cape/handoff.py",
+        "README.md"
+      ]
+    },
+    "技术讨论": {
+      "status": "supported",
+      "reason": "单网关的在途引用与持久线路状态允许比较多入口部署的正确性成本。本轮共享分析位空置。",
+      "source_anchors": [
+        "cape/leases.py",
+        "cape/route.py"
+      ]
+    },
+    "问题排查与诊断": {
+      "status": "supported",
+      "reason": "候选积压、实际读证据与卷身份改变允许给出不同的值班诊断。当前未纳入独立分析题。",
+      "source_anchors": [
+        "cape/ferry.py",
+        "cape/certificates.py",
+        "cape/status.py"
+      ]
+    },
+    "部署运维": {
+      "status": "supported",
+      "reason": "独立传输卷、异步补齐和旧线在途约束支撑空卷接替。",
+      "source_anchors": [
+        "compose.yaml",
+        "cape/ferry.py",
+        "cape/handoff.py"
+      ]
+    },
+    "泛Agent需求": {
+      "status": "supported",
+      "reason": "设备读取证据可与发布日期、交接代次和独立卷核算结合，交付现场复核数据。",
+      "source_anchors": [
+        "drill/traffic.py",
+        "drill/evidence.py",
+        "cape/status.py"
+      ]
+    }
+  },
+  "prompt_contract": {
+    "schema_version": 1,
+    "mode": "integrated",
+    "baseline_tier": "deep-task-ready",
+    "generation_scope": {
+      "mode": "all_supported"
+    },
+    "maximum_project_prompts": 10,
+    "minimum_active_prompts": {},
+    "minimum_anchors": {
+      "功能开发": 15,
+      "功能优化": 15,
+      "部署运维": 15,
+      "项目维护": 15,
+      "泛Agent需求": 15
+    },
+    "capacity_floor": {
+      "modules": 8,
+      "workflows": 10,
+      "mechanisms": 8,
+      "entities": 8,
+      "state_machines": 5,
+      "extension_seams": 12,
+      "tension_points": 10
+    }
+  },
+  "entities": [
+    {
+      "id": "publication",
+      "label": "发布版本",
+      "relations": [
+        "关联内容摘要",
+        "绑定首发令牌"
+      ],
+      "invariants": [
+        "系列及版号唯一",
+        "已有回执不可变"
+      ]
+    },
+    {
+      "id": "object",
+      "label": "载荷对象",
+      "relations": [
+        "可由多个版本共享",
+        "由目录和线路卷共同保存"
+      ],
+      "invariants": [
+        "按原始字节计算摘要",
+        "按内容去重"
+      ]
+    },
+    {
+      "id": "ticket",
+      "label": "重投令牌",
+      "relations": [
+        "指向一次发布"
+      ],
+      "invariants": [
+        "输入不同不能复用"
+      ]
+    },
+    {
+      "id": "route",
+      "label": "线路状态",
+      "relations": [
+        "指向活动卷或候选卷",
+        "引用当前校验"
+      ],
+      "invariants": [
+        "代次保护换线与收尾"
+      ]
+    },
+    {
+      "id": "depot-volume",
+      "label": "传输卷",
+      "relations": [
+        "使用连续或分片布局"
+      ],
+      "invariants": [
+        "卷身份随持久卷保存"
+      ]
+    },
+    {
+      "id": "landing",
+      "label": "落地事实",
+      "relations": [
+        "绑定卷、线路和内容摘要"
+      ],
+      "invariants": [
+        "卷变化不继承旧落地事实"
+      ]
+    },
+    {
+      "id": "certificate",
+      "label": "交接校验",
+      "relations": [
+        "绑定候选卷、代次和边界"
+      ],
+      "invariants": [
+        "实读覆盖被冻结的接收范围"
+      ]
+    },
+    {
+      "id": "transfer",
+      "label": "进行中的下载",
+      "relations": [
+        "固定路线与传输修订"
+      ],
+      "invariants": [
+        "退出释放在途计数"
+      ]
+    },
+    {
+      "id": "profile",
+      "label": "传输设置",
+      "relations": [
+        "被下载在接单时读取"
+      ],
+      "invariants": [
+        "按预期修订更新"
+      ]
+    },
+    {
+      "id": "operation",
+      "label": "操作事件",
+      "relations": [
+        "关联路线代次"
+      ],
+      "invariants": [
+        "和控制变更同事务提交"
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "subject": "route",
+      "states": [
+        "solo",
+        "paired",
+        "draining"
+      ],
+      "transitions": [
+        "solo->paired",
+        "paired->draining",
+        "draining->solo"
+      ],
+      "invariants": [
+        "换线要求同候选卷证据且没有积压"
+      ]
+    },
+    {
+      "subject": "publication",
+      "states": [
+        "absent",
+        "committed",
+        "replayed"
+      ],
+      "transitions": [
+        "absent->committed",
+        "committed->replayed"
+      ],
+      "invariants": [
+        "重投只返回原回执"
+      ]
+    },
+    {
+      "subject": "landing",
+      "states": [
+        "unconfirmed",
+        "stored",
+        "confirmed"
+      ],
+      "transitions": [
+        "unconfirmed->stored",
+        "stored->confirmed"
+      ],
+      "invariants": [
+        "对同一卷和摘要的重复确认无额外落地"
+      ]
+    },
+    {
+      "subject": "certificate",
+      "states": [
+        "absent",
+        "clear",
+        "blocked",
+        "invalidated"
+      ],
+      "transitions": [
+        "absent->clear",
+        "absent->blocked",
+        "blocked->clear",
+        "clear->invalidated"
+      ],
+      "invariants": [
+        "候选卷被替换时清空当前证据"
+      ]
+    },
+    {
+      "subject": "transfer",
+      "states": [
+        "selected",
+        "in-flight",
+        "released"
+      ],
+      "transitions": [
+        "selected->in-flight",
+        "in-flight->released"
+      ],
+      "invariants": [
+        "在途引用的释放同时允许下一次收尾检查"
+      ]
+    },
+    {
+      "subject": "profile",
+      "states": [
+        "current",
+        "superseded"
+      ],
+      "transitions": [
+        "current->superseded"
+      ],
+      "invariants": [
+        "在途仍持有旧修订"
+      ]
+    }
+  ],
+  "capability_families": [
+    {
+      "family": "字节版本交付",
+      "occupied_by": [
+        "publication",
+        "object"
+      ],
+      "available": true
+    },
+    {
+      "family": "并发和租用",
+      "occupied_by": [
+        "route",
+        "transfer"
+      ],
+      "available": true
+    },
+    {
+      "family": "双端恢复",
+      "occupied_by": [
+        "depot-volume",
+        "landing"
+      ],
+      "available": true
+    },
+    {
+      "family": "实读证据",
+      "occupied_by": [
+        "certificate",
+        "operation"
+      ],
+      "available": true
+    },
+    {
+      "family": "在线设定",
+      "occupied_by": [
+        "profile"
+      ],
+      "available": true
+    }
+  ],
+  "extension_seams": [
+    {
+      "id": "edition",
+      "anchor": "发布版本",
+      "entry": "PUT /cape/edition",
+      "distinct_outcome": "一组版本的固定交付边界",
+      "mechanism": "snapshot_consistency"
+    },
+    {
+      "id": "retry",
+      "anchor": "令牌回执",
+      "entry": "PUT /cape/edition",
+      "distinct_outcome": "跨设备写入结果的归并",
+      "mechanism": "idempotency"
+    },
+    {
+      "id": "bytes",
+      "anchor": "内容定位",
+      "entry": "GET /cape/bytes",
+      "distinct_outcome": "跨布局的互操作字节证据",
+      "mechanism": "snapshot_consistency"
+    },
+    {
+      "id": "bounds",
+      "anchor": "范围语义",
+      "entry": "GET /cape/edition",
+      "distinct_outcome": "多段范围组合语义",
+      "mechanism": "snapshot_consistency"
+    },
+    {
+      "id": "replica",
+      "anchor": "持久复制",
+      "entry": "ferry.work",
+      "distinct_outcome": "卷身份和未落地项的恢复",
+      "mechanism": "recovery_rollback"
+    },
+    {
+      "id": "volumes",
+      "anchor": "候选卷",
+      "entry": "ferry.adopt",
+      "distinct_outcome": "空卷更换边界",
+      "mechanism": "recovery_rollback"
+    },
+    {
+      "id": "verification",
+      "anchor": "候选校验",
+      "entry": "POST /cape/operation/inspect",
+      "distinct_outcome": "按失败范围补查证据",
+      "mechanism": "export_freeze"
+    },
+    {
+      "id": "backlog",
+      "anchor": "边界以外积压",
+      "entry": "POST /cape/operation/switch",
+      "distinct_outcome": "按真实终态复核换线资格",
+      "mechanism": "state_machine"
+    },
+    {
+      "id": "pinned",
+      "anchor": "在途身份",
+      "entry": "GET /cape/edition",
+      "distinct_outcome": "传输与后续策略的生效边界",
+      "mechanism": "concurrency"
+    },
+    {
+      "id": "completion",
+      "anchor": "在线收尾",
+      "entry": "POST /cape/operation/finish",
+      "distinct_outcome": "卷退出与未完成请求核对",
+      "mechanism": "resource_lifecycle"
+    },
+    {
+      "id": "profile",
+      "anchor": "在线替换设置",
+      "entry": "PUT /cape/profile",
+      "distinct_outcome": "在途流内策略切换",
+      "mechanism": "concurrency"
+    },
+    {
+      "id": "bottom",
+      "anchor": "真实读取证据",
+      "entry": "POST /proof",
+      "distinct_outcome": "独立交付验证及内容挽回",
+      "mechanism": "versioning_audit"
+    },
+    {
+      "id": "reports",
+      "anchor": "交接事件",
+      "entry": "GET /cape/state",
+      "distinct_outcome": "核对公开代次和设备事实",
+      "mechanism": "versioning_audit"
+    },
+    {
+      "id": "client",
+      "anchor": "现场读取",
+      "entry": "drill.traffic.device",
+      "distinct_outcome": "设备证据和回执重建",
+      "mechanism": "snapshot_consistency"
+    },
+    {
+      "id": "reconcile",
+      "anchor": "独立卷核验",
+      "entry": "drill.evidence.inventories",
+      "distinct_outcome": "按交接窗口核验字节与落地",
+      "mechanism": "versioning_audit"
+    }
+  ],
+  "tension_points": [
+    {
+      "workflow_id": "publish",
+      "description": "首发确认与当前路线切换需线性化",
+      "observable_failure": "成功确认的版本从换线后读不到"
+    },
+    {
+      "workflow_id": "retry",
+      "description": "多发布身份与同一字节之间可以多对一",
+      "observable_failure": "冲突被重复生效或回执编号碰撞"
+    },
+    {
+      "workflow_id": "ranges",
+      "description": "两种持久布局需提供同一逻辑字节区间",
+      "observable_failure": "跨分片、空区间或回切后出现错字节"
+    },
+    {
+      "workflow_id": "pair",
+      "description": "历史补齐与活动线路的新首发共享目录事实",
+      "observable_failure": "补齐期间消失最新写入"
+    },
+    {
+      "workflow_id": "hold",
+      "description": "消息只负责唤醒，缺口持久事实必须独立",
+      "observable_failure": "停止分发后丢失新版本位置信息"
+    },
+    {
+      "workflow_id": "inspect",
+      "description": "取得的通过证据与后续新增不能混用",
+      "observable_failure": "边界内外证据冒用"
+    },
+    {
+      "workflow_id": "switch",
+      "description": "更换路由必须与已确认写入保证兼容",
+      "observable_failure": "换线边缘确认成功但立即读失败"
+    },
+    {
+      "workflow_id": "drain",
+      "description": "旧请求继续占用此前线路，新的已经改路",
+      "observable_failure": "截断旧连接或提前退线"
+    },
+    {
+      "workflow_id": "reload",
+      "description": "调用点与传输策略的生效点不同",
+      "observable_failure": "旧流续段改变口径或新流读旧配置"
+    },
+    {
+      "workflow_id": "evidence",
+      "description": "公开状态和存储事实需要互相独立",
+      "observable_failure": "只凭近期事件误判数据完整"
+    }
+  ],
+  "prompt_anchors": [
+    {
+      "id": "1-edition",
+      "task_type": "功能开发",
+      "capability_family": "发布版本",
+      "subject": "发布版本",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/edition 保持基线字节或身份口径",
+      "observable": "成套版本固定指针",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "edition",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "cape/publications.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/publications.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "1-retry",
+      "task_type": "功能开发",
+      "capability_family": "令牌回执",
+      "subject": "令牌回执",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/edition 保持基线字节或身份口径",
+      "observable": "跨生产端发布签收",
+      "primary_mechanism": "idempotency",
+      "extension_seam_id": "retry",
+      "workflow_ids": [
+        "retry"
+      ],
+      "source_anchors": [
+        "cape/publications.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/publications.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "1-bytes",
+      "task_type": "功能开发",
+      "capability_family": "内容定位",
+      "subject": "内容定位",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/bytes 保持基线字节或身份口径",
+      "observable": "签名离线证明",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "bytes",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "cape/span.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/span.py"
+        ],
+        "functions": [
+          "select"
+        ]
+      }
+    },
+    {
+      "id": "1-bounds",
+      "task_type": "功能开发",
+      "capability_family": "范围语义",
+      "subject": "范围语义",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/edition 保持基线字节或身份口径",
+      "observable": "同请求交付多个断续区间",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "bounds",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "cape/transfer.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/transfer.py"
+        ],
+        "functions": [
+          "deliver"
+        ]
+      }
+    },
+    {
+      "id": "1-replica",
+      "task_type": "功能开发",
+      "capability_family": "持久复制",
+      "subject": "持久复制",
+      "state": "公开入口已运行",
+      "invariant": "ferry.work 保持基线字节或身份口径",
+      "observable": "失败卷归还时的主动保全",
+      "primary_mechanism": "recovery_rollback",
+      "extension_seam_id": "replica",
+      "workflow_ids": [
+        "hold"
+      ],
+      "source_anchors": [
+        "cape/ferry.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/ferry.py"
+        ],
+        "functions": [
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "1-volumes",
+      "task_type": "功能开发",
+      "capability_family": "候选卷",
+      "subject": "候选卷",
+      "state": "公开入口已运行",
+      "invariant": "ferry.adopt 保持基线字节或身份口径",
+      "observable": "卷级准备预签单",
+      "primary_mechanism": "recovery_rollback",
+      "extension_seam_id": "volumes",
+      "workflow_ids": [
+        "pair"
+      ],
+      "source_anchors": [
+        "cape/ferry.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/ferry.py"
+        ],
+        "functions": [
+          "adopt"
+        ]
+      }
+    },
+    {
+      "id": "1-verification",
+      "task_type": "功能开发",
+      "capability_family": "候选校验",
+      "subject": "候选校验",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/inspect 保持基线字节或身份口径",
+      "observable": "可续的候选核验证据包",
+      "primary_mechanism": "export_freeze",
+      "extension_seam_id": "verification",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "cape/certificates.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/certificates.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      }
+    },
+    {
+      "id": "1-backlog",
+      "task_type": "功能开发",
+      "capability_family": "边界以外积压",
+      "subject": "边界以外积压",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/switch 保持基线字节或身份口径",
+      "observable": "按设备组启用已核验路线",
+      "primary_mechanism": "state_machine",
+      "extension_seam_id": "backlog",
+      "workflow_ids": [
+        "switch"
+      ],
+      "source_anchors": [
+        "cape/handoff.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/handoff.py"
+        ],
+        "functions": [
+          "switch"
+        ]
+      }
+    },
+    {
+      "id": "1-pinned",
+      "task_type": "功能开发",
+      "capability_family": "在途身份",
+      "subject": "在途身份",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/edition 保持基线字节或身份口径",
+      "observable": "持有下载引用的版本退役",
+      "primary_mechanism": "concurrency",
+      "extension_seam_id": "pinned",
+      "workflow_ids": [
+        "drain"
+      ],
+      "source_anchors": [
+        "cape/leases.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/leases.py"
+        ],
+        "functions": [
+          "lease"
+        ]
+      }
+    },
+    {
+      "id": "1-completion",
+      "task_type": "功能开发",
+      "capability_family": "在线收尾",
+      "subject": "在线收尾",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/finish 保持基线字节或身份口径",
+      "observable": "成套交付后的使用确认",
+      "primary_mechanism": "resource_lifecycle",
+      "extension_seam_id": "completion",
+      "workflow_ids": [
+        "drain"
+      ],
+      "source_anchors": [
+        "cape/handoff.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/handoff.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      }
+    },
+    {
+      "id": "1-profile",
+      "task_type": "功能开发",
+      "capability_family": "在线替换设置",
+      "subject": "在线替换设置",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/profile 保持基线字节或身份口径",
+      "observable": "受控的大包投递配额",
+      "primary_mechanism": "concurrency",
+      "extension_seam_id": "profile",
+      "workflow_ids": [
+        "reload"
+      ],
+      "source_anchors": [
+        "cape/profile.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/profile.py"
+        ],
+        "functions": [
+          "replace"
+        ]
+      }
+    },
+    {
+      "id": "1-bottom",
+      "task_type": "功能开发",
+      "capability_family": "真实读取证据",
+      "subject": "真实读取证据",
+      "state": "公开入口已运行",
+      "invariant": "POST /proof 保持基线字节或身份口径",
+      "observable": "实读差异的独立核查交付",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "bottom",
+      "workflow_ids": [
+        "evidence"
+      ],
+      "source_anchors": [
+        "cape/depotdb.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/depotdb.py"
+        ],
+        "functions": [
+          "proof"
+        ]
+      }
+    },
+    {
+      "id": "1-reports",
+      "task_type": "功能开发",
+      "capability_family": "交接事件",
+      "subject": "交接事件",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/state 保持基线字节或身份口径",
+      "observable": "可续发布通知",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "reports",
+      "workflow_ids": [
+        "switch"
+      ],
+      "source_anchors": [
+        "cape/status.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/status.py"
+        ],
+        "functions": [
+          "overview"
+        ]
+      }
+    },
+    {
+      "id": "1-client",
+      "task_type": "功能开发",
+      "capability_family": "现场读取",
+      "subject": "现场读取",
+      "state": "公开入口已运行",
+      "invariant": "drill.traffic.device 保持基线字节或身份口径",
+      "observable": "按设备领取的版本清单",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "client",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "drill/traffic.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "drill/traffic.py"
+        ],
+        "functions": [
+          "device"
+        ]
+      }
+    },
+    {
+      "id": "1-reconcile",
+      "task_type": "功能开发",
+      "capability_family": "独立卷核验",
+      "subject": "独立卷核验",
+      "state": "公开入口已运行",
+      "invariant": "drill.evidence.inventories 保持基线字节或身份口径",
+      "observable": "可离线导入的双卷确认单",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "reconcile",
+      "workflow_ids": [
+        "evidence"
+      ],
+      "source_anchors": [
+        "drill/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "drill/evidence.py"
+        ],
+        "functions": [
+          "inventories"
+        ]
+      }
+    },
+    {
+      "id": "2-edition",
+      "task_type": "功能优化",
+      "capability_family": "发布版本",
+      "subject": "发布版本",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/edition 保持基线字节或身份口径",
+      "observable": "分步上传的完成发布语义",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "edition",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "cape/publications.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/publications.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "2-retry",
+      "task_type": "功能优化",
+      "capability_family": "令牌回执",
+      "subject": "令牌回执",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/edition 保持基线字节或身份口径",
+      "observable": "旧令牌查询附带当前可读事实",
+      "primary_mechanism": "idempotency",
+      "extension_seam_id": "retry",
+      "workflow_ids": [
+        "retry"
+      ],
+      "source_anchors": [
+        "cape/publications.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/publications.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "2-bytes",
+      "task_type": "功能优化",
+      "capability_family": "内容定位",
+      "subject": "内容定位",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/bytes 保持基线字节或身份口径",
+      "observable": "续取校验头与响应状态协商",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "bytes",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "cape/span.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/span.py"
+        ],
+        "functions": [
+          "select"
+        ]
+      }
+    },
+    {
+      "id": "2-bounds",
+      "task_type": "功能优化",
+      "capability_family": "范围语义",
+      "subject": "范围语义",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/edition 保持基线字节或身份口径",
+      "observable": "合并或保序交付多范围",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "bounds",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "cape/transfer.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/transfer.py"
+        ],
+        "functions": [
+          "deliver"
+        ]
+      }
+    },
+    {
+      "id": "2-replica",
+      "task_type": "功能优化",
+      "capability_family": "持久复制",
+      "subject": "持久复制",
+      "state": "公开入口已运行",
+      "invariant": "ferry.work 保持基线字节或身份口径",
+      "observable": "自动恢复延迟复制且保持最新优先",
+      "primary_mechanism": "recovery_rollback",
+      "extension_seam_id": "replica",
+      "workflow_ids": [
+        "hold"
+      ],
+      "source_anchors": [
+        "cape/ferry.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/ferry.py"
+        ],
+        "functions": [
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "2-volumes",
+      "task_type": "功能优化",
+      "capability_family": "候选卷",
+      "subject": "候选卷",
+      "state": "公开入口已运行",
+      "invariant": "ferry.adopt 保持基线字节或身份口径",
+      "observable": "继续备线的空卷分发",
+      "primary_mechanism": "recovery_rollback",
+      "extension_seam_id": "volumes",
+      "workflow_ids": [
+        "pair"
+      ],
+      "source_anchors": [
+        "cape/ferry.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/ferry.py"
+        ],
+        "functions": [
+          "adopt"
+        ]
+      }
+    },
+    {
+      "id": "2-verification",
+      "task_type": "功能优化",
+      "capability_family": "候选校验",
+      "subject": "候选校验",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/inspect 保持基线字节或身份口径",
+      "observable": "保持冻结边界的缺项复验",
+      "primary_mechanism": "export_freeze",
+      "extension_seam_id": "verification",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "cape/certificates.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/certificates.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      }
+    },
+    {
+      "id": "2-backlog",
+      "task_type": "功能优化",
+      "capability_family": "边界以外积压",
+      "subject": "边界以外积压",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/switch 保持基线字节或身份口径",
+      "observable": "对新落地末尾提供可操作反馈",
+      "primary_mechanism": "state_machine",
+      "extension_seam_id": "backlog",
+      "workflow_ids": [
+        "switch"
+      ],
+      "source_anchors": [
+        "cape/handoff.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/handoff.py"
+        ],
+        "functions": [
+          "switch"
+        ]
+      }
+    },
+    {
+      "id": "2-pinned",
+      "task_type": "功能优化",
+      "capability_family": "在途身份",
+      "subject": "在途身份",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/edition 保持基线字节或身份口径",
+      "observable": "长下载在安全点变更现有分段",
+      "primary_mechanism": "concurrency",
+      "extension_seam_id": "pinned",
+      "workflow_ids": [
+        "drain"
+      ],
+      "source_anchors": [
+        "cape/leases.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/leases.py"
+        ],
+        "functions": [
+          "lease"
+        ]
+      }
+    },
+    {
+      "id": "2-completion",
+      "task_type": "功能优化",
+      "capability_family": "在线收尾",
+      "subject": "在线收尾",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/finish 保持基线字节或身份口径",
+      "observable": "对收尾方显示可离开的独立条件",
+      "primary_mechanism": "resource_lifecycle",
+      "extension_seam_id": "completion",
+      "workflow_ids": [
+        "drain"
+      ],
+      "source_anchors": [
+        "cape/handoff.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/handoff.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      }
+    },
+    {
+      "id": "2-profile",
+      "task_type": "功能优化",
+      "capability_family": "在线替换设置",
+      "subject": "在线替换设置",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/profile 保持基线字节或身份口径",
+      "observable": "热重载按可观察传输进度生效",
+      "primary_mechanism": "concurrency",
+      "extension_seam_id": "profile",
+      "workflow_ids": [
+        "reload"
+      ],
+      "source_anchors": [
+        "cape/profile.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/profile.py"
+        ],
+        "functions": [
+          "replace"
+        ]
+      }
+    },
+    {
+      "id": "2-bottom",
+      "task_type": "功能优化",
+      "capability_family": "真实读取证据",
+      "subject": "真实读取证据",
+      "state": "公开入口已运行",
+      "invariant": "POST /proof 保持基线字节或身份口径",
+      "observable": "重核只有部分区间不符的对象",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "bottom",
+      "workflow_ids": [
+        "evidence"
+      ],
+      "source_anchors": [
+        "cape/depotdb.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/depotdb.py"
+        ],
+        "functions": [
+          "proof"
+        ]
+      }
+    },
+    {
+      "id": "2-reports",
+      "task_type": "功能优化",
+      "capability_family": "交接事件",
+      "subject": "交接事件",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/state 保持基线字节或身份口径",
+      "observable": "在现有状态入口提供可复核跨代次证据",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "reports",
+      "workflow_ids": [
+        "switch"
+      ],
+      "source_anchors": [
+        "cape/status.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/status.py"
+        ],
+        "functions": [
+          "overview"
+        ]
+      }
+    },
+    {
+      "id": "2-client",
+      "task_type": "功能优化",
+      "capability_family": "现场读取",
+      "subject": "现场读取",
+      "state": "公开入口已运行",
+      "invariant": "drill.traffic.device 保持基线字节或身份口径",
+      "observable": "按重试条件切换现有读取模式",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "client",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "drill/traffic.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "drill/traffic.py"
+        ],
+        "functions": [
+          "device"
+        ]
+      }
+    },
+    {
+      "id": "2-reconcile",
+      "task_type": "功能优化",
+      "capability_family": "独立卷核验",
+      "subject": "独立卷核验",
+      "state": "公开入口已运行",
+      "invariant": "drill.evidence.inventories 保持基线字节或身份口径",
+      "observable": "为既有独立双侧核验增加时间边界",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "reconcile",
+      "workflow_ids": [
+        "evidence"
+      ],
+      "source_anchors": [
+        "drill/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "drill/evidence.py"
+        ],
+        "functions": [
+          "inventories"
+        ]
+      }
+    },
+    {
+      "id": "3-edition",
+      "task_type": "项目维护",
+      "capability_family": "发布版本",
+      "subject": "发布版本",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/edition 保持基线字节或身份口径",
+      "observable": "写入承诺及回执版号手册",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "edition",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "cape/publications.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/publications.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "3-retry",
+      "task_type": "项目维护",
+      "capability_family": "令牌回执",
+      "subject": "令牌回执",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/edition 保持基线字节或身份口径",
+      "observable": "重投异常的交班速查",
+      "primary_mechanism": "idempotency",
+      "extension_seam_id": "retry",
+      "workflow_ids": [
+        "retry"
+      ],
+      "source_anchors": [
+        "cape/publications.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/publications.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "3-bytes",
+      "task_type": "项目维护",
+      "capability_family": "内容定位",
+      "subject": "内容定位",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/bytes 保持基线字节或身份口径",
+      "observable": "设备强验证头使用说明",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "bytes",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "cape/span.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/span.py"
+        ],
+        "functions": [
+          "select"
+        ]
+      }
+    },
+    {
+      "id": "3-bounds",
+      "task_type": "项目维护",
+      "capability_family": "范围语义",
+      "subject": "范围语义",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/edition 保持基线字节或身份口径",
+      "observable": "边界读取的可重建样例",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "bounds",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "cape/transfer.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/transfer.py"
+        ],
+        "functions": [
+          "deliver"
+        ]
+      }
+    },
+    {
+      "id": "3-replica",
+      "task_type": "项目维护",
+      "capability_family": "持久复制",
+      "subject": "持久复制",
+      "state": "公开入口已运行",
+      "invariant": "ferry.work 保持基线字节或身份口径",
+      "observable": "Redis 断连/卷落后判断手册",
+      "primary_mechanism": "recovery_rollback",
+      "extension_seam_id": "replica",
+      "workflow_ids": [
+        "hold"
+      ],
+      "source_anchors": [
+        "cape/ferry.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/ferry.py"
+        ],
+        "functions": [
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "3-volumes",
+      "task_type": "项目维护",
+      "capability_family": "候选卷",
+      "subject": "候选卷",
+      "state": "公开入口已运行",
+      "invariant": "ferry.adopt 保持基线字节或身份口径",
+      "observable": "空卷身份接替说明与操作校对",
+      "primary_mechanism": "recovery_rollback",
+      "extension_seam_id": "volumes",
+      "workflow_ids": [
+        "pair"
+      ],
+      "source_anchors": [
+        "cape/ferry.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/ferry.py"
+        ],
+        "functions": [
+          "adopt"
+        ]
+      }
+    },
+    {
+      "id": "3-verification",
+      "task_type": "项目维护",
+      "capability_family": "候选校验",
+      "subject": "候选校验",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/inspect 保持基线字节或身份口径",
+      "observable": "读核验结果解释手册",
+      "primary_mechanism": "export_freeze",
+      "extension_seam_id": "verification",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "cape/certificates.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/certificates.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      }
+    },
+    {
+      "id": "3-backlog",
+      "task_type": "项目维护",
+      "capability_family": "边界以外积压",
+      "subject": "边界以外积压",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/switch 保持基线字节或身份口径",
+      "observable": "同代次仍拒绝切换的处置矩阵",
+      "primary_mechanism": "state_machine",
+      "extension_seam_id": "backlog",
+      "workflow_ids": [
+        "switch"
+      ],
+      "source_anchors": [
+        "cape/handoff.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/handoff.py"
+        ],
+        "functions": [
+          "switch"
+        ]
+      }
+    },
+    {
+      "id": "3-pinned",
+      "task_type": "项目维护",
+      "capability_family": "在途身份",
+      "subject": "在途身份",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/edition 保持基线字节或身份口径",
+      "observable": "长下载钉住路线解释",
+      "primary_mechanism": "concurrency",
+      "extension_seam_id": "pinned",
+      "workflow_ids": [
+        "drain"
+      ],
+      "source_anchors": [
+        "cape/leases.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/leases.py"
+        ],
+        "functions": [
+          "lease"
+        ]
+      }
+    },
+    {
+      "id": "3-completion",
+      "task_type": "项目维护",
+      "capability_family": "在线收尾",
+      "subject": "在线收尾",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/finish 保持基线字节或身份口径",
+      "observable": "收尾等待的处置证据清单",
+      "primary_mechanism": "resource_lifecycle",
+      "extension_seam_id": "completion",
+      "workflow_ids": [
+        "drain"
+      ],
+      "source_anchors": [
+        "cape/handoff.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/handoff.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      }
+    },
+    {
+      "id": "3-profile",
+      "task_type": "项目维护",
+      "capability_family": "在线替换设置",
+      "subject": "在线替换设置",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/profile 保持基线字节或身份口径",
+      "observable": "新旧修订显示核对手册",
+      "primary_mechanism": "concurrency",
+      "extension_seam_id": "profile",
+      "workflow_ids": [
+        "reload"
+      ],
+      "source_anchors": [
+        "cape/profile.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/profile.py"
+        ],
+        "functions": [
+          "replace"
+        ]
+      }
+    },
+    {
+      "id": "3-bottom",
+      "task_type": "项目维护",
+      "capability_family": "真实读取证据",
+      "subject": "真实读取证据",
+      "state": "公开入口已运行",
+      "invariant": "POST /proof 保持基线字节或身份口径",
+      "observable": "不同布局字节差异的支持条目",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "bottom",
+      "workflow_ids": [
+        "evidence"
+      ],
+      "source_anchors": [
+        "cape/depotdb.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/depotdb.py"
+        ],
+        "functions": [
+          "proof"
+        ]
+      }
+    },
+    {
+      "id": "3-reports",
+      "task_type": "项目维护",
+      "capability_family": "交接事件",
+      "subject": "交接事件",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/state 保持基线字节或身份口径",
+      "observable": "代次及事件解释手册",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "reports",
+      "workflow_ids": [
+        "switch"
+      ],
+      "source_anchors": [
+        "cape/status.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/status.py"
+        ],
+        "functions": [
+          "overview"
+        ]
+      }
+    },
+    {
+      "id": "3-client",
+      "task_type": "项目维护",
+      "capability_family": "现场读取",
+      "subject": "现场读取",
+      "state": "公开入口已运行",
+      "invariant": "drill.traffic.device 保持基线字节或身份口径",
+      "observable": "设备端读取回执记录规范",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "client",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "drill/traffic.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "drill/traffic.py"
+        ],
+        "functions": [
+          "device"
+        ]
+      }
+    },
+    {
+      "id": "3-reconcile",
+      "task_type": "项目维护",
+      "capability_family": "独立卷核验",
+      "subject": "独立卷核验",
+      "state": "公开入口已运行",
+      "invariant": "drill.evidence.inventories 保持基线字节或身份口径",
+      "observable": "两端清点复核交接文档",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "reconcile",
+      "workflow_ids": [
+        "evidence"
+      ],
+      "source_anchors": [
+        "drill/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "drill/evidence.py"
+        ],
+        "functions": [
+          "inventories"
+        ]
+      }
+    },
+    {
+      "id": "4-edition",
+      "task_type": "部署运维",
+      "capability_family": "发布版本",
+      "subject": "发布版本",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/edition 保持基线字节或身份口径",
+      "observable": "网关写入访问的在线切入验收",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "edition",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "cape/publications.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/publications.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "4-retry",
+      "task_type": "部署运维",
+      "capability_family": "令牌回执",
+      "subject": "令牌回执",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/edition 保持基线字节或身份口径",
+      "observable": "旧客户端重投兼容发布验证",
+      "primary_mechanism": "idempotency",
+      "extension_seam_id": "retry",
+      "workflow_ids": [
+        "retry"
+      ],
+      "source_anchors": [
+        "cape/publications.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/publications.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "4-bytes",
+      "task_type": "部署运维",
+      "capability_family": "内容定位",
+      "subject": "内容定位",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/bytes 保持基线字节或身份口径",
+      "observable": "连续与分片卷交替的范围验证",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "bytes",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "cape/span.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/span.py"
+        ],
+        "functions": [
+          "select"
+        ]
+      }
+    },
+    {
+      "id": "4-bounds",
+      "task_type": "部署运维",
+      "capability_family": "范围语义",
+      "subject": "范围语义",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/edition 保持基线字节或身份口径",
+      "observable": "切换后的分段连接限额演练",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "bounds",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "cape/transfer.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/transfer.py"
+        ],
+        "functions": [
+          "deliver"
+        ]
+      }
+    },
+    {
+      "id": "4-replica",
+      "task_type": "部署运维",
+      "capability_family": "持久复制",
+      "subject": "持久复制",
+      "state": "公开入口已运行",
+      "invariant": "ferry.work 保持基线字节或身份口径",
+      "observable": "独立复制服务的控制部署",
+      "primary_mechanism": "recovery_rollback",
+      "extension_seam_id": "replica",
+      "workflow_ids": [
+        "hold"
+      ],
+      "source_anchors": [
+        "cape/ferry.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/ferry.py"
+        ],
+        "functions": [
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "4-volumes",
+      "task_type": "部署运维",
+      "capability_family": "候选卷",
+      "subject": "候选卷",
+      "state": "公开入口已运行",
+      "invariant": "ferry.adopt 保持基线字节或身份口径",
+      "observable": "退下侧空卷轮换与装填",
+      "primary_mechanism": "recovery_rollback",
+      "extension_seam_id": "volumes",
+      "workflow_ids": [
+        "pair"
+      ],
+      "source_anchors": [
+        "cape/ferry.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/ferry.py"
+        ],
+        "functions": [
+          "adopt"
+        ]
+      }
+    },
+    {
+      "id": "4-verification",
+      "task_type": "部署运维",
+      "capability_family": "候选校验",
+      "subject": "候选校验",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/inspect 保持基线字节或身份口径",
+      "observable": "候选卷校验的发布前门禁",
+      "primary_mechanism": "export_freeze",
+      "extension_seam_id": "verification",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "cape/certificates.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/certificates.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      }
+    },
+    {
+      "id": "4-backlog",
+      "task_type": "部署运维",
+      "capability_family": "边界以外积压",
+      "subject": "边界以外积压",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/switch 保持基线字节或身份口径",
+      "observable": "保留主线的换线回退",
+      "primary_mechanism": "state_machine",
+      "extension_seam_id": "backlog",
+      "workflow_ids": [
+        "switch"
+      ],
+      "source_anchors": [
+        "cape/handoff.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/handoff.py"
+        ],
+        "functions": [
+          "switch"
+        ]
+      }
+    },
+    {
+      "id": "4-pinned",
+      "task_type": "部署运维",
+      "capability_family": "在途身份",
+      "subject": "在途身份",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/edition 保持基线字节或身份口径",
+      "observable": "保持旧连接的代理排空部署",
+      "primary_mechanism": "concurrency",
+      "extension_seam_id": "pinned",
+      "workflow_ids": [
+        "drain"
+      ],
+      "source_anchors": [
+        "cape/leases.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/leases.py"
+        ],
+        "functions": [
+          "lease"
+        ]
+      }
+    },
+    {
+      "id": "4-completion",
+      "task_type": "部署运维",
+      "capability_family": "在线收尾",
+      "subject": "在线收尾",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/finish 保持基线字节或身份口径",
+      "observable": "已退容器的停机时间窗",
+      "primary_mechanism": "resource_lifecycle",
+      "extension_seam_id": "completion",
+      "workflow_ids": [
+        "drain"
+      ],
+      "source_anchors": [
+        "cape/handoff.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/handoff.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      }
+    },
+    {
+      "id": "4-profile",
+      "task_type": "部署运维",
+      "capability_family": "在线替换设置",
+      "subject": "在线替换设置",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/profile 保持基线字节或身份口径",
+      "observable": "运行参数发布的无停机演练",
+      "primary_mechanism": "concurrency",
+      "extension_seam_id": "profile",
+      "workflow_ids": [
+        "reload"
+      ],
+      "source_anchors": [
+        "cape/profile.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/profile.py"
+        ],
+        "functions": [
+          "replace"
+        ]
+      }
+    },
+    {
+      "id": "4-bottom",
+      "task_type": "部署运维",
+      "capability_family": "真实读取证据",
+      "subject": "真实读取证据",
+      "state": "公开入口已运行",
+      "invariant": "POST /proof 保持基线字节或身份口径",
+      "observable": "传输副本内部可达性的验证",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "bottom",
+      "workflow_ids": [
+        "evidence"
+      ],
+      "source_anchors": [
+        "cape/depotdb.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/depotdb.py"
+        ],
+        "functions": [
+          "proof"
+        ]
+      }
+    },
+    {
+      "id": "4-reports",
+      "task_type": "部署运维",
+      "capability_family": "交接事件",
+      "subject": "交接事件",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/state 保持基线字节或身份口径",
+      "observable": "命名空间和独立端口部署",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "reports",
+      "workflow_ids": [
+        "switch"
+      ],
+      "source_anchors": [
+        "cape/status.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/status.py"
+        ],
+        "functions": [
+          "overview"
+        ]
+      }
+    },
+    {
+      "id": "4-client",
+      "task_type": "部署运维",
+      "capability_family": "现场读取",
+      "subject": "现场读取",
+      "state": "公开入口已运行",
+      "invariant": "drill.traffic.device 保持基线字节或身份口径",
+      "observable": "现场探测容器的分时编排",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "client",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "drill/traffic.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "drill/traffic.py"
+        ],
+        "functions": [
+          "device"
+        ]
+      }
+    },
+    {
+      "id": "4-reconcile",
+      "task_type": "部署运维",
+      "capability_family": "独立卷核验",
+      "subject": "独立卷核验",
+      "state": "公开入口已运行",
+      "invariant": "drill.evidence.inventories 保持基线字节或身份口径",
+      "observable": "卷接替证据的独立验证流程",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "reconcile",
+      "workflow_ids": [
+        "evidence"
+      ],
+      "source_anchors": [
+        "drill/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "drill/evidence.py"
+        ],
+        "functions": [
+          "inventories"
+        ]
+      }
+    },
+    {
+      "id": "5-edition",
+      "task_type": "泛Agent需求",
+      "capability_family": "发布版本",
+      "subject": "发布版本",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/edition 保持基线字节或身份口径",
+      "observable": "构建外部发布回执索引",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "edition",
+      "workflow_ids": [
+        "publish"
+      ],
+      "source_anchors": [
+        "cape/publications.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/publications.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "5-retry",
+      "task_type": "泛Agent需求",
+      "capability_family": "令牌回执",
+      "subject": "令牌回执",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/edition 保持基线字节或身份口径",
+      "observable": "按原始令牌合并现场签收记录",
+      "primary_mechanism": "idempotency",
+      "extension_seam_id": "retry",
+      "workflow_ids": [
+        "retry"
+      ],
+      "source_anchors": [
+        "cape/publications.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/publications.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      }
+    },
+    {
+      "id": "5-bytes",
+      "task_type": "泛Agent需求",
+      "capability_family": "内容定位",
+      "subject": "内容定位",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/bytes 保持基线字节或身份口径",
+      "observable": "规范化外部下载器的强校验头",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "bytes",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "cape/span.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/span.py"
+        ],
+        "functions": [
+          "select"
+        ]
+      }
+    },
+    {
+      "id": "5-bounds",
+      "task_type": "泛Agent需求",
+      "capability_family": "范围语义",
+      "subject": "范围语义",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/edition 保持基线字节或身份口径",
+      "observable": "现场下载区间的覆盖汇编",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "bounds",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "cape/transfer.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/transfer.py"
+        ],
+        "functions": [
+          "deliver"
+        ]
+      }
+    },
+    {
+      "id": "5-replica",
+      "task_type": "泛Agent需求",
+      "capability_family": "持久复制",
+      "subject": "持久复制",
+      "state": "公开入口已运行",
+      "invariant": "ferry.work 保持基线字节或身份口径",
+      "observable": "面向计划人员的待补齐包清单",
+      "primary_mechanism": "recovery_rollback",
+      "extension_seam_id": "replica",
+      "workflow_ids": [
+        "hold"
+      ],
+      "source_anchors": [
+        "cape/ferry.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/ferry.py"
+        ],
+        "functions": [
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "5-volumes",
+      "task_type": "泛Agent需求",
+      "capability_family": "候选卷",
+      "subject": "候选卷",
+      "state": "公开入口已运行",
+      "invariant": "ferry.adopt 保持基线字节或身份口径",
+      "observable": "汇总现场卷替更的实测时间线",
+      "primary_mechanism": "recovery_rollback",
+      "extension_seam_id": "volumes",
+      "workflow_ids": [
+        "pair"
+      ],
+      "source_anchors": [
+        "cape/ferry.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/ferry.py"
+        ],
+        "functions": [
+          "adopt"
+        ]
+      }
+    },
+    {
+      "id": "5-verification",
+      "task_type": "泛Agent需求",
+      "capability_family": "候选校验",
+      "subject": "候选校验",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/inspect 保持基线字节或身份口径",
+      "observable": "用外部交付单圈定证据边界",
+      "primary_mechanism": "export_freeze",
+      "extension_seam_id": "verification",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "source_anchors": [
+        "cape/certificates.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/certificates.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      }
+    },
+    {
+      "id": "5-backlog",
+      "task_type": "泛Agent需求",
+      "capability_family": "边界以外积压",
+      "subject": "边界以外积压",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/switch 保持基线字节或身份口径",
+      "observable": "对齐标定设备的允许切换时间",
+      "primary_mechanism": "state_machine",
+      "extension_seam_id": "backlog",
+      "workflow_ids": [
+        "switch"
+      ],
+      "source_anchors": [
+        "cape/handoff.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/handoff.py"
+        ],
+        "functions": [
+          "switch"
+        ]
+      }
+    },
+    {
+      "id": "5-pinned",
+      "task_type": "泛Agent需求",
+      "capability_family": "在途身份",
+      "subject": "在途身份",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/edition 保持基线字节或身份口径",
+      "observable": "从设备断连记录建立复查名单",
+      "primary_mechanism": "concurrency",
+      "extension_seam_id": "pinned",
+      "workflow_ids": [
+        "drain"
+      ],
+      "source_anchors": [
+        "cape/leases.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/leases.py"
+        ],
+        "functions": [
+          "lease"
+        ]
+      }
+    },
+    {
+      "id": "5-completion",
+      "task_type": "泛Agent需求",
+      "capability_family": "在线收尾",
+      "subject": "在线收尾",
+      "state": "公开入口已运行",
+      "invariant": "POST /cape/operation/finish 保持基线字节或身份口径",
+      "observable": "给运维联络方打包剩余传输证据",
+      "primary_mechanism": "resource_lifecycle",
+      "extension_seam_id": "completion",
+      "workflow_ids": [
+        "drain"
+      ],
+      "source_anchors": [
+        "cape/handoff.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/handoff.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      }
+    },
+    {
+      "id": "5-profile",
+      "task_type": "泛Agent需求",
+      "capability_family": "在线替换设置",
+      "subject": "在线替换设置",
+      "state": "公开入口已运行",
+      "invariant": "PUT /cape/profile 保持基线字节或身份口径",
+      "observable": "配置现场变更的签收对照",
+      "primary_mechanism": "concurrency",
+      "extension_seam_id": "profile",
+      "workflow_ids": [
+        "reload"
+      ],
+      "source_anchors": [
+        "cape/profile.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/profile.py"
+        ],
+        "functions": [
+          "replace"
+        ]
+      }
+    },
+    {
+      "id": "5-bottom",
+      "task_type": "泛Agent需求",
+      "capability_family": "真实读取证据",
+      "subject": "真实读取证据",
+      "state": "公开入口已运行",
+      "invariant": "POST /proof 保持基线字节或身份口径",
+      "observable": "按外部段记录标出实际缺失字节",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "bottom",
+      "workflow_ids": [
+        "evidence"
+      ],
+      "source_anchors": [
+        "cape/depotdb.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/depotdb.py"
+        ],
+        "functions": [
+          "proof"
+        ]
+      }
+    },
+    {
+      "id": "5-reports",
+      "task_type": "泛Agent需求",
+      "capability_family": "交接事件",
+      "subject": "交接事件",
+      "state": "公开入口已运行",
+      "invariant": "GET /cape/state 保持基线字节或身份口径",
+      "observable": "合并控制代次与设备当地时间",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "reports",
+      "workflow_ids": [
+        "switch"
+      ],
+      "source_anchors": [
+        "cape/status.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "cape/status.py"
+        ],
+        "functions": [
+          "overview"
+        ]
+      }
+    },
+    {
+      "id": "5-client",
+      "task_type": "泛Agent需求",
+      "capability_family": "现场读取",
+      "subject": "现场读取",
+      "state": "公开入口已运行",
+      "invariant": "drill.traffic.device 保持基线字节或身份口径",
+      "observable": "设备组签收的独立归档",
+      "primary_mechanism": "snapshot_consistency",
+      "extension_seam_id": "client",
+      "workflow_ids": [
+        "ranges"
+      ],
+      "source_anchors": [
+        "drill/traffic.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "drill/traffic.py"
+        ],
+        "functions": [
+          "device"
+        ]
+      }
+    },
+    {
+      "id": "5-reconcile",
+      "task_type": "泛Agent需求",
+      "capability_family": "独立卷核验",
+      "subject": "独立卷核验",
+      "state": "公开入口已运行",
+      "invariant": "drill.evidence.inventories 保持基线字节或身份口径",
+      "observable": "服务实际载荷与设备签收的对照表",
+      "primary_mechanism": "versioning_audit",
+      "extension_seam_id": "reconcile",
+      "workflow_ids": [
+        "evidence"
+      ],
+      "source_anchors": [
+        "drill/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "drill/evidence.py"
+        ],
+        "functions": [
+          "inventories"
+        ]
+      }
+    }
+  ]
+}

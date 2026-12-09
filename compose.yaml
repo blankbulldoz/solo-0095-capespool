@@ -1,0 +1,52 @@
+x-python: &python
+  image: capespool:local
+  build: .
+x-store: &store
+  <<: *python
+  command: [python, -m, cape.depot]
+  healthcheck: &health
+    test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8080/health", timeout=1)']
+    interval: 2s
+    timeout: 2s
+    retries: 20
+services:
+  headland:
+    <<: *store
+    environment: {CAPE_LAYOUT: contiguous}
+    volumes: [headland:/state]
+  channel:
+    <<: *store
+    environment: {CAPE_LAYOUT: segmented}
+    volumes: [channel:/state]
+  bell:
+    image: redis:7.4-bookworm
+    command: [redis-server, --save, '', --appendonly, 'no']
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  switchboard:
+    <<: *python
+    ports: ['127.0.0.1:${CAPE_PORT:-8095}:8080']
+    volumes: [catalog:/state]
+    depends_on:
+      headland: {condition: service_healthy}
+      channel: {condition: service_healthy}
+    healthcheck: *health
+  ferry:
+    <<: *python
+    command: [python, -m, cape.ferry]
+    volumes: [catalog:/state]
+    restart: on-failure
+    depends_on:
+      switchboard: {condition: service_healthy}
+      bell: {condition: service_healthy}
+  client:
+    <<: *python
+    profiles: [drill]
+    command: [python, -m, drill.run]
+volumes:
+  headland:
+  channel:
+  catalog:
