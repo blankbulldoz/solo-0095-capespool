@@ -28,7 +28,9 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self.handle_request()
         except Rejected as error:
-            self.json(error.status, {'reason': error.reason}, error.headers)
+            payload = {'reason': error.reason}
+            payload.update(error.details)
+            self.json(error.status, payload, error.headers)
         except (BrokenPipeError, ConnectionResetError, socket.timeout):
             self.close_connection = True
 
@@ -54,6 +56,24 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(value, dict):
             raise Rejected(400, 'expected-object')
         return value
+
+    def read_json_value(self, limit=65536):
+        try:
+            return json.loads(self.read_body(limit))
+        except (ValueError, UnicodeDecodeError) as error:
+            raise Rejected(400, 'invalid-json') from error
+
+    def read_optional_json(self, limit=65536):
+        length_header = self.headers.get('Content-Length')
+        if not length_header:
+            return {}
+        try:
+            length = int(length_header)
+        except ValueError:
+            return {}
+        if length <= 0:
+            return {}
+        return self.read_json(limit)
 
     def start(self, status, size, content_type, headers=None):
         self.send_response(status)

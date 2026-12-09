@@ -114,7 +114,21 @@
         "drill/client.py",
         "drill/evidence.py",
         "drill/overlap.py",
-        "drill/report.py"
+        "drill/report.py",
+        "drill/suite.py"
+      ]
+    },
+    {
+      "id": "suite",
+      "name": "成套套件",
+      "responsibility": "把已发布版本固定为可重试的成套确认指针，缺件不落半套，同标识换成员拒绝并保留原套件",
+      "consumers": "设备按套件清单领取成员摘要与字节，操作台登记、确认并切换当前套件指针",
+      "paths": [
+        "cape/suites.py",
+        "cape/catalog.py",
+        "cape/gateway.py",
+        "cape/status.py",
+        "drill/suite.py"
       ]
     }
   ],
@@ -301,6 +315,28 @@
       "success": "两侧对象内容相同且每侧实际落地一次",
       "failure": "证据发现缺项、身份变化或字节差异即失败",
       "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow evidence"
+    },
+    {
+      "id": "suite",
+      "name": "成套校准套件",
+      "entry": "PUT /cape/suite/{suite_id}",
+      "module_ids": [
+        "http",
+        "suite",
+        "catalog",
+        "publication",
+        "depot",
+        "drill"
+      ],
+      "steps": [
+        "旧三件套（主表/补偿表/说明包，每件 256 KiB）确认并激活为设备当前指针",
+        "六路首发并发期间提交含两个既有版本与一个后到版本的新套件，缺末件只落 pending",
+        "完成 headland/channel 两容器切线，核对切线前后与重试的成员摘要一致及双卷实读去重",
+        "末件补齐后同请求重试原子确认（≤2 秒），同标识换成员 409 且原套件保留"
+      ],
+      "success": "旧套件切线前后整套可领取，新套件齐备后快速确认，六路首发全部成功，摘要全程一致",
+      "failure": "缺件时读到半套、共享成员出现两份、确认超时或冲突重试改写原套件即失败",
+      "verification": "docker compose up -d --build --wait && docker compose run --rm --no-deps client python -m drill.suite --lanes 6"
     }
   ],
   "complexity": {

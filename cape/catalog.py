@@ -19,6 +19,26 @@ CREATE TABLE IF NOT EXISTS certificate(id INTEGER PRIMARY KEY, generation INTEGE
     mismatch TEXT NOT NULL, checked INTEGER NOT NULL, verified_bytes INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS profile(singleton INTEGER PRIMARY KEY CHECK(singleton=1),
     rev INTEGER NOT NULL, chunk_bytes INTEGER NOT NULL, delay_ms INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS suite(
+    id TEXT PRIMARY KEY,
+    status TEXT NOT NULL CHECK(status IN ('pending','confirmed')),
+    spec TEXT NOT NULL,
+    spec_digest TEXT NOT NULL,
+    suite_digest TEXT,
+    receipt INTEGER,
+    created REAL NOT NULL,
+    confirmed REAL);
+CREATE TABLE IF NOT EXISTS suite_member(
+    suite_id TEXT NOT NULL REFERENCES suite(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    role TEXT NOT NULL,
+    family TEXT,
+    edition TEXT,
+    digest TEXT,
+    bytes INTEGER,
+    PRIMARY KEY(suite_id, position));
+CREATE TABLE IF NOT EXISTS suite_pointer(singleton INTEGER PRIMARY KEY CHECK(singleton=1),
+    suite_id TEXT NOT NULL REFERENCES suite(id));
 CREATE TABLE IF NOT EXISTS event(id INTEGER PRIMARY KEY, event TEXT NOT NULL,
     generation INTEGER NOT NULL, recorded REAL NOT NULL, details TEXT NOT NULL);
 '''

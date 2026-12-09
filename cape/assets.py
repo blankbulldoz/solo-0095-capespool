@@ -9,6 +9,7 @@ FILES = {
     'console.js': ('console.js', 'text/javascript; charset=utf-8'),
     'render.js': ('render.js', 'text/javascript; charset=utf-8'),
     'actions.js': ('actions.js', 'text/javascript; charset=utf-8'),
+    'suites.js': ('suites.js', 'text/javascript; charset=utf-8'),
 }
 
 

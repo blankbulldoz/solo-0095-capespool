@@ -1,5 +1,6 @@
 import {api, config} from './actions.js';
 import {opLabels, render} from './render.js';
+import {initSuites, renderSuites} from './suites.js';
 
 const $ = id => document.getElementById(id);
 let state;
@@ -14,6 +15,7 @@ async function refresh(){
     state = next;
     $('connection').textContent = '已连接';
     render(state, busy);
+    renderSuites(state, busy);
   } catch {
     if (id !== refreshId) return;
     $('connection').textContent = '连接中断，正在重试';
@@ -67,5 +69,6 @@ $('publish').addEventListener('submit', event => {
     return `发布已确认，回执 ${result.receipt}。`;
   });
 });
+initSuites(refresh);
 refresh();
 setInterval(refresh,1200);

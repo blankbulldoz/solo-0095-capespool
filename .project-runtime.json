@@ -70,6 +70,12 @@
       "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow evidence",
       "expected": "两侧对象内容相同且每侧实际落地一次",
       "evidence": "真实多容器演练工作流的可观察摘要"
+    },
+    {
+      "workflow_id": "suite",
+      "command": "docker compose up -d --build --wait && docker compose run --rm --no-deps client python -m drill.suite --lanes 6",
+      "expected": "旧套件切线前后整套可领取；新套件缺末件不可读，补齐后2秒内确认；六路首发全部成功；同标识换成员409且原套件保留",
+      "evidence": "三件256KiB跨headland/channel两容器、六路首发并发的成套演练JSON证据"
     }
   ]
 }

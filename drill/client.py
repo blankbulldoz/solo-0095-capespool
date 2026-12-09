@@ -1,9 +1,12 @@
 import json
+import os
 import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-ORIGIN = 'http://switchboard:8080'
+ORIGIN = os.environ.get('CAPE_ORIGIN', 'http://switchboard:8080')
+HEADLAND_ORIGIN = os.environ.get('CAPE_HEADLAND_URL', 'http://headland:8080')
+CHANNEL_ORIGIN = os.environ.get('CAPE_CHANNEL_URL', 'http://channel:8080')
 
 
 def call(path, method='GET', raw=None, headers=None, codes=(200,), origin=ORIGIN):

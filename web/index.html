@@ -30,6 +30,25 @@
         </section>
       </aside>
     </div>
+    <section class="suites" aria-label="成套校准套件">
+      <div class="section-top"><h2>成套校准套件 <small>主表 · 补偿表 · 说明包，确认后成员与字节固定</small></h2><span id="suite-current" class="phase">设备当前指针 · —</span></div>
+      <div class="suite-grid">
+        <form id="suite-form">
+          <label>套件标识<input name="suite_id" required maxlength="48" placeholder="例如 round-2026w49-alpha"></label>
+          <div class="suite-members">
+            <label>主表 系列<input name="m1_family" placeholder="mast"></label>
+            <label>主表 版号<input name="m1_edition" placeholder="main-v1"></label>
+            <label>补偿表 系列<input name="m2_family" placeholder="mast"></label>
+            <label>补偿表 版号<input name="m2_edition" placeholder="comp-v1"></label>
+            <label>说明包 系列<input name="m3_family" placeholder="mast"></label>
+            <label>说明包 版号<input name="m3_edition" placeholder="note-v1"></label>
+          </div>
+          <div class="suite-form-foot"><button class="primary">登记并确认套件</button><span class="suite-hint">末件未发布时只登记为待补齐；同一标识换成员会被拒绝。</span></div>
+          <p id="suite-message" class="suite-message" role="status" hidden></p>
+        </form>
+        <div id="suite-list" class="suite-list"></div>
+      </div>
+    </section>
     <p id="notice" role="status" class="notice" hidden></p>
     <div class="details">
       <section><div class="section-top"><h2>近期版本</h2><span id="receipt-limit"></span></div><div class="scroll"><table><thead><tr><th>回执</th><th>系列 / 版号</th><th>大小</th><th>文件</th></tr></thead><tbody id="editions"></tbody></table></div></section>

@@ -1,5 +1,16 @@
 import json
-from itertools import batched
+from itertools import islice
+
+try:
+    from itertools import batched
+except ImportError:  # Python < 3.12（目标镜像为 3.12，此处仅为本地直跑兼容）
+    def batched(iterable, n):
+        iterator = iter(iterable)
+        while True:
+            batch = list(islice(iterator, n))
+            if not batch:
+                return
+            yield batch
 
 from cape import catalog, depotclient, journal, publications, route
 from cape.failures import Rejected
