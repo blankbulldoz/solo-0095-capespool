@@ -124,9 +124,15 @@ def scenario(lanes):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='岬递在线交替演练')
     parser.add_argument('--lanes',type=int,default=6,choices=range(2,13),metavar='2..12')
-    parser.add_argument('--workflow', choices=('publish','retry','ranges','pair','hold','inspect','switch','drain','reload','evidence'))
+    parser.add_argument('--workflow', choices=('publish','retry','ranges','multirange','pair','hold','inspect','switch','drain','reload','evidence'))
     parser.add_argument('--details',action='store_true')
     options = parser.parse_args()
+    if options.workflow == 'multirange':
+        from drill.multirange import main as multirange_main
+        argv = ['--lanes', str(options.lanes)]
+        if options.details:
+            argv.append('--details')
+        raise SystemExit(multirange_main(argv))
     result = scenario(options.lanes)
     if options.workflow:
         from drill.report import summarize

@@ -27,7 +27,7 @@ curl -si -H 'Range: bytes=4-14' http://127.0.0.1:8095/cape/edition/mast/v1
 curl -sS http://127.0.0.1:8095/cape/state
 ```
 
-`PUT /cape/edition/{系列}/{版号}` 接收原始字节，单包最多 2 MiB。系列及版号首位须为英文字母或数字，其余可加短横线和下划线，最多 48 字符。首发为 201，重投为 200，输入冲突为 409。`GET /cape/edition/{系列}/{版号}` 和 `GET /cape/bytes/{摘要}` 交付相同的不可变表示。下载响应带 ETag、`X-Cape-Line`、`X-Cape-Generation` 和 `X-Cape-Profile`。响应支持单个合法范围，无法满足时返回带总长的 416。多范围与无法解析的范围按整包处理。`If-Range` 接受精确的强 ETag，不匹配时交付整包。
+`PUT /cape/edition/{系列}/{版号}` 接收原始字节，单包最多 2 MiB。系列及版号首位须为英文字母或数字，其余可加短横线和下划线，最多 48 字符。首发为 201，重投为 200，输入冲突为 409。`GET /cape/edition/{系列}/{版号}` 和 `GET /cape/bytes/{摘要}` 交付相同的不可变表示。下载响应带 ETag、`X-Cape-Line`、`X-Cape-Generation` 和 `X-Cape-Profile`。响应支持全量、单个合法范围（`206` + `Content-Range`，含后缀 `bytes=-n`），也支持一次请求多个离散区间：`Range: bytes=4064-4127,1000-1063,-64` 返回 `206` 与 `Content-Type: multipart/byteranges; boundary=...`，每个部分自带绝对 `Content-Range: bytes 起-止/总长` 和该区间字节。重叠或重复区间会合并为不相交的绝对区间（相邻区间不合并），设备按响应里的绝对区间切片即可复原原请求的每一项。请求集合内所有区间都越界时返回带总长的 `416`（`Content-Range: bytes */<总长>`）；混合越界时只交付可满足的片段。无法解析的范围头按整包处理。`If-Range` 接受精确的强 ETag，不匹配（含过期验证头）时单范围与多范围都按现有整包语义交付 `200`。
 
 在网页开通双送，待复制落地后校验候选。操作也可通过 `POST /cape/operation/{pair|pause|resume|inspect|switch|finish}` 执行，正文为 `{"generation": 当前线路代次}`。`inspect` 的 `checked` 以去重后的字节对象计数，`edge` 是纳入读证据的最后回执。暂停后可验证候选缺失和超出校验边界的积压。换线后新请求改走新侧，旧线在途数归零且补齐后才能结束收尾。`PUT /cape/profile` 接收 `rev,chunk_bytes,delay_ms`，影响后续请求。状态与操作返回的机读 `reason` 可纳入证据。
 
@@ -38,6 +38,16 @@ docker compose run --rm --no-deps client
 docker compose run --rm --no-deps client python -m drill.run --lanes 6 --details
 ```
 
-演练须在独送阶段启动，在结束时回到原当前路由与独送阶段。每轮使用新的系列与输入。独立客户端并发发布并回读范围，发布流覆盖开放双送、正反向切流和原地重载。演练安排有意冲突、暂缓复制、证据边界后新写、尝试提前收尾、旧请求继续读取以及两端的独立内容核算。详细结果包含每次首发回执、请求起止与延迟、读取的线路和代次、操作窗口、每侧卷身份与字节核验。客户端使用同一单调钟给并发事件打时间戳，延迟以首次请求为口径。常用检查可用 `--workflow` 选择 `publish`、`retry`、`ranges`、`pair`、`hold`、`inspect`、`switch`、`drain`、`reload` 或 `evidence` 获取该工作流的摘要。
+演练须在独送阶段启动，在结束时回到原当前路由与独送阶段。每轮使用新的系列与输入。独立客户端并发发布并回读范围，发布流覆盖开放双送、正反向切流和原地重载。演练安排有意冲突、暂缓复制、证据边界后新写、尝试提前收尾、旧请求继续读取以及两端的独立内容核算。详细结果包含每次首发回执、请求起止与延迟、读取的线路和代次、操作窗口、每侧卷身份与字节核验。客户端使用同一单调钟给并发事件打时间戳，延迟以首次请求为口径。常用检查可用 `--workflow` 选择 `publish`、`retry`、`ranges`、`multirange`、`pair`、`hold`、`inspect`、`switch`、`drain`、`reload` 或 `evidence` 获取该工作流的摘要。
+
+### 多段范围验收（r007）
+
+```sh
+docker compose run --rm --no-deps client python -m drill.multirange --details
+# 等价的统一工作流入口：
+docker compose run --rm --no-deps client python -m drill.run --workflow multirange --lanes 6 --details
+```
+
+该验收从真实 HTTP 入口执行并在失败时以非零码退出：发布确定性的 1 MiB 标定包，分别在 `headland`（连续 BLOB）与 `channel`（4 KiB 分片）两种布局上核对六段矩阵（跨 4 KiB 边界、重叠、重复、后缀、一项整体越界），逐部分校验字节并按绝对区间复原原请求每一项；单独验证全部越界返回 `416 bytes */1048576`；用有效与过期强 `If-Range` 各跑一次（过期必须回到 `200` 整包）；在六路首发线程并发期间连续发 30 个六段请求（每有效段 ≤ 64 字节），按发起到读完整个多段响应计 P99（30 个样本的 P99 即最慢样本）并要求 ≤ 100 ms；最后用放慢的六段响应在消费途中执行真实 `pair → inspect → switch`，断言响应头与全部片段始终来自切换前的同一线路、代次和版本，切换后的新请求走新线，收尾后把路由复原到初始线路。可用 `--origin` 指向非 Compose 地址（或设 `CAPE_ORIGIN`），`--requests`、`--p99-limit-ms` 可调。
 
 独立自动化测试套件延后。上述演练和检查均从真实运行入口执行。
