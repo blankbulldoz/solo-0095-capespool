@@ -27,6 +27,13 @@ export function render(state, busy){
   $('generation').textContent = `线路代次 ${route.generation}`;
   $('phase').textContent = phaseNames[route.phase];
   $('lanes').replaceChildren(card('headland', state),card('channel', state));
+  const openList = $('open-transfers');
+  openList.replaceChildren(...(state.open_transfers?.length ? state.open_transfers.map(record => {
+    const row = el('li');
+    row.append(el('code', record.transfer_id),
+      el('span', `${record.line} · 代次 ${record.generation} · ${record.sent_bytes}/${record.expected_bytes} 字节`));
+    return row;
+  }) : [el('li','当前无在途传输','empty')]));
   $('certificate').textContent = certificate ? `回执边界 ${certificate.edge} · 检查 ${certificate.checked} 项 · ${certificate.clear ? '校验通过' : `缺 ${certificate.missing.length} 项，内容不符 ${certificate.mismatch.length} 项`}` : '尚无交接校验';
   const enabled = {pair:route.phase==='solo', pause:route.other&&!route.paused, resume:route.other&&route.paused,
     inspect:route.phase==='paired', switch:route.phase==='paired'&&certificate?.clear&&!state.backlog,

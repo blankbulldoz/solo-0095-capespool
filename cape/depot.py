@@ -42,6 +42,7 @@ class DepotHandler(Handler):
 
 
 if __name__ == '__main__':
-    with Server(('0.0.0.0', 8080), DepotHandler) as server:
+    port = int(os.environ.get('CAPE_HTTP_PORT', '8080'))
+    with Server(('0.0.0.0', port), DepotHandler) as server:
         server.depot = Depot(STATE / 'payload.sqlite', os.environ['CAPE_LAYOUT'])
         server.serve_forever()

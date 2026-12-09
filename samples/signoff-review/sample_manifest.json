@@ -1,0 +1,1216 @@
+{
+  "entries": [
+    {
+      "intent": "live-drill-anchor",
+      "line": 1,
+      "source": "live/device_signoffs.jsonl",
+      "transfer_id": "tx-20261209203208-00000002"
+    },
+    {
+      "intent": "live-drill-anchor",
+      "line": 2,
+      "source": "live/device_signoffs.jsonl",
+      "transfer_id": "tx-20261209203208-00000001"
+    },
+    {
+      "intent": "live-drill-anchor",
+      "line": 3,
+      "source": "live/device_signoffs.jsonl",
+      "transfer_id": "tx-20261209203209-00000003"
+    },
+    {
+      "intent": "live-drill-anchor",
+      "line": 4,
+      "source": "live/device_signoffs.jsonl",
+      "transfer_id": "tx-20261209203211-00000004"
+    },
+    {
+      "intent": "live-drill-anchor",
+      "line": 5,
+      "source": "live/device_signoffs.jsonl",
+      "transfer_id": "tx-20261209203212-00000005"
+    },
+    {
+      "intent": "live-drill-anchor",
+      "line": 6,
+      "source": "live/device_signoffs.jsonl",
+      "transfer_id": "tx-20261209203214-00000006"
+    },
+    {
+      "intent": "verbatim-re-report",
+      "line": 7,
+      "source": "live anchor line 1",
+      "transfer_id": "tx-20261209203208-00000002"
+    },
+    {
+      "intent": "verbatim-re-report",
+      "line": 8,
+      "source": "live anchor line 2",
+      "transfer_id": "tx-20261209203208-00000001"
+    },
+    {
+      "intent": "verbatim-re-report",
+      "line": 9,
+      "source": "live anchor line 3",
+      "transfer_id": "tx-20261209203209-00000003"
+    },
+    {
+      "intent": "verbatim-re-report",
+      "line": 10,
+      "source": "live anchor line 4",
+      "transfer_id": "tx-20261209203211-00000004"
+    },
+    {
+      "intent": "verbatim-re-report",
+      "line": 11,
+      "source": "live anchor line 5",
+      "transfer_id": "tx-20261209203212-00000005"
+    },
+    {
+      "intent": "verbatim-re-report",
+      "line": 12,
+      "source": "live anchor line 6",
+      "transfer_id": "tx-20261209203214-00000006"
+    },
+    {
+      "intent": "verbatim-re-report",
+      "line": 13,
+      "source": "live anchor line 1",
+      "transfer_id": "tx-20261209203208-00000002"
+    },
+    {
+      "intent": "verbatim-re-report",
+      "line": 14,
+      "source": "live anchor line 2",
+      "transfer_id": "tx-20261209203208-00000001"
+    },
+    {
+      "intent": "verbatim-re-report",
+      "line": 15,
+      "source": "live anchor line 3",
+      "transfer_id": "tx-20261209203209-00000003"
+    },
+    {
+      "intent": "verbatim-re-report",
+      "line": 16,
+      "source": "live anchor line 4",
+      "transfer_id": "tx-20261209203211-00000004"
+    },
+    {
+      "intent": "round1-transfer-id-removed",
+      "line": 17,
+      "source": "derived from old-line-complete anchor",
+      "transfer_id": null
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 18,
+      "source": "synthetic #1",
+      "transfer_id": "tx-sample-0001"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 19,
+      "source": "synthetic #2",
+      "transfer_id": "tx-sample-0002"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 20,
+      "source": "synthetic #3",
+      "transfer_id": "tx-sample-0003"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 21,
+      "source": "synthetic #4",
+      "transfer_id": "tx-sample-0004"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 22,
+      "source": "synthetic #5",
+      "transfer_id": "tx-sample-0005"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 23,
+      "source": "synthetic #6",
+      "transfer_id": "tx-sample-0006"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 24,
+      "source": "synthetic #7",
+      "transfer_id": "tx-sample-0007"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 25,
+      "source": "synthetic #8",
+      "transfer_id": "tx-sample-0008"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 26,
+      "source": "synthetic #9",
+      "transfer_id": "tx-sample-0009"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 27,
+      "source": "synthetic #10",
+      "transfer_id": "tx-sample-0010"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 28,
+      "source": "synthetic #11",
+      "transfer_id": "tx-sample-0011"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 29,
+      "source": "synthetic #12",
+      "transfer_id": "tx-sample-0012"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 30,
+      "source": "synthetic #13",
+      "transfer_id": "tx-sample-0013"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 31,
+      "source": "synthetic #14",
+      "transfer_id": "tx-sample-0014"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 32,
+      "source": "synthetic #15",
+      "transfer_id": "tx-sample-0015"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 33,
+      "source": "synthetic #16",
+      "transfer_id": "tx-sample-0016"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 34,
+      "source": "synthetic #17",
+      "transfer_id": "tx-sample-0017"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 35,
+      "source": "synthetic #18",
+      "transfer_id": "tx-sample-0018"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 36,
+      "source": "synthetic #19",
+      "transfer_id": "tx-sample-0019"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 37,
+      "source": "synthetic #20",
+      "transfer_id": "tx-sample-0020"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 38,
+      "source": "synthetic #21",
+      "transfer_id": "tx-sample-0021"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 39,
+      "source": "synthetic #22",
+      "transfer_id": "tx-sample-0022"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 40,
+      "source": "synthetic #23",
+      "transfer_id": "tx-sample-0023"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 41,
+      "source": "synthetic #24",
+      "transfer_id": "tx-sample-0024"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 42,
+      "source": "synthetic #25",
+      "transfer_id": "tx-sample-0025"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 43,
+      "source": "synthetic #26",
+      "transfer_id": "tx-sample-0026"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 44,
+      "source": "synthetic #27",
+      "transfer_id": "tx-sample-0027"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 45,
+      "source": "synthetic #28",
+      "transfer_id": "tx-sample-0028"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 46,
+      "source": "synthetic #29",
+      "transfer_id": "tx-sample-0029"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 47,
+      "source": "synthetic #30",
+      "transfer_id": "tx-sample-0030"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 48,
+      "source": "synthetic #31",
+      "transfer_id": "tx-sample-0031"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 49,
+      "source": "synthetic #32",
+      "transfer_id": "tx-sample-0032"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 50,
+      "source": "synthetic #33",
+      "transfer_id": "tx-sample-0033"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 51,
+      "source": "synthetic #34",
+      "transfer_id": "tx-sample-0034"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 52,
+      "source": "synthetic #35",
+      "transfer_id": "tx-sample-0035"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 53,
+      "source": "synthetic #36",
+      "transfer_id": "tx-sample-0036"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 54,
+      "source": "synthetic #37",
+      "transfer_id": "tx-sample-0037"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 55,
+      "source": "synthetic #38",
+      "transfer_id": "tx-sample-0038"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 56,
+      "source": "synthetic #39",
+      "transfer_id": "tx-sample-0039"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 57,
+      "source": "synthetic #40",
+      "transfer_id": "tx-sample-0040"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 58,
+      "source": "synthetic #41",
+      "transfer_id": "tx-sample-0041"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 59,
+      "source": "synthetic #42",
+      "transfer_id": "tx-sample-0042"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 60,
+      "source": "synthetic #43",
+      "transfer_id": "tx-sample-0043"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 61,
+      "source": "synthetic #44",
+      "transfer_id": "tx-sample-0044"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 62,
+      "source": "synthetic #45",
+      "transfer_id": "tx-sample-0045"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 63,
+      "source": "synthetic #46",
+      "transfer_id": "tx-sample-0046"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 64,
+      "source": "synthetic #47",
+      "transfer_id": "tx-sample-0047"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 65,
+      "source": "synthetic #48",
+      "transfer_id": "tx-sample-0048"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 66,
+      "source": "synthetic #49",
+      "transfer_id": "tx-sample-0049"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 67,
+      "source": "synthetic #50",
+      "transfer_id": "tx-sample-0050"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 68,
+      "source": "synthetic #51",
+      "transfer_id": "tx-sample-0051"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 69,
+      "source": "synthetic #52",
+      "transfer_id": "tx-sample-0052"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 70,
+      "source": "synthetic #53",
+      "transfer_id": "tx-sample-0053"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 71,
+      "source": "synthetic #54",
+      "transfer_id": "tx-sample-0054"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 72,
+      "source": "synthetic #55",
+      "transfer_id": "tx-sample-0055"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 73,
+      "source": "synthetic #56",
+      "transfer_id": "tx-sample-0056"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 74,
+      "source": "synthetic #57",
+      "transfer_id": "tx-sample-0057"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 75,
+      "source": "synthetic #58",
+      "transfer_id": "tx-sample-0058"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 76,
+      "source": "synthetic #59",
+      "transfer_id": "tx-sample-0059"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 77,
+      "source": "synthetic #60",
+      "transfer_id": "tx-sample-0060"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 78,
+      "source": "synthetic #61",
+      "transfer_id": "tx-sample-0061"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 79,
+      "source": "synthetic #62",
+      "transfer_id": "tx-sample-0062"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 80,
+      "source": "synthetic #63",
+      "transfer_id": "tx-sample-0063"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 81,
+      "source": "synthetic #64",
+      "transfer_id": "tx-sample-0064"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 82,
+      "source": "synthetic #65",
+      "transfer_id": "tx-sample-0065"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 83,
+      "source": "synthetic #66",
+      "transfer_id": "tx-sample-0066"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 84,
+      "source": "synthetic #67",
+      "transfer_id": "tx-sample-0067"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 85,
+      "source": "synthetic #68",
+      "transfer_id": "tx-sample-0068"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 86,
+      "source": "synthetic #69",
+      "transfer_id": "tx-sample-0069"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 87,
+      "source": "synthetic #70",
+      "transfer_id": "tx-sample-0070"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 88,
+      "source": "synthetic #71",
+      "transfer_id": "tx-sample-0071"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 89,
+      "source": "synthetic #72",
+      "transfer_id": "tx-sample-0072"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 90,
+      "source": "synthetic #73",
+      "transfer_id": "tx-sample-0073"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 91,
+      "source": "synthetic #74",
+      "transfer_id": "tx-sample-0074"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 92,
+      "source": "synthetic #75",
+      "transfer_id": "tx-sample-0075"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 93,
+      "source": "synthetic #76",
+      "transfer_id": "tx-sample-0076"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 94,
+      "source": "synthetic #77",
+      "transfer_id": "tx-sample-0077"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 95,
+      "source": "synthetic #78",
+      "transfer_id": "tx-sample-0078"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 96,
+      "source": "synthetic #79",
+      "transfer_id": "tx-sample-0079"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 97,
+      "source": "synthetic #80",
+      "transfer_id": "tx-sample-0080"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 98,
+      "source": "synthetic #81",
+      "transfer_id": "tx-sample-0081"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 99,
+      "source": "synthetic #82",
+      "transfer_id": "tx-sample-0082"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 100,
+      "source": "synthetic #83",
+      "transfer_id": "tx-sample-0083"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 101,
+      "source": "synthetic #84",
+      "transfer_id": "tx-sample-0084"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 102,
+      "source": "synthetic #85",
+      "transfer_id": "tx-sample-0085"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 103,
+      "source": "synthetic #86",
+      "transfer_id": "tx-sample-0086"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 104,
+      "source": "synthetic #87",
+      "transfer_id": "tx-sample-0087"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 105,
+      "source": "synthetic #88",
+      "transfer_id": "tx-sample-0088"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 106,
+      "source": "synthetic #89",
+      "transfer_id": "tx-sample-0089"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 107,
+      "source": "synthetic #90",
+      "transfer_id": "tx-sample-0090"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 108,
+      "source": "synthetic #91",
+      "transfer_id": "tx-sample-0091"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 109,
+      "source": "synthetic #92",
+      "transfer_id": "tx-sample-0092"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 110,
+      "source": "synthetic #93",
+      "transfer_id": "tx-sample-0093"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 111,
+      "source": "synthetic #94",
+      "transfer_id": "tx-sample-0094"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 112,
+      "source": "synthetic #95",
+      "transfer_id": "tx-sample-0095"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 113,
+      "source": "synthetic #96",
+      "transfer_id": "tx-sample-0096"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 114,
+      "source": "synthetic #97",
+      "transfer_id": "tx-sample-0097"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 115,
+      "source": "synthetic #98",
+      "transfer_id": "tx-sample-0098"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 116,
+      "source": "synthetic #99",
+      "transfer_id": "tx-sample-0099"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 117,
+      "source": "synthetic #100",
+      "transfer_id": "tx-sample-0100"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 118,
+      "source": "synthetic #101",
+      "transfer_id": "tx-sample-0101"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 119,
+      "source": "synthetic #102",
+      "transfer_id": "tx-sample-0102"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 120,
+      "source": "synthetic #103",
+      "transfer_id": "tx-sample-0103"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 121,
+      "source": "synthetic #104",
+      "transfer_id": "tx-sample-0104"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 122,
+      "source": "synthetic #105",
+      "transfer_id": "tx-sample-0105"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 123,
+      "source": "synthetic #106",
+      "transfer_id": "tx-sample-0106"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 124,
+      "source": "synthetic #107",
+      "transfer_id": "tx-sample-0107"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 125,
+      "source": "synthetic #108",
+      "transfer_id": "tx-sample-0108"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 126,
+      "source": "synthetic #109",
+      "transfer_id": "tx-sample-0109"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 127,
+      "source": "synthetic #110",
+      "transfer_id": "tx-sample-0110"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 128,
+      "source": "synthetic #111",
+      "transfer_id": "tx-sample-0111"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 129,
+      "source": "synthetic #112",
+      "transfer_id": "tx-sample-0112"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 130,
+      "source": "synthetic #113",
+      "transfer_id": "tx-sample-0113"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 131,
+      "source": "synthetic #114",
+      "transfer_id": "tx-sample-0114"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 132,
+      "source": "synthetic #115",
+      "transfer_id": "tx-sample-0115"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 133,
+      "source": "synthetic #116",
+      "transfer_id": "tx-sample-0116"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 134,
+      "source": "synthetic #117",
+      "transfer_id": "tx-sample-0117"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 135,
+      "source": "synthetic #118",
+      "transfer_id": "tx-sample-0118"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 136,
+      "source": "synthetic #119",
+      "transfer_id": "tx-sample-0119"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 137,
+      "source": "synthetic #120",
+      "transfer_id": "tx-sample-0120"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 138,
+      "source": "synthetic #121",
+      "transfer_id": "tx-sample-0121"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 139,
+      "source": "synthetic #122",
+      "transfer_id": "tx-sample-0122"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 140,
+      "source": "synthetic #123",
+      "transfer_id": "tx-sample-0123"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 141,
+      "source": "synthetic #124",
+      "transfer_id": "tx-sample-0124"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 142,
+      "source": "synthetic #125",
+      "transfer_id": "tx-sample-0125"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 143,
+      "source": "synthetic #126",
+      "transfer_id": "tx-sample-0126"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 144,
+      "source": "synthetic #127",
+      "transfer_id": "tx-sample-0127"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 145,
+      "source": "synthetic #128",
+      "transfer_id": "tx-sample-0128"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 146,
+      "source": "synthetic #129",
+      "transfer_id": "tx-sample-0129"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 147,
+      "source": "synthetic #130",
+      "transfer_id": "tx-sample-0130"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 148,
+      "source": "synthetic #131",
+      "transfer_id": "tx-sample-0131"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 149,
+      "source": "synthetic #132",
+      "transfer_id": "tx-sample-0132"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 150,
+      "source": "synthetic #133",
+      "transfer_id": "tx-sample-0133"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 151,
+      "source": "synthetic #134",
+      "transfer_id": "tx-sample-0134"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 152,
+      "source": "synthetic #135",
+      "transfer_id": "tx-sample-0135"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 153,
+      "source": "synthetic #136",
+      "transfer_id": "tx-sample-0136"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 154,
+      "source": "synthetic #137",
+      "transfer_id": "tx-sample-0137"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 155,
+      "source": "synthetic #138",
+      "transfer_id": "tx-sample-0138"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 156,
+      "source": "synthetic #139",
+      "transfer_id": "tx-sample-0139"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 157,
+      "source": "synthetic #140",
+      "transfer_id": "tx-sample-0140"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 158,
+      "source": "synthetic #141",
+      "transfer_id": "tx-sample-0141"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 159,
+      "source": "synthetic #142",
+      "transfer_id": "tx-sample-0142"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 160,
+      "source": "synthetic #143",
+      "transfer_id": "tx-sample-0143"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 161,
+      "source": "synthetic #144",
+      "transfer_id": "tx-sample-0144"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 162,
+      "source": "synthetic #145",
+      "transfer_id": "tx-sample-0145"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 163,
+      "source": "synthetic #146",
+      "transfer_id": "tx-sample-0146"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 164,
+      "source": "synthetic #147",
+      "transfer_id": "tx-sample-0147"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 165,
+      "source": "synthetic #148",
+      "transfer_id": "tx-sample-0148"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 166,
+      "source": "synthetic #149",
+      "transfer_id": "tx-sample-0149"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 167,
+      "source": "synthetic #150",
+      "transfer_id": "tx-sample-0150"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 168,
+      "source": "synthetic #151",
+      "transfer_id": "tx-sample-0151"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 169,
+      "source": "synthetic #152",
+      "transfer_id": "tx-sample-0152"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 170,
+      "source": "synthetic #153",
+      "transfer_id": "tx-sample-0153"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 171,
+      "source": "synthetic #154",
+      "transfer_id": "tx-sample-0154"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 172,
+      "source": "synthetic #155",
+      "transfer_id": "tx-sample-0155"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 173,
+      "source": "synthetic #156",
+      "transfer_id": "tx-sample-0156"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 174,
+      "source": "synthetic #157",
+      "transfer_id": "tx-sample-0157"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 175,
+      "source": "synthetic #158",
+      "transfer_id": "tx-sample-0158"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 176,
+      "source": "synthetic #159",
+      "transfer_id": "tx-sample-0159"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 177,
+      "source": "synthetic #160",
+      "transfer_id": "tx-sample-0160"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 178,
+      "source": "synthetic #161",
+      "transfer_id": "tx-sample-0161"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 179,
+      "source": "synthetic #162",
+      "transfer_id": "tx-sample-0162"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 180,
+      "source": "synthetic #163",
+      "transfer_id": "tx-sample-0163"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 181,
+      "source": "synthetic #164",
+      "transfer_id": "tx-sample-0164"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 182,
+      "source": "synthetic #165",
+      "transfer_id": "tx-sample-0165"
+    },
+    {
+      "intent": "synthetic-incomplete",
+      "line": 183,
+      "source": "synthetic #166",
+      "transfer_id": "tx-sample-0166"
+    },
+    {
+      "intent": "clock-skew-late-record",
+      "line": 184,
+      "source": "synthetic with skewed device clock",
+      "transfer_id": "tx-sample-0167"
+    },
+    {
+      "intent": "clock-skew-late-record",
+      "line": 185,
+      "source": "synthetic with skewed device clock",
+      "transfer_id": "tx-sample-0168"
+    },
+    {
+      "intent": "clock-skew-late-record",
+      "line": 186,
+      "source": "synthetic with skewed device clock",
+      "transfer_id": "tx-sample-0169"
+    },
+    {
+      "intent": "clock-skew-late-record",
+      "line": 187,
+      "source": "synthetic with skewed device clock",
+      "transfer_id": "tx-sample-0170"
+    },
+    {
+      "intent": "digest-mismatch-conflict",
+      "line": 188,
+      "source": "synthetic with tampered device digest",
+      "transfer_id": "tx-sample-0171"
+    },
+    {
+      "intent": "digest-mismatch-conflict",
+      "line": 189,
+      "source": "synthetic with tampered device digest",
+      "transfer_id": "tx-sample-0172"
+    },
+    {
+      "intent": "digest-mismatch-conflict",
+      "line": 190,
+      "source": "synthetic with tampered device digest",
+      "transfer_id": "tx-sample-0173"
+    },
+    {
+      "intent": "no-gateway-record-insufficient",
+      "line": 191,
+      "source": "synthetic orphan transfer id",
+      "transfer_id": "tx-orphan-1"
+    },
+    {
+      "intent": "no-gateway-record-insufficient",
+      "line": 192,
+      "source": "synthetic orphan transfer id",
+      "transfer_id": "tx-orphan-2"
+    },
+    {
+      "intent": "same-digest-donor-success",
+      "line": 193,
+      "source": "synthetic donor transfer",
+      "transfer_id": "tx-donor-success"
+    },
+    {
+      "intent": "same-digest-different-id-insufficient",
+      "line": 194,
+      "source": "reuses donor digest, own transfer id has no gateway row",
+      "transfer_id": "tx-claimant-missing"
+    },
+    {
+      "intent": "round3-device-complete-vs-server-aborted",
+      "line": 195,
+      "source": "replay round 3 conflict fixture (insufficient until round 3)",
+      "transfer_id": "tx-round3-conflict"
+    },
+    {
+      "intent": "backfilled-evidence-device-side",
+      "line": 196,
+      "source": "device row for supplement #1",
+      "transfer_id": "tx-backfill-01"
+    },
+    {
+      "intent": "backfilled-evidence-device-side",
+      "line": 197,
+      "source": "device row for supplement #2",
+      "transfer_id": "tx-backfill-02"
+    },
+    {
+      "intent": "backfilled-evidence-device-side",
+      "line": 198,
+      "source": "device row for supplement #3",
+      "transfer_id": "tx-backfill-03"
+    },
+    {
+      "intent": "backfilled-evidence-device-side",
+      "line": 199,
+      "source": "device row for supplement #4",
+      "transfer_id": "tx-backfill-04"
+    },
+    {
+      "intent": "synthetic-complete",
+      "line": 200,
+      "source": "synthetic #183",
+      "transfer_id": "tx-sample-0183"
+    }
+  ],
+  "live_anchor_transfer_ids": [
+    "tx-20261209203208-00000002",
+    "tx-20261209203208-00000001",
+    "tx-20261209203209-00000003",
+    "tx-20261209203211-00000004",
+    "tx-20261209203212-00000005",
+    "tx-20261209203214-00000006"
+  ],
+  "re_reports": 10,
+  "rows": 200,
+  "seed": 20261209,
+  "supplements": 5
+}

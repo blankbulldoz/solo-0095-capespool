@@ -1,0 +1,1 @@
+{"abort_reason": "BrokenPipeError", "accepted_at": 1796849438.59, "digest": "f97f7f0c448de56c8e1a0cee4aaf37276f47ee973cd5698b331b0418d423bd46", "ended_at": 1796849438.85, "expected_bytes": 61630, "generation": 3, "line": "headland", "outcome": "aborted", "profile_rev": 3, "sent_bytes": 20543, "transfer_id": "tx-round3-conflict"}

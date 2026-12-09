@@ -1,4 +1,7 @@
-from cape import assets, bell, blobkey, catalog, certificates, depotclient, handoff, profile, publications, route, status, transfer
+import os
+from urllib.parse import urlsplit
+
+from cape import assets, bell, blobkey, catalog, certificates, depotclient, handoff, ledger, profile, publications, route, status, transfer
 from cape.config import MAX_BLOB
 from cape.failures import Rejected
 from cape.wire import Handler, Server
@@ -14,6 +17,15 @@ class Switchboard(Handler):
             assets.serve(self, path[0])
         elif method == 'GET' and path == ['cape', 'state']:
             self.json(200, status.overview())
+        elif method == 'GET' and path == ['cape', 'transfers']:
+            query = urlsplit(self.path).query
+            params = {item.split('=', 1)[0]: item.split('=', 1)[1] for item in query.split('&') if '=' in item}
+            self.json(200, {'transfers': ledger.listing(params.get('limit', '200'), params.get('outcome'))})
+        elif method == 'GET' and len(path) == 3 and path[:2] == ['cape', 'transfer']:
+            row = ledger.get(ledger.parse_id(path[-1]))
+            if row is None:
+                raise Rejected(404, 'transfer-missing')
+            self.json(200, row)
         elif method == 'POST' and len(path) == 3 and path[:2] == ['cape', 'operation']:
             operation = path[-1]
             expected = route.generation(self.read_json().get('generation'))
@@ -41,6 +53,7 @@ class Switchboard(Handler):
 
 
 if __name__ == '__main__':
-    with Server(('0.0.0.0', 8080), Switchboard) as server:
+    port = int(os.environ.get('CAPE_HTTP_PORT', '8080'))
+    with Server(('0.0.0.0', port), Switchboard) as server:
         catalog.init(lambda: depotclient.identity('headland'))
         server.serve_forever()
