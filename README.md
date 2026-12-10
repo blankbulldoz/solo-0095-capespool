@@ -41,3 +41,14 @@ docker compose run --rm --no-deps client python -m drill.run --lanes 6 --details
 演练须在独送阶段启动，在结束时回到原当前路由与独送阶段。每轮使用新的系列与输入。独立客户端并发发布并回读范围，发布流覆盖开放双送、正反向切流和原地重载。演练安排有意冲突、暂缓复制、证据边界后新写、尝试提前收尾、旧请求继续读取以及两端的独立内容核算。详细结果包含每次首发回执、请求起止与延迟、读取的线路和代次、操作窗口、每侧卷身份与字节核验。客户端使用同一单调钟给并发事件打时间戳，延迟以首次请求为口径。常用检查可用 `--workflow` 选择 `publish`、`retry`、`ranges`、`pair`、`hold`、`inspect`、`switch`、`drain`、`reload` 或 `evidence` 获取该工作流的摘要。
 
 独立自动化测试套件延后。上述演练和检查均从真实运行入口执行。
+
+## 交接值班手册
+
+`docs/HANDOVER.md` 给下一位值守人员的交班判定顺序、记录模板与干净环境复验步骤，`docs/handoff-evidence.json` 是同一次记录运行的面板快照、建议输出、操作响应与两侧卷实读。
+
+```sh
+docker compose run --rm --no-deps client python -m drill.handover advise
+docker compose run --rm -i --no-deps client python -m drill.handover_verify
+```
+
+`advise` 只读（`/cape/state`、两个配送端 `/health` 与按最新摘要的 `/proof`），给出 `继续 / 等待 / 补核` 与下一步命令；`handover_verify` 从独送跑到独送，逐组重建复制暂缓、候选不可达、追赶、边界后新写与旧流未结束的面板，并在末尾输出 `acceptance`（判定耗时、继续后读到的线路字节、判为暂缓时的原线路读、两侧字节核验）。

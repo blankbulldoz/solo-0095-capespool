@@ -1,0 +1,3291 @@
+{
+ "kind": "handover manual recorded run",
+ "topology": "Recorded on one copy of the code with local processes: the headland/channel depot, switchboard and ferry were started from cape.depot / cape.gateway / cape.ferry; candidate outage was produced by stopping and restarting the channel process on its persistent volume (same volume identity); the bell was a minimal RESP stub on port 6379 standing in for Redis. In Compose, re-run with `docker compose run --rm client python -m drill.handover_verify`.",
+ "family": "handover-ea0aa356c4",
+ "started": 1796859638.382,
+ "ended": 1796859656.857,
+ "first_publications": {
+  "attempts": 310,
+  "first_status": 201,
+  "distinct_receipts": 310,
+  "last_receipt": 310
+ },
+ "profile": {
+  "rev": 2,
+  "chunk_bytes": 8192,
+  "delay_ms": 22
+ },
+ "volumes": {
+  "headland": {
+   "identity": {
+    "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+    "layout": "contiguous"
+   },
+   "objects": 310,
+   "checked": 310,
+   "bytes_verified": 18029475
+  },
+  "channel": {
+   "identity": {
+    "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+    "layout": "segmented"
+   },
+   "objects": 310,
+   "checked": 310,
+   "bytes_verified": 18029475
+  }
+ },
+ "advice_latency": {
+  "samples": [
+   3.7,
+   3.3,
+   3.5,
+   3.7,
+   5.2,
+   3.5,
+   3.0,
+   4.0,
+   10.9,
+   4.5,
+   6.3,
+   6.6,
+   3.7,
+   3.6,
+   5.2
+  ],
+  "max_ms": 10.9
+ },
+ "acceptance": {
+  "advice_calls": 15,
+  "slowest_ms": 10.9,
+  "within_two_minutes": true,
+  "continued_read": {
+   "name": "caught-259",
+   "begin": 0,
+   "end": 4095,
+   "line": "channel",
+   "generation": 3,
+   "profile": 1,
+   "etag": "\"7107cc9717eaa0fd95e196d09aaf1cc4d3012cf03c8365fe047a4989bd24c4f2\"",
+   "bytes": 4096,
+   "sha256": "24585f264553886cb46e81a197efece4cc232f3139403a0b576dfdf49749d309"
+  },
+  "held_reads": [
+   {
+    "name": "deferred",
+    "begin": 4092,
+    "end": 4111,
+    "line": "headland",
+    "generation": 2,
+    "profile": 1,
+    "etag": "\"b1c97df1a406249688c9b31776af82f83600fd1c68422aaa7392d1d99fb7b153\"",
+    "bytes": 20,
+    "sha256": "a7d5a2262442f533e9186c69bf565d39ded4abf5a689b5d0ecc6edce5c33d7e1"
+   },
+   {
+    "name": "while-offline",
+    "begin": 0,
+    "end": 63,
+    "line": "headland",
+    "generation": 2,
+    "profile": 1,
+    "etag": "\"2c22a0c7431ecfe0f72ff5c9ecc6461e44a567f85e88403fabf9b1494c111342\"",
+    "bytes": 64,
+    "sha256": "a485b252a1e0325dd30a54e2056d2b28966625b8610874f94b38accdb7cd9511"
+   }
+  ],
+  "first_status_201": true,
+  "both_sides_bytes_verified": true
+ },
+ "final_panel": {
+  "tag": "最终面板",
+  "at": 1796859656.857,
+  "panel": {
+   "route": {
+    "phase": "solo",
+    "active": "channel",
+    "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "other": null,
+    "other_volume": null,
+    "generation": 10,
+    "paused": 0,
+    "clearance": null
+   },
+   "backlog": 0,
+   "active_downloads": {
+    "headland": 0,
+    "channel": 0
+   },
+   "profile": {
+    "rev": 2,
+    "chunk_bytes": 8192,
+    "delay_ms": 22
+   },
+   "latest": {
+    "receipt": 310,
+    "edition": "during-drain",
+    "digest": "a4f10bf553f8a6bae34c97902c7cbacb1a044807734e4aadc4c84f568e3e8dad",
+    "bytes": 4000
+   },
+   "certificate": null
+  }
+ },
+ "operations": [
+  {
+   "tag": "A-pair",
+   "name": "pair",
+   "generation": 1,
+   "status": 200,
+   "response": {
+    "phase": "paired",
+    "active": "headland",
+    "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "other": "channel",
+    "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "generation": 2,
+    "paused": 0,
+    "clearance": null
+   },
+   "ms": 11.2
+  },
+  {
+   "tag": "A-pause",
+   "name": "pause",
+   "generation": 2,
+   "status": 200,
+   "response": {
+    "phase": "paired",
+    "active": "headland",
+    "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "other": "channel",
+    "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "generation": 2,
+    "paused": 1,
+    "clearance": null
+   },
+   "ms": 6.3
+  },
+  {
+   "tag": "A-inspect",
+   "name": "inspect",
+   "generation": 2,
+   "status": 200,
+   "response": {
+    "id": 1,
+    "generation": 2,
+    "side": "channel",
+    "volume": "a1a5089838f043738a6a69354f90d5f0",
+    "edge": 6,
+    "missing": [
+     "23132af62cbe1c715f73be9147f7b7a8a2a5e2d39236fd5557e14903ffc7976d",
+     "28d6cace8ff7bc969c4fe5ec754af4932c2d9abb2e7e6f1dc46576fa7bd0b9c6",
+     "35b738ee962e2c390d53ea57a45cfb355a494a795f32f95314e1bbfb76e2142b",
+     "813d5bd6368e834210b9e43ddcdc3516a309cb3419bd2cba698e7a80e6e37548",
+     "9c740a3ebe52e915c7402b585f51bca72aa6d588a256f0a439f08933823b8879",
+     "b1c97df1a406249688c9b31776af82f83600fd1c68422aaa7392d1d99fb7b153"
+    ],
+    "mismatch": [],
+    "checked": 6,
+    "verified_bytes": 0,
+    "clear": false
+   },
+   "ms": 15.6
+  },
+  {
+   "tag": "A-switch",
+   "name": "switch",
+   "generation": 2,
+   "status": 409,
+   "response": {
+    "reason": "inspection-required"
+   },
+   "ms": 0.9
+  },
+  {
+   "tag": "A-resume",
+   "name": "resume",
+   "generation": 2,
+   "status": 200,
+   "response": {
+    "phase": "paired",
+    "active": "headland",
+    "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "other": "channel",
+    "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "generation": 2,
+    "paused": 0,
+    "clearance": 1
+   },
+   "ms": 9.1
+  },
+  {
+   "tag": "B-inspect",
+   "name": "inspect",
+   "generation": 2,
+   "status": 200,
+   "response": {
+    "id": 2,
+    "generation": 2,
+    "side": "channel",
+    "volume": "a1a5089838f043738a6a69354f90d5f0",
+    "edge": 6,
+    "missing": [],
+    "mismatch": [],
+    "checked": 6,
+    "verified_bytes": 36195,
+    "clear": true
+   },
+   "ms": 12.4
+  },
+  {
+   "tag": "B-switch",
+   "name": "switch",
+   "generation": 2,
+   "status": 503,
+   "response": {
+    "reason": "depot-unavailable"
+   },
+   "ms": 1.5
+  },
+  {
+   "tag": "caught-pause",
+   "name": "pause",
+   "generation": 2,
+   "status": 200,
+   "response": {
+    "phase": "paired",
+    "active": "headland",
+    "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "other": "channel",
+    "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "generation": 2,
+    "paused": 1,
+    "clearance": 2
+   },
+   "ms": 14.7
+  },
+  {
+   "tag": "caught-resume",
+   "name": "resume",
+   "generation": 2,
+   "status": 200,
+   "response": {
+    "phase": "paired",
+    "active": "headland",
+    "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "other": "channel",
+    "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "generation": 2,
+    "paused": 0,
+    "clearance": 2
+   },
+   "ms": 10.4
+  },
+  {
+   "tag": "C-inspect",
+   "name": "inspect",
+   "generation": 2,
+   "status": 200,
+   "response": {
+    "id": 3,
+    "generation": 2,
+    "side": "channel",
+    "volume": "a1a5089838f043738a6a69354f90d5f0",
+    "edge": 307,
+    "missing": [],
+    "mismatch": [],
+    "checked": 307,
+    "verified_bytes": 17162475,
+    "clear": true
+   },
+   "ms": 83.7
+  },
+  {
+   "tag": "C-switch",
+   "name": "switch",
+   "generation": 2,
+   "status": 200,
+   "response": {
+    "phase": "draining",
+    "active": "channel",
+    "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "other": "headland",
+    "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "generation": 3,
+    "paused": 0,
+    "clearance": null
+   },
+   "ms": 8.3
+  },
+  {
+   "tag": "C-finish",
+   "name": "finish",
+   "generation": 3,
+   "status": 200,
+   "response": {
+    "phase": "solo",
+    "active": "channel",
+    "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "other": null,
+    "other_volume": null,
+    "generation": 4,
+    "paused": 0,
+    "clearance": null
+   },
+   "ms": 9.5
+  },
+  {
+   "tag": "D-pair",
+   "name": "pair",
+   "generation": 4,
+   "status": 200,
+   "response": {
+    "phase": "paired",
+    "active": "channel",
+    "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "other": "headland",
+    "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "generation": 5,
+    "paused": 0,
+    "clearance": null
+   },
+   "ms": 21.9
+  },
+  {
+   "tag": "D-pause",
+   "name": "pause",
+   "generation": 5,
+   "status": 200,
+   "response": {
+    "phase": "paired",
+    "active": "channel",
+    "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "other": "headland",
+    "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "generation": 5,
+    "paused": 1,
+    "clearance": null
+   },
+   "ms": 7.6
+  },
+  {
+   "tag": "D-inspect-edge",
+   "name": "inspect",
+   "generation": 5,
+   "status": 200,
+   "response": {
+    "id": 4,
+    "generation": 5,
+    "side": "headland",
+    "volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "edge": 308,
+    "missing": [],
+    "mismatch": [],
+    "checked": 308,
+    "verified_bytes": 18012475,
+    "clear": true
+   },
+   "ms": 84.4
+  },
+  {
+   "tag": "D-switch-backlog",
+   "name": "switch",
+   "generation": 5,
+   "status": 409,
+   "response": {
+    "reason": "candidate-has-backlog"
+   },
+   "ms": 1.0
+  },
+  {
+   "tag": "D-switch-stale",
+   "name": "switch",
+   "generation": 4,
+   "status": 409,
+   "response": {
+    "reason": "stale-generation"
+   },
+   "ms": 0.9
+  },
+  {
+   "tag": "D-resume",
+   "name": "resume",
+   "generation": 5,
+   "status": 200,
+   "response": {
+    "phase": "paired",
+    "active": "channel",
+    "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "other": "headland",
+    "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "generation": 5,
+    "paused": 0,
+    "clearance": 4
+   },
+   "ms": 7.3
+  },
+  {
+   "tag": "D-inspect-after-edge",
+   "name": "inspect",
+   "generation": 5,
+   "status": 200,
+   "response": {
+    "id": 5,
+    "generation": 5,
+    "side": "headland",
+    "volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "edge": 309,
+    "missing": [],
+    "mismatch": [],
+    "checked": 309,
+    "verified_bytes": 18025475,
+    "clear": true
+   },
+   "ms": 154.7
+  },
+  {
+   "tag": "D-switch",
+   "name": "switch",
+   "generation": 5,
+   "status": 200,
+   "response": {
+    "phase": "draining",
+    "active": "headland",
+    "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "other": "channel",
+    "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "generation": 6,
+    "paused": 0,
+    "clearance": null
+   },
+   "ms": 14.2
+  },
+  {
+   "tag": "D-finish",
+   "name": "finish",
+   "generation": 6,
+   "status": 200,
+   "response": {
+    "phase": "solo",
+    "active": "headland",
+    "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "other": null,
+    "other_volume": null,
+    "generation": 7,
+    "paused": 0,
+    "clearance": null
+   },
+   "ms": 11.7
+  },
+  {
+   "tag": "E-pair",
+   "name": "pair",
+   "generation": 7,
+   "status": 200,
+   "response": {
+    "phase": "paired",
+    "active": "headland",
+    "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "other": "channel",
+    "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "generation": 8,
+    "paused": 0,
+    "clearance": null
+   },
+   "ms": 13.7
+  },
+  {
+   "tag": "E-inspect",
+   "name": "inspect",
+   "generation": 8,
+   "status": 200,
+   "response": {
+    "id": 6,
+    "generation": 8,
+    "side": "channel",
+    "volume": "a1a5089838f043738a6a69354f90d5f0",
+    "edge": 309,
+    "missing": [],
+    "mismatch": [],
+    "checked": 309,
+    "verified_bytes": 18025475,
+    "clear": true
+   },
+   "ms": 135.7
+  },
+  {
+   "tag": "E-switch",
+   "name": "switch",
+   "generation": 8,
+   "status": 200,
+   "response": {
+    "phase": "draining",
+    "active": "channel",
+    "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "other": "headland",
+    "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "generation": 9,
+    "paused": 0,
+    "clearance": null
+   },
+   "ms": 12.2
+  },
+  {
+   "tag": "E-finish",
+   "name": "finish",
+   "generation": 9,
+   "status": 409,
+   "response": {
+    "reason": "previous-line-busy"
+   },
+   "ms": 1.3
+  },
+  {
+   "tag": "F-pause",
+   "name": "pause",
+   "generation": 9,
+   "status": 200,
+   "response": {
+    "phase": "draining",
+    "active": "channel",
+    "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "other": "headland",
+    "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "generation": 9,
+    "paused": 1,
+    "clearance": null
+   },
+   "ms": 20.5
+  },
+  {
+   "tag": "F-finish",
+   "name": "finish",
+   "generation": 9,
+   "status": 409,
+   "response": {
+    "reason": "previous-line-has-backlog"
+   },
+   "ms": 1.3
+  },
+  {
+   "tag": "F-resume",
+   "name": "resume",
+   "generation": 9,
+   "status": 200,
+   "response": {
+    "phase": "draining",
+    "active": "channel",
+    "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "other": "headland",
+    "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "generation": 9,
+    "paused": 0,
+    "clearance": null
+   },
+   "ms": 10.2
+  },
+  {
+   "tag": "F-finish-after-catch-up",
+   "name": "finish",
+   "generation": 9,
+   "status": 200,
+   "response": {
+    "phase": "solo",
+    "active": "channel",
+    "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "other": null,
+    "other_volume": null,
+    "generation": 10,
+    "paused": 0,
+    "clearance": null
+   },
+   "ms": 11.7
+  }
+ ],
+ "groups": {
+  "A": {
+   "publications": {
+    "attempts": 6,
+    "receipts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "digests": [
+     "35b738ee962e2c390d53ea57a45cfb355a494a795f32f95314e1bbfb76e2142b",
+     "b1c97df1a406249688c9b31776af82f83600fd1c68422aaa7392d1d99fb7b153",
+     "28d6cace8ff7bc969c4fe5ec754af4932c2d9abb2e7e6f1dc46576fa7bd0b9c6",
+     "813d5bd6368e834210b9e43ddcdc3516a309cb3419bd2cba698e7a80e6e37548",
+     "23132af62cbe1c715f73be9147f7b7a8a2a5e2d39236fd5557e14903ffc7976d",
+     "9c740a3ebe52e915c7402b585f51bca72aa6d588a256f0a439f08933823b8879"
+    ]
+   },
+   "held": {
+    "tag": "A 面板：暂缓且积压增长",
+    "at": 1796859638.545,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 1,
+      "clearance": null
+     },
+     "backlog": 6,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest": {
+      "receipt": 6,
+      "edition": "lane-3",
+      "digest": "9c740a3ebe52e915c7402b585f51bca72aa6d588a256f0a439f08933823b8879",
+      "bytes": 2048
+     },
+     "certificate": null
+    }
+   },
+   "advice": {
+    "decision": "wait:resume-then-catch-up",
+    "label": "等待：先恢复复制",
+    "next": "POST /cape/operation/resume {\"generation\": 2}；积压归零后重新运行 advise",
+    "generation": 2,
+    "elapsed_ms": 3.7,
+    "why": [
+     "面板：代次 2，阶段 paired，活动 headland，候选 channel，暂缓 1，积压 6，在途 {'headland': 0, 'channel': 0}",
+     "目录最新回执 6，摘要 9c740a3ebe52e915…",
+     "证书 1：代次 2，侧 channel，卷 a1a50898，边界 6，缺 6，不符 0，不可用",
+     "候选实读：可达，卷 a1a50898，布局 segmented，最新回执字节 缺",
+     "活动实读：可达，最新回执字节在",
+     "已暂缓复制且积压非零；先恢复，再等复制追赶。不要反复 inspect 当作换线。"
+    ],
+    "error": null,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 1,
+      "clearance": 1
+     },
+     "backlog": 6,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "certificate": {
+      "id": 1,
+      "generation": 2,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 6,
+      "missing": [
+       "23132af62cbe1c715f73be9147f7b7a8a2a5e2d39236fd5557e14903ffc7976d",
+       "28d6cace8ff7bc969c4fe5ec754af4932c2d9abb2e7e6f1dc46576fa7bd0b9c6",
+       "35b738ee962e2c390d53ea57a45cfb355a494a795f32f95314e1bbfb76e2142b",
+       "813d5bd6368e834210b9e43ddcdc3516a309cb3419bd2cba698e7a80e6e37548",
+       "9c740a3ebe52e915c7402b585f51bca72aa6d588a256f0a439f08933823b8879",
+       "b1c97df1a406249688c9b31776af82f83600fd1c68422aaa7392d1d99fb7b153"
+      ],
+      "mismatch": [],
+      "checked": 6,
+      "verified_bytes": 0,
+      "clear": false
+     },
+     "latest": {
+      "receipt": 6,
+      "digest": "9c740a3ebe52e915c7402b585f51bca72aa6d588a256f0a439f08933823b8879"
+     }
+    },
+    "independent": {
+     "active": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+       "layout": "contiguous"
+      }
+     },
+     "candidate": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+       "layout": "segmented"
+      },
+      "latest": null,
+      "proof_reachable": null
+     }
+    }
+   },
+   "certificate": {
+    "id": 1,
+    "generation": 2,
+    "side": "channel",
+    "volume": "a1a5089838f043738a6a69354f90d5f0",
+    "edge": 6,
+    "missing": [
+     "23132af62cbe1c715f73be9147f7b7a8a2a5e2d39236fd5557e14903ffc7976d",
+     "28d6cace8ff7bc969c4fe5ec754af4932c2d9abb2e7e6f1dc46576fa7bd0b9c6",
+     "35b738ee962e2c390d53ea57a45cfb355a494a795f32f95314e1bbfb76e2142b",
+     "813d5bd6368e834210b9e43ddcdc3516a309cb3419bd2cba698e7a80e6e37548",
+     "9c740a3ebe52e915c7402b585f51bca72aa6d588a256f0a439f08933823b8879",
+     "b1c97df1a406249688c9b31776af82f83600fd1c68422aaa7392d1d99fb7b153"
+    ],
+    "mismatch": [],
+    "checked": 6,
+    "verified_bytes": 0,
+    "clear": false
+   },
+   "candidate_proof": {
+    "identity": {
+     "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+     "layout": "segmented"
+    },
+    "facts": {
+     "b1c97df1a406249688c9b31776af82f83600fd1c68422aaa7392d1d99fb7b153": null
+    }
+   },
+   "held_read": {
+    "name": "deferred",
+    "begin": 4092,
+    "end": 4111,
+    "line": "headland",
+    "generation": 2,
+    "profile": 1,
+    "etag": "\"b1c97df1a406249688c9b31776af82f83600fd1c68422aaa7392d1d99fb7b153\"",
+    "bytes": 20,
+    "sha256": "a7d5a2262442f533e9186c69bf565d39ded4abf5a689b5d0ecc6edce5c33d7e1"
+   },
+   "switch_refused": {
+    "status": 409,
+    "reason": "inspection-required"
+   }
+  },
+  "B": {
+   "publications": {
+    "attempts": 41,
+    "receipts": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ],
+    "digests": [
+     "2c22a0c7431ecfe0f72ff5c9ecc6461e44a567f85e88403fabf9b1494c111342",
+     "88cc16b0461a60fd49786219af711908103bca76b674c42d856a79ca81590dd4",
+     "8eb00d3bb3b358fc7d0ef0ea23bebf552a9a1aa8323f31975ac3969b386ca16a",
+     "8c3c7ede877bfc3da497c08e069e4ba9e238650ba1ced013f1928b9a48e05bd7",
+     "b19d7f65bab12f5f4f4de58201e590e71150a1d037110c7ceb1969ff6d090116",
+     "eea75c1633242583acca69bc995bf0332a1503ef80ea5f21e7f3f09f96f7d3da",
+     "a81c470930ea53d9390f2e4207a2d13d7942fb1af509361584bfb273fec165b3",
+     "424163995408553ff49f48cce7a39e48f08955f695c2daf1fd4046555355a240",
+     "beff694d1253a596074c7b656829a486f3acc778cba86a0663d3c2487e1295a8",
+     "e64991870c45710ab2042fa65ee5316a7e6d709aa97307af744708e1d262b95e",
+     "4d5a4b737c16b8420a46471284b12987d5a2417d02739f8c5bd32a570be26255",
+     "7105992fa0b4d3cf02a879d852a4a0ff922772187dfbb7ae69cc591af23e4b92",
+     "1f467a230f0263a383f44c0a766305949b864dd085f4a2ed6793bc7f5fcfc094",
+     "6df1fa6794533d9ed75e96cd63e542aa57af6cc58de6283af569fa01994e7ea0",
+     "8eb77f1689ddf74d9bdfb79779554984c11123f90ff839abfaad8c4fa1307bae",
+     "dfcef1556b06f91caf500dce7ebd8592dd41d0938945ad63938921e061e37db7",
+     "f1298ae31bbc068898947866f3c76f2c5054b3f6baef097c32a68d75a5237fcf",
+     "3a2393772259cb6d259a2ef3495408c2556b563b54c661979b0e438921ba1d57",
+     "0a0d63c1b3efc80ddf98b396b114c5f5ad0fee813cf74f2fb12d04ab7a2e85ea",
+     "7c58dbbe7ea6e351e7684c42a81d5769b334873cc1fd197f77f4d7d74e559fda",
+     "695520404ac91a4eae505fcf7f9237bbbfee90850b5668f6f31465f30c383824",
+     "28dd666ba0989b96174f2811b05696804aa4ebd379eec71b454e9ea26c980365",
+     "09b538600cbf218dfce28725fb1e393b32e893bba67b55335b240ab94089fe15",
+     "a64a765c840973ebdd5e5d75a3156f81a2197eac9c25416ebcc8eaf2118d3add",
+     "83e2b9dc30c5c9cb8fc83f0e08e398063027a4edb77c139ea593b4d8c7366083",
+     "5ce0399451ff0fb61fb1e57ade42ba0b4a567ee9098997a11ee317c9aba2138a",
+     "0c592abeaca3d27aa4a235eec20503de3b14a376a1d9c21bcac3983bcafbc18e",
+     "9a74e76cf706faff7252ea6a260112ae3853b44957a203d788fd40d8d8a34905",
+     "917a816e33c844ea8e2dfc938521136112a96cdb86cff8188636182f17f88790",
+     "a73aaaf81155435947511458d3dd0e5c68977737c9b0739d7f6f45817414bcb9",
+     "73f28035efcacb5cbd352e69106431f180712270ea1ea92413b4de6db719a6cc",
+     "afffc7d64ee0d4ed7359c4bf7815d10e535998cfb1a34df1d600fc0656bbdd3f",
+     "4896d36183fc6792149979b254dbd46c568281a5a5c3cac3a52fde3cadc97591",
+     "d9b563d5a4bd4ebae1a7c46dd74da3fee57c17468e0e97e3500e7f3aac9abba5",
+     "d0170e8f2594b7d3642a64fd4eda1e9eba16ce8098d17852e459ef8f5936ad15",
+     "66d1bf553aacfea17035c29f19762c4c7d3da02b1096a3a436c48363abd382bf",
+     "56df7bd7dbd4860df145ccaf7c5332ff24e29345376c61359c67ddb360e50d4e",
+     "fe829eaa738b5db346e3de54fa085030e778db853c85e8ae1b0c3ee16def5b02",
+     "0c0967906680150e0e7b571eeca4f971d20102bf91608c4fbd6ddb1af32dc1b0",
+     "19fb15f78865254e583553fb07ec6dd2f04fa71afa68b110b6ce0d99a509470e",
+     "928cb606a9d705dd30d9380180b1b578df09bce1454e492d71cb64243877f4ce"
+    ]
+   },
+   "ready": {
+    "tag": "B 面板：绿灯零积压且候选可达",
+    "at": 1796859638.699,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 0,
+      "clearance": 2
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest": {
+      "receipt": 6,
+      "edition": "lane-3",
+      "digest": "9c740a3ebe52e915c7402b585f51bca72aa6d588a256f0a439f08933823b8879",
+      "bytes": 2048
+     },
+     "certificate": {
+      "id": 2,
+      "generation": 2,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 6,
+      "missing": [],
+      "mismatch": [],
+      "checked": 6,
+      "verified_bytes": 36195,
+      "clear": true
+     }
+    }
+   },
+   "ready_advice": {
+    "decision": "continue:switch",
+    "label": "继续交接：换线",
+    "next": "POST /cape/operation/switch {\"generation\": 2}",
+    "why": [
+     "面板：代次 2，阶段 paired，活动 headland，候选 channel，暂缓 0，积压 0，在途 {'headland': 0, 'channel': 0}",
+     "目录最新回执 6，摘要 9c740a3ebe52e915…",
+     "证书 2：代次 2，侧 channel，卷 a1a50898，边界 6，缺 0，不符 0，可用",
+     "候选实读：可达，卷 a1a50898，布局 segmented，最新回执字节 在",
+     "活动实读：可达，最新回执字节在",
+     "积压为零，证书同代次、同候选卷且覆盖最新回执；可换线。"
+    ],
+    "generation": 2,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 0,
+      "clearance": 2
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "certificate": {
+      "id": 2,
+      "generation": 2,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 6,
+      "missing": [],
+      "mismatch": [],
+      "checked": 6,
+      "verified_bytes": 36195,
+      "clear": true
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest_receipt": 6,
+     "latest_digest": "9c740a3ebe52e915c7402b585f51bca72aa6d588a256f0a439f08933823b8879"
+    },
+    "independent": {
+     "active": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+       "layout": "contiguous"
+      }
+     },
+     "candidate": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+       "layout": "segmented"
+      },
+      "latest": [
+       "9c740a3ebe52e915c7402b585f51bca72aa6d588a256f0a439f08933823b8879",
+       2048
+      ],
+      "proof_reachable": null
+     }
+    },
+    "guard": "操作前立即重读 /cape/state；若代次已变，按新代次重做判断，不要沿用旧 generation 或旧证书。",
+    "elapsed_ms": 3.3
+   },
+   "down": {
+    "tag": "B 面板：候选不可达",
+    "at": 1796859638.706,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 0,
+      "clearance": 2
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest": {
+      "receipt": 6,
+      "edition": "lane-3",
+      "digest": "9c740a3ebe52e915c7402b585f51bca72aa6d588a256f0a439f08933823b8879",
+      "bytes": 2048
+     },
+     "certificate": {
+      "id": 2,
+      "generation": 2,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 6,
+      "missing": [],
+      "mismatch": [],
+      "checked": 6,
+      "verified_bytes": 36195,
+      "clear": true
+     }
+    }
+   },
+   "advice_down": {
+    "decision": "wait:candidate-unreachable",
+    "label": "暂缓：候选不可达",
+    "next": "保持原线路服务；恢复候选后重新运行 advise；不要换线",
+    "generation": 2,
+    "elapsed_ms": 3.5,
+    "why": [
+     "面板：代次 2，阶段 paired，活动 headland，候选 channel，暂缓 0，积压 0，在途 {'headland': 0, 'channel': 0}",
+     "目录最新回执 6，摘要 9c740a3ebe52e915…",
+     "证书 2：代次 2，侧 channel，卷 a1a50898，边界 6，缺 0，不符 0，可用",
+     "候选实读：不可达",
+     "活动实读：可达，最新回执字节在",
+     "候选配送端不可达，任何 switch 都不会成功；活动线仍可发布和下载。"
+    ],
+    "error": null,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 0,
+      "clearance": 2
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "certificate": {
+      "id": 2,
+      "generation": 2,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 6,
+      "missing": [],
+      "mismatch": [],
+      "checked": 6,
+      "verified_bytes": 36195,
+      "clear": true
+     },
+     "latest": {
+      "receipt": 6,
+      "digest": "9c740a3ebe52e915c7402b585f51bca72aa6d588a256f0a439f08933823b8879"
+     }
+    },
+    "independent": {
+     "active": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+       "layout": "contiguous"
+      }
+     },
+     "candidate": {
+      "reachable": false,
+      "status": null,
+      "json": null,
+      "latest": null,
+      "proof_reachable": null
+     }
+    }
+   },
+   "switch_refused": {
+    "status": 503,
+    "reason": "depot-unavailable"
+   },
+   "writing": {
+    "tag": "B 面板：停摆期间继续写入",
+    "at": 1796859639.687,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 0,
+      "clearance": 2
+     },
+     "backlog": 41,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest": {
+      "receipt": 47,
+      "edition": "burst-39",
+      "digest": "928cb606a9d705dd30d9380180b1b578df09bce1454e492d71cb64243877f4ce",
+      "bytes": 2048
+     },
+     "certificate": {
+      "id": 2,
+      "generation": 2,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 6,
+      "missing": [],
+      "mismatch": [],
+      "checked": 6,
+      "verified_bytes": 36195,
+      "clear": true
+     }
+    }
+   },
+   "held_read": {
+    "name": "while-offline",
+    "begin": 0,
+    "end": 63,
+    "line": "headland",
+    "generation": 2,
+    "profile": 1,
+    "etag": "\"2c22a0c7431ecfe0f72ff5c9ecc6461e44a567f85e88403fabf9b1494c111342\"",
+    "bytes": 64,
+    "sha256": "a485b252a1e0325dd30a54e2056d2b28966625b8610874f94b38accdb7cd9511"
+   },
+   "active_proof": {
+    "identity": {
+     "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+     "layout": "contiguous"
+    },
+    "facts": {
+     "2c22a0c7431ecfe0f72ff5c9ecc6461e44a567f85e88403fabf9b1494c111342": [
+      "2c22a0c7431ecfe0f72ff5c9ecc6461e44a567f85e88403fabf9b1494c111342",
+      5000
+     ],
+     "928cb606a9d705dd30d9380180b1b578df09bce1454e492d71cb64243877f4ce": [
+      "928cb606a9d705dd30d9380180b1b578df09bce1454e492d71cb64243877f4ce",
+      2048
+     ]
+    }
+   },
+   "recovered": {
+    "tag": "B 面板：候选恢复",
+    "at": 1796859639.794,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 0,
+      "clearance": 2
+     },
+     "backlog": 41,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest": {
+      "receipt": 47,
+      "edition": "burst-39",
+      "digest": "928cb606a9d705dd30d9380180b1b578df09bce1454e492d71cb64243877f4ce",
+      "bytes": 2048
+     },
+     "certificate": {
+      "id": 2,
+      "generation": 2,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 6,
+      "missing": [],
+      "mismatch": [],
+      "checked": 6,
+      "verified_bytes": 36195,
+      "clear": true
+     }
+    }
+   },
+   "advice_after": {
+    "decision": "wait:catch-up-then-reverify",
+    "label": "等待：复制追赶后补核",
+    "next": "等 backlog 归零，然后 POST /cape/operation/inspect {\"generation\": 2}",
+    "generation": 2,
+    "elapsed_ms": 3.7,
+    "why": [
+     "面板：代次 2，阶段 paired，活动 headland，候选 channel，暂缓 0，积压 41，在途 {'headland': 0, 'channel': 0}",
+     "目录最新回执 47，摘要 928cb606a9d705dd…",
+     "证书 2：代次 2，侧 channel，卷 a1a50898，边界 6，缺 0，不符 0，可用",
+     "候选实读：可达，卷 a1a50898，布局 segmented，最新回执字节 缺",
+     "活动实读：可达，最新回执字节在",
+     "候选仍缺 41 个目录对象；最新回执在候选侧实读缺失。"
+    ],
+    "error": null,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 0,
+      "clearance": 2
+     },
+     "backlog": 41,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "certificate": {
+      "id": 2,
+      "generation": 2,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 6,
+      "missing": [],
+      "mismatch": [],
+      "checked": 6,
+      "verified_bytes": 36195,
+      "clear": true
+     },
+     "latest": {
+      "receipt": 47,
+      "digest": "928cb606a9d705dd30d9380180b1b578df09bce1454e492d71cb64243877f4ce"
+     }
+    },
+    "independent": {
+     "active": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+       "layout": "contiguous"
+      }
+     },
+     "candidate": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+       "layout": "segmented"
+      },
+      "latest": null,
+      "proof_reachable": null
+     }
+    }
+   }
+  },
+  "C": {
+   "publications": {
+    "attempts": 260,
+    "receipts": [
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     186,
+     187,
+     188,
+     189,
+     190,
+     191,
+     192,
+     193,
+     194,
+     195,
+     196,
+     197,
+     198,
+     199,
+     200,
+     201,
+     202,
+     203,
+     204,
+     205,
+     206,
+     207,
+     208,
+     209,
+     210,
+     211,
+     212,
+     213,
+     214,
+     215,
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223,
+     224,
+     225,
+     226,
+     227,
+     228,
+     229,
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236,
+     237,
+     238,
+     239,
+     240,
+     241,
+     242,
+     243,
+     244,
+     245,
+     246,
+     247,
+     248,
+     249,
+     250,
+     251,
+     252,
+     253,
+     254,
+     255,
+     256,
+     257,
+     258,
+     259,
+     260,
+     261,
+     262,
+     263,
+     264,
+     265,
+     266,
+     267,
+     268,
+     269,
+     270,
+     271,
+     272,
+     273,
+     274,
+     275,
+     276,
+     277,
+     278,
+     279,
+     280,
+     281,
+     282,
+     283,
+     284,
+     285,
+     286,
+     287,
+     288,
+     289,
+     290,
+     291,
+     292,
+     293,
+     294,
+     295,
+     296,
+     297,
+     298,
+     299,
+     300,
+     301,
+     302,
+     303,
+     304,
+     305,
+     306,
+     307
+    ],
+    "digests": [
+     "dce9f98dbdbe5d6bd9fa2e740f32026bf36ec229ba365d862f29233365a0a65d",
+     "e134b0b3f3ca0e3d8f9d7d6f4f4190af21875a6f4623cf8200a4751651eabc24",
+     "82e905020c195f19938651297062ef7b1012aa0abff6313988cbc7a20702267d",
+     "96fa36d9a2e71aa33f9854f9be2fcd84064b9563a51b712da95bb13895203708",
+     "af8342212ffe0310780b088b462a1ee3b307cd3c7d4d6e9bb8a26e8152c1e05e",
+     "102a04cf6e2506a8b496b9b4b94998fa2cedbcbc9735a8b7088ba9cf359c93a0",
+     "0d29900474b53124f747cd5e3b4b4f588f5308deeb3768230a3844e00f845e0f",
+     "c1abb6120eee8ad9cdc067002697dae01f0a9b29821c0e68e012031c09d6fa87",
+     "1d3ebf4d90e0cd360a4b0ef2b8975d69868b15e2c2f43f4f630c5807c0ff46c9",
+     "685834c90c31cb9dbe02d19641bf17b070d168021ff50b14f08ccd0492318c62",
+     "650ef064e85c4b808cb6dfcbab8286b0706873739e0e58d0eeba425dfe081da1",
+     "8bb987d8c361651d74eac99eb7a4bf8e8a4390a39633c31eaeabd422b5e85a72",
+     "86c48d5181b2f2632623630e51fa105d1ab95a96d4429c406603c1f9ea9060f3",
+     "da3d88722aaa49a19a8e3130200b18b2f968d5e2ff08db02905a439aab69c720",
+     "6aeb6afb4674fd08d34037ae905ada56cb0bb99813e0e8983bc10158d095d9a5",
+     "2ebcd36f0d664a05b5b8a4b75dd6e118cc307514df7af2b26bdbabbee3382559",
+     "34e717902062d7470515cedf7f265fe2fb9a124a006bf087bf7114cba000b1ac",
+     "1f39fe787b376ec817678013a1c164fa3e47773e02930139d9ba9ca7ab2a76d7",
+     "237faee9e36c43672965d75df45e34ff4f2d544e44788e09b9ecd18ed0dc82bd",
+     "ca7ae0f9e45e09bb87820ef1e9f3cd30b32e8984a4fe9659e2dbbf52968fa349",
+     "77b87d6431b61a6fa55da7e8cf88d92d51b5e92dfc3cb86efb03f80daae812f4",
+     "5724d1629b0df4393a9597b9ae946fbabaa53d5a8e49cade58c02ee70d380049",
+     "16d14254cd7be5121d76b7444f3db3a49a8f0139556f14749a91552e4e5f9710",
+     "9857abeb863d851c2989e3ab8987106439d3fdb439cc30cc229628adad088882",
+     "c90f8c1c720a42ae615502a6878863bb12d0b40f0b55ad2b18ea262c00b60afa",
+     "13278e96d395f94eb13f5673ba52e6ad5f6a2844b734dc2d46b236aad6389756",
+     "462a22d3e4f860f79a5dcd768a262eb047588a23573a1a9142b0435b40d970f7",
+     "f6a1e46afdf9946619b44c9fb132f5a62b09497a0fe90d229fecd860d86e79f6",
+     "33bc921831dbf037e6ef5a7e2d76b307db44f6dc7a4d0b1ff12f36e87b784a3a",
+     "81ce8271302b559967552877ca92689be3322b5f13453182099ae6ae8db86ed3",
+     "9b01333ab14d07348f33e790c6c2d17b08387c225f11b8646257f4986b4de55b",
+     "2d5fcba437429f94ce69cabf01d27160da31a8817a4d2a668822d7ff4504a398",
+     "c92f895614161e049cf6535b250441504b40c81bf6ccd80c90866201952fab9a",
+     "245f1af6f1b4f491577951b976a3f445c9f59b45061ab6b41f790efc188624c0",
+     "113e6105fba8a1c5e227277b085ec01f5e97787cb570de617c942cc1c1ef99f0",
+     "062733dfff4a4e8568e97fe08e6665ac07ffedb7a38240355837faa150bc279c",
+     "4677f81ae9caad62954d00c7e023510e32634f93abc363cda294dec0890eabc2",
+     "279f7c01439a50fa137664c4e297628b5970e421e6511597e656fdc0547ec393",
+     "b08cae41e62fa3fbeae525acdd860e332e59f7656da2ea57012e53abf666ac68",
+     "adede255a9fb302d4be5b38b27716c5a555f7b4c0818deb3b7896de22f69a153",
+     "0be19c3e42d357f10164b8f492d782b6df84472c2a79175fa7696d5d8d443477",
+     "9f86baf01ac39b5c9ea7b03bc41e58e3429e08589ef9a5832d08a74abcd32086",
+     "6eda9d7a109ea5ea8c4b7f9baddeb819bdab8102e4eec52b8fabfd846d251c6f",
+     "707d088823db26f9f84a177ef32a1805e40c4105164b8f72a61e809d3a7d8113",
+     "1e456f910c7ba6f4fb04744b125a51a6829f80364a47a9c2cedbf5eabad3ad64",
+     "a485e2f476850e99d263860cd1c5806660f7bd4e1199e4f084248b3df6be423f",
+     "ebf5c0d0f7ffa108f2dc5e3ea724622a89642ea2c2614509cd2dbf1fe0b94d25",
+     "1167ca57c9f25f9da37670ea2a470cd16ae51b69a170e18dbfac1fc9c43a60b2",
+     "2c3602e78da31dba1010ea40327080947f73e6bb4b9b5f790eead6ca82a2535a",
+     "45f32c2aba06170cf5ba1117f5649855c65a712dddf940742ff2f428f71ca892",
+     "5cf479ebbf155cd14b101f3bbfd444be8f612651645c10ca9c43d2c402e9cfef",
+     "e212c7e78f0b626aa105b869e1ace05e2c466d6500473f8cad8eea228682028b",
+     "f0aad20dba2e4f38d56ea1ba676844e8fd50b89b650dba9de5631db5fd1c0c94",
+     "25026cf10808bbf7afae90d2b3febdd9d9235728a714fdb58af0514bc94987c3",
+     "8634535c5ccd2e2d8ea78e025554185b793495cae4655f7b4aa576ccd05eb50e",
+     "ee1701aaac29d28ec803ea34548dc3f795367b3f60e77848510550d4e8ad25af",
+     "55760bcdd41c730c9bb76ed52c74a5ba0030ac7708c5566552c1d64bd6d65d48",
+     "bbf718b2cf376d1783c68cebbcfad0fd7753ffa3783460b88fb94ebe5350b30c",
+     "d400f6b6b7b4305b23d5b49236c34f9fb6d9f03ad8450c779122d5282ad79c15",
+     "d75eaec2819e15fde5ed7cd661b229ff35df80f1bcb80c330fac49982765f572",
+     "3e77b92799113181a9c0addff3b44ec99b457dd47fbd81193ef8db5137539fce",
+     "74e6248f446ef79e3b8c26d115ff4f6d982fad325e54d7adbb0cc5a19d934cdc",
+     "354aee334c8d3681ae4d2242f0a33c20bee036ae43232f77ab4f560d1854d96a",
+     "72dac30859992289e311b3b0f80e64c45ae02f1567151139e5b0b621a234d389",
+     "41b11312276faa0abd34b235eb528bc032ca3875cb6d7808fcd330486b023e7b",
+     "d94c555573a553b12abfb21231d8943760109a5cbb6e7143d23283ab75a5d6bc",
+     "5074393a1d0d143017054be9b1867479cce8acad99bcb00210d0a295825b6297",
+     "d0fbebcc3d39269fc8bb8c6120bbe0926d99664ef822415810f3c1113f2f95d0",
+     "b25a0878398ce4c3ce496a77ba89f4dbe9aae7576b627f7418d0ffca449f6e15",
+     "975d3131641e05f65568f916c10f3ca51522e5aca0e90e6b67a9716b9f1f2e2c",
+     "6014140e9e3e74a6dbcabb5a2fb63d09f13a514e7de14560f2c71cefe0c48547",
+     "325359b37681a072523ce3e174befd71d54be0fb2cee016f8dc23b0f3ea5a6af",
+     "f5ce576b336398afae0cf627fe0a61bc898ef57340547f44de1275c1b04a2142",
+     "ec6cd5ca24892d08c66692a7e86c1a22643d0b71822e3b6f4d5ed5f049b56a85",
+     "7ddd3832d54791d804543d3817e0fb1a5771923af2c0f8e0ac5c93c2bbd2d677",
+     "3214dffc3e63d74fe4f931059cd11efdd3329503b7485c67a0b3a991ad1bd0fe",
+     "5dbbb3d4804f0287b748aeac9bddb5918fb7ba447628401cd4aa03a532a6a354",
+     "1352c6d9f68039f453bd0c7738dbb14db1b16edcb800330adf446237c7d03830",
+     "72d9c8c6c5155c0b05187060306ac72593426e41af2f0ef1b71bb20bb7506714",
+     "916fbfc37515ad713ad6ac99bfd7535da83b6b8b4fd0464d7d916c36041b9c66",
+     "eacf4a8455eb6f2886665138dec19218ca35cc9efdea405c5185fbe6f5221eff",
+     "b4fd449d5451e4d6154bef5e8224b9ea3531002b45b245f5ebb556df495df4b7",
+     "4de269594cf3ce5a99c944b0736bcdda39dfc24a06a994851cd6d14cb5f0b5aa",
+     "8a4c46f9ecd79170fe3eeb5274fb46e75339387280134a723fcbe079f148e662",
+     "cdb2e2886449737e9d941d4be3ac1cb36bad0e3d983b2e556780fb18087d7847",
+     "cfaab676ec55633cdfd300c56200671d1b455568e0e383d706cd3ccd6adb67e4",
+     "409b64d42d82bcb571ba2a593669e47199ce9b9c3785bd84e8c51cee966b4d0b",
+     "ef8926230ebfdb42932782c5b24fc0f9a95913cceb7c5bafb3588377f8381f7f",
+     "f4c7aa26fe215e830279814d14d7fa15cba1acfcb3a5ca4e7102de737db1da5b",
+     "7c13485f04644e0b61191b62a6ac98ebf36850de6a949c12fefee503dab165af",
+     "d89fa2a6f23ae759f533da78ea81375130b0e1e4b59a7ac0646b8627dce9a543",
+     "c752716aa4c3339c076d19171d3e903c04149ad6923d0aae85904c4724d2346c",
+     "f016237bfeec949e100285316a3b2d6840e67092ea3729fa6a46d1fe443076ef",
+     "ac30a67518c6a625156d0511bf6fa69e97206457fd44201c65cb780304f09548",
+     "4d9043915fa069a5ceac8a5bbb7571dd2a42fb64f4edd78ca720bfc28b133e7a",
+     "d85884cd996c0dc584e8f5ec58040f1353047aeba4bb01c5047c90df4e42c99b",
+     "d118ea77d2683dfb756e641bdfc7cfa1a06208ec68b5140a2ad1c75503d7ae49",
+     "6c0ad7ae3ff2bb79498c48289f531b5d9fa51c8efa2e4661175629417d426d60",
+     "a92642f3cb6cc759972404af99c9cf94fa778682c1b00ca9ea3697321564622b",
+     "e13d7d6aff5864293a9622e8b0dea2460ab27471fb6d0561a58379ebd89f7cec",
+     "fe70796a48a33d6ceeba08db16af44a8007129dde9951f6a3b8680dbb5f24a90",
+     "7202016fdb8990fd9c06ddb9991c57cbd72f9c8cc39fb58595b7def423084b1e",
+     "4f476a3e0aebe44093c2e7800cfd3ef93edaeb82a672c868df502d85b04f88af",
+     "b83d874200fb3f18d11a7306d09db06eb998f731e8bb29824ba41e42ad385bfa",
+     "b32b8e3d3589dd63b42f3fb62188790f839523b867dcdb246612e792e8a24161",
+     "643a4520fc83b3b3f71eced254c66dfb51437c60795e7a08dc73e46284a7f234",
+     "a6359bd8c808b8d4744113b291a9d7a7f7c7ff1f15142dbc3238e91005e78248",
+     "5177011f14b1c35d3f67f82b4caa7b91aefc40fca419c9cbfdfaa9a55f62acfb",
+     "40fc47122bef2363471cd53024d211faedc3446247c851d92baaef12e2dfc497",
+     "7f4da9ffa3ee9f49e6b4cc7f8589a282e437b4bb991817396ef6997b6b84ac61",
+     "1f433f6990f267a5ffbc6739c7a4c1dcd4ec645abf96756f432645419f4702e4",
+     "aab7bbc06ec784ac28fd81a9c7e6e43219d979d00c5694a9540f8035a52f81e5",
+     "de2c932ab5f30b3051c33c9aa9c137c375fdf0025f8be01abdcb12a6da0db277",
+     "4779f5353a0854b789a51b57a3397b887c1218ea6d919bfc107da44b451ae9b1",
+     "e21109bf7d83c1157ffd323b5d78e8b78b7674344b97ed8c3e85b5974ff61af8",
+     "29346bd7af6e68095dc9694ec953ee2423626c843dd555770ff8780042f3f10f",
+     "4e271a1ee3578ac96388b0aa8ce5170f363a927d844ee1563e734dfcea49a2ce",
+     "a6d8f81fac7783f9a900f9f38008081498309701009711219edeeb1075e6eb7a",
+     "38e065a63d04061d2362187889d3c219325ac896a0e8d3bfb92cc1d83aa468f7",
+     "ad3500a2db88d3d1b5e5c0fefc97943252823253946b7bcf4319ac22af788206",
+     "5dc38ba106add5e49de35e5f3d10aad173a49ecb1da07348e173c3c42545f8de",
+     "c097a47ccb034c60324c2314e680fec6f63c4431bcb619784d29291546634e1b",
+     "e4dce02b4e396f0500503b62fd4d5941bb9daf607b142926ad8e5b887d0cc22e",
+     "ef5a1c42289b99cd86a9c2cfa3719b0b42fa7967fea26ab5e75d7abf45029823",
+     "7e9192302be55322a4dde19afae004d53cbcd4d28b8c876b214f78067b2d63d9",
+     "eba5f4b873925a388ea4bb4818717e39ba90a3511197aeafe2ead32a91a3fd86",
+     "a42a3be50519ed79388f99e03c209897a53f22fb48742c028dcaf7b070a337a2",
+     "8ddf8ea0d366b8301d839ca3993ca932c7ea511ff2dab9e10427b34654c57c04",
+     "cae355e46742da7214ef2fe385eb1ba3619dd4e7d2e17cfa22a48a48e73f3907",
+     "4f4c6c917b683b4ba00e4a2fd12cccae610d814bbabf3399ed6d619c765cebbc",
+     "1e6a76e48ab3d7428a69bf195c17e655e46089860358e7a1de90c74929694f8e",
+     "4dc4b16cd2cdb305fe2c11eab72e7f06abb202687cce0b7a10303147f82a3014",
+     "a05b0c2ab675854a8bce5de02ce3fe79e1e57da8559e4eb88e430a0ae2c73729",
+     "24df243e54fdb8afc21d31fb3917fb5734f0e48a743d3a4d954b8a85b6397797",
+     "2990cf0fa7537c1caa96d10f0a0494a162ef20ef5be3d832da11b946f81b7b86",
+     "4dbc9eb33c59b1b1bda3a1010c5d2596863e79784e9ca0b0e17b3f598485cf0a",
+     "3218aa560e19d2f7a8b8c4bd28fb514bd0c046d217e2d6a801479503d5c7c1a7",
+     "97f062635b1f670a7b42cddfa6a963ddaa7207840e290014c08991871dc92f7b",
+     "2b789d2b0947f3338294c782a49c2e19de487408b6233be6574496688cde76a5",
+     "13ad89ec7619a29ef253d1ca0560b682a01016a9327f4291a3ee2e0bede1ddeb",
+     "5a4e41853207861236224f55f170343fe1b92549f3ae95674b19841cea90b087",
+     "d01874cbd0e06b62c956cf404a15eec4b863a50fe45f2506618e2a0c4b3bbbdb",
+     "150594993444b321db271b3abc7500d9d13ee6871afd3e15b733198b3ac0f163",
+     "cdc973272733dbe920dfca63e36c6f37761711db8078a3c1aef21f9c62321085",
+     "7bbb562e3716ff29634e2c6a1b5a31514439f1a6835fa86539c69526b7579655",
+     "e98ca29b9169b4b260bda1586157713011feedd2080fa38fdd84b8934c774dd1",
+     "829017848a276b0fd032f88982ddd3f6b2e591d63a21a47fa42e68ecba470ab7",
+     "2ee2c27467b3556b34d792d866a21c3ae0232f35f7002329a7ec86314b02adb2",
+     "1306f6d14a9aeea1150c0510734fe80392c976fcd0effaef1ac283b7b0e33903",
+     "d2a933b3061bd9f39d7a0db6d5e816748cc13a4555dbba02bd7f90ef6d8b85fd",
+     "61e26e2e33b9d6275150e5dc878d9f4085f6fb999a9c2f6d1a36bc40511c6614",
+     "6065bab748fc3b528292fb8d92c9cac7efe397f1b0e5610102232b2af1d34379",
+     "76a44e77784545efb4d127df8dcca6b903da81e9a662ab2a9058a1bd09263295",
+     "f93b406522347e8ff1487fdaaa8406178a4df4bba40d18edf56aadeeced4b277",
+     "11a90ced245d2f6d988b39bb544d75f9c3509532ae767a3a990d129ca68b3016",
+     "980690656fdbf9fdb9d22989872a863a004b4fc0f67f8a8813cfa68c2b221907",
+     "1064cd417167d70cae524cd543561f4dff012147773ef350a35eb1148807e3ec",
+     "f321fd1c57cd5a7b5779c1c95e0d6b03c6ad9a1583a0dd862910a2f1f33a6dab",
+     "17d3485af91409d2b6e57cefea861c65a9140ac6cc6e8a0359811fc09f4cd7d7",
+     "179c8a6eb22b1a1885dd5136329d84e7ccf5f811d7843b5720e656a5a6722827",
+     "94369e948b8a9756d145019a03c5a8ec513ed66bbe6154617ef33178fc224cd4",
+     "b9826eeff7d6095b85d4a166fa66a06ed6779cb4e837531b15de54aae55c4beb",
+     "64c258d4a5794b119c462587fb1369ac8dcf6a62f93a6473541c99ee8464eb38",
+     "8cdee1b9e773173d27c2b2b0ebd9796d612a83a97f78905c81426922ca205535",
+     "75a65e211ba5e928255207644e9fd5203b087516c7ac5c2d4361d92831e1ddb8",
+     "274e628b64ebfef6ac4b06c14a243118f7648ddd87fe20301b31fd17feb69f44",
+     "87ee5d43fae70c1f2a9e177512531f891a87df989de7ce2109721dd608c4d272",
+     "2a69999a402e34583580c671b0d0e8ad1a5c308eac31fc4662bf90974a402cce",
+     "737cf52f50aa109cc883ebde92a650bdc27b7a5032231ee9a4dbd0f46e75aed1",
+     "64124dbe70d50e4b0b2b60c219fd35d44adc80b419a2a07883375445493dcf1c",
+     "972011346867f048c12ca3f62f1f032eb996f3a9cd9019286ed9033841e846db",
+     "b29d1058f3678ee8c3f693f0097b97c5bbbad33771020ac73e89445e2fa1596b",
+     "0ccf612e6695e1e26869389919556027b0320f1fb512d60d56dfc8f90932d6b0",
+     "28a27d0a06be49dca4023e65ad1537954bc0f574fced3e8199d867eece214b2c",
+     "9739948d967d04f41bde773f987f7e4d6b1340a44eae3ffa192b1fc3c1415b6a",
+     "8ceef84d782216f0689090d84dc3844b93a61f126906b7b2e22a3670e4ac9950",
+     "06d71fc2596f2172a22af082516ab4c9aeb1586b278eccb130fa91f642f85008",
+     "d76d8ab55d67c6f7eba88d8f5f6a7c59a3a66c6438a3fa5450f23426f1100dfa",
+     "352c480e0d83e1752e88dd2fe7a5f8827c4c427a524850be88fc365b45c451e3",
+     "4393ffe51d5eab79728e6469f9ab33c39897adb800d506fab576206d6c6e3143",
+     "1c18f1cacd058c2e5ad5004a9bc9c11e3dc5355f5b0dff78abf60eb9abdaae47",
+     "2fc87da42ab334141137a6e25045b11ee651636750496fde3a2dfced87f64ea9",
+     "76063acb92d8b946523ab932c92be79f8b3fb55f2fcee1733cb7c54ea460b3a5",
+     "b0b647c91b80169a47b80d4749b12492a230e9f2fbc6c86f91de3ccc92dbee1d",
+     "03ecb38b9fd0352167e23d9b536ae8bc8e3551c2a6dbfe43fa8a391192c9a484",
+     "4e447b2c05ff8e15c2b212c385ce38c5adbbc7b5c71799a7bc2a49f0d6f14afc",
+     "4401f91572ccf4e391498a71d220e7446d28b6a2a5d98ffe1c33485cd6f43ac8",
+     "cb56cbc7f84635980e0be026e3c4902240209f201d639402482415105427f0f7",
+     "de81fca0eaad9ca30ae0f0bcb4b56a48a31d22054f1fa1de0ae025155c96fb9c",
+     "4a262ddfd2eb1b6546aa81b25f178aec3757833ddf038e2284855bf709b895e1",
+     "b90a5fec48412f54b952fb15c644b94c4caceb6d404bcc0ccb8761ef9cd1b3a2",
+     "9b63c76456c4fd9c58743e272e348c067794907e820d15178f34ae3fd84734ba",
+     "1547f21ad01dfe9c665dcc3b3d59f85bdca163891d321e4e1445e3881c91271d",
+     "11e6f2393398a185af7daf2c20019252fae8cb2fbe87316c85f47c3929aa75e0",
+     "b7aef45d7b58266594927cb8e31736480b34c6a13bdc3eeb8cf20ed3b48944e4",
+     "d4c6136d83217036eeb8e66dfbb5132c42a819b3f615369a7e135e0bcd8d9d57",
+     "06ff1fefaaca40ac473b3aacf994b58417dfdd213bcaba89b9848bbb38c4ba6f",
+     "6afb954e9f8e21ee3b4bb4899d603c9b090b6fedc40efa035828333c7e85b7c5",
+     "1b5868a278d4f2eb0bbc34fc483341f01e1719893cd0327b9dfcb37003df7bab",
+     "2be6165229fd183fe21d7b9f24c08414c683a2af220b26a07df9f23aa838bf19",
+     "fd4fb502ec804dbdf5e5d417b28a3958633905b43d6f77612d5f7dc27e8e8bf4",
+     "609b801f7387db6762d789e93914c9c242d4c11adabe4dcf720aa8b2312c11e5",
+     "396e83e858b87b4e17ea992ffadd24faf0c6128519d2d5e8f5200bfe6b50df76",
+     "c91d44ebe26c862395c215a4bfb7222460c73328d8dde84dcda60c8a094fdbdf",
+     "a3296bb318e2f283e2d697f1b35237a3d9ad2bb5fa480215947bab060d5b782b",
+     "e6656eec042579fc5ba2c182cc8bc8c2a2d2103bd9960b44f6d4afc49f780fdc",
+     "6c970dd10eff74a33aa10888c95ca5f5d0bea0d59df864a81ad2ba2929e3e0f8",
+     "54a3f34270d710e31c7eb72a874c0b71ff057a91cec553a9d210e07e0afda9d8",
+     "cbdd8b04e763204f71d9ab74bec4d41fd6629b1ee3e7d06ef8f5b06f37d7e61e",
+     "a19f4310b489f8fb744c5b7b3aa016b257620d16d403c85ab81211b71d4a6b5d",
+     "efc9175a862847ce4d4714abf65af138eb0cb0304a8121d83b610590dc2c70f2",
+     "fc3a4f943479332c41d9a1a143a4cf1a34eae956313393aa16fc7cd5edcd7ef3",
+     "9b315bb3b318399ee1d1e5833a3fba75d2cce83a7e58c1ae00ef35801e30eaf1",
+     "af7252962af3d89d5cd31c8c1b558178d158b590a042bbbfe9c120b89989bfad",
+     "faf972f4f882da9e16d9442215e425129b0578650151cb79f5244f62f92b47f8",
+     "c7d36376c82e43718a5508fd51e53ac446bf1bf61158f1352a7b1d7246bf17a4",
+     "d00e3c091436275dc9fc1c73151189327fd14df4284c91258912c2f05aa793fb",
+     "c2fca98845267f18fb29994012cfafc275d0222df62c2faeac9ebe84f93ed2ad",
+     "bda3947fedbdea93666399b390686148063763ecc5ffd830fe0fd0ddbf70418b",
+     "2887ff6d4591b5648de743de63bb7e02ebbe5f7e8ba25e77e06f277931b2b2a5",
+     "44e7dcde3b877188453ddee5decb3bba06a92906e878741699590f67adedbfde",
+     "da5b1dcd719f04365287f244f47b261262e3ec7dcc2c620eac8ab670b92e0c24",
+     "76e742e0b540a640a49a8a451e813ad481664bd3efbabee3a7b5258c864b1d0c",
+     "6b95cbffe833c641ef5a58157ef87e7551bac170b43aedcd87ef3db965c44d30",
+     "df1e03c5e0f55a36e402763e8120421dadc587c1ee902aa3eb26e2b24fd106ae",
+     "f21dbff57f8d69c08b74a8f206821fbf0cbeb95224085b9d77fe4fd046a3d3ee",
+     "24909cb8eb0e4c141c535b71326db8561ba8bdabb718ce7ce299c634b0ebbe21",
+     "686e5075dd9424aae533478c25e07c85aaa08295be15ef36d2db8f531a70c6b5",
+     "dfe71d78b4e6648715af29e9fb17a04f75e19926e8756b0d72756a840b1c3f48",
+     "bde43bd737628522b606b6789560934717e977cd17766f9dbf5141857e2f99d4",
+     "2643d4fdee28697219c18bb97075183722cfef227ed26c4834091f254cb62a5c",
+     "740a3b706cdb66c2b029fb53ee883c4292c717f0d937cf3279e9efd2a719e974",
+     "77168a62fb71ec325db5b30f70511d692f403045dbc285a04573d1c438829940",
+     "0b7c50da6e64e9467fcafe981bf8cbca3530bc032ce629398199ecb6a5d29f26",
+     "87e7d5d7dc6300785a567e9d442af76b845c042f7732bd625e8f490f62e659c0",
+     "d50ae88085df67e7a383656c14485686347f2935adc52a64d2e154155797ff56",
+     "42a6f29a0f730b489381389b81bb80cc80c7313d5dfe1d2ee18588b5f4645a93",
+     "78e25d9c35102bd2f7b6fa4d99a6e55368ac69517e5fd11bcd4c3133ae2fef75",
+     "fed0966eb6bb7960e224ff59c88d0967a786dfe2d35040ae8f93db20b29f4d26",
+     "a38b0b27ff7280b39d4c61a18efaaf8e8e3cf9173a8d04f5c112bb884983333f",
+     "00ebe024f600dc14baec8cadaa9f3304002a4bd2d9bc44dde9aa8ee6c8809b70",
+     "3bd50636c454b9de512d9935abceb4c80bffd59491e5579e6bc9a91b1b644488",
+     "94bbb3d6d35cc1e9b6233700b72a6cea443c6ea5f11bdbbc7fea0bb1ab02cf5b",
+     "42b1c74699470df7acf616cc7ad6124e8fcf3eed8287852b4acaae0c25589048",
+     "771b7a250e0911bc90f159b8b3f64ec8fa1deb18368ee09c387423521940e5f2",
+     "3f8c2ed05f0798da062c9e2f88711050ae5a44fb06ef013357f2461b5bea3687",
+     "b57179ff3f54fbfa38b749a302d32f6a18bdcc8ba12a5f936dbe33eb81f557af",
+     "21dbc23e1ad559c800cde42e51ca671f38f89e54b1b24fcfb53bae5b94438367",
+     "ebe30cbd1101be84c5f281e6917c3315fde8419b32c087d028487706636f10a5",
+     "918ce1a622a0f7153a8598918dbeaa177b55bbb9b520702553096f9eb089bd7e",
+     "bcd6d7b6715d548f23c3d0a247e4e5bceee57487bb1ca6c26ee41929e0a55036",
+     "1ed5b09b7f01d7f50e1bc68860f42b63dca0f3798ae3ad116c9b5d5aa7a16a73",
+     "947bca5459df36d870c2e419dbe03bec7c068fa70a6311c815ea480b4723c062",
+     "98d42cdacd959a6f684275208d0e42b86b7a00474a71436589295c183a2f044e",
+     "47c26df7f8e56f445f1e72ad0691b64ac8db67550f783abba902ca2a5da17af9",
+     "c484f76c4657a167d2dc9cac734c243ac906f7597c10f94509fa9d330620006a",
+     "eb3b1420b1fc1fdb5109ffa88faa141863c276538a8d79363326dbf9d66a050a",
+     "b70bcbbd72c4f1354b50f7aac0dac4ca7ab9d938ce7724502b2c4b21cd5879c9",
+     "e850121cc0a6ced129b62f2565336338d4173a5c1fb97ee5eaab0987f882d7cf",
+     "7107cc9717eaa0fd95e196d09aaf1cc4d3012cf03c8365fe047a4989bd24c4f2"
+    ]
+   },
+   "samples": [
+    [
+     1796859649.317,
+     297
+    ],
+    [
+     1796859649.774,
+     265
+    ],
+    [
+     1796859650.133,
+     233
+    ],
+    [
+     1796859650.486,
+     201
+    ],
+    [
+     1796859650.908,
+     169
+    ],
+    [
+     1796859651.277,
+     137
+    ],
+    [
+     1796859651.773,
+     105
+    ],
+    [
+     1796859652.236,
+     73
+    ],
+    [
+     1796859652.598,
+     41
+    ],
+    [
+     1796859652.97,
+     9
+    ],
+    [
+     1796859653.08,
+     0
+    ]
+   ],
+   "mid": {
+    "tag": "caught 面板：追赶中",
+    "at": 1796859649.317,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 0,
+      "clearance": 2
+     },
+     "backlog": 297,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest": {
+      "receipt": 307,
+      "edition": "caught-259",
+      "digest": "7107cc9717eaa0fd95e196d09aaf1cc4d3012cf03c8365fe047a4989bd24c4f2",
+      "bytes": 65536
+     },
+     "certificate": {
+      "id": 2,
+      "generation": 2,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 6,
+      "missing": [],
+      "mismatch": [],
+      "checked": 6,
+      "verified_bytes": 36195,
+      "clear": true
+     }
+    }
+   },
+   "advice_mid": {
+    "decision": "wait:catch-up-then-reverify",
+    "label": "等待：复制追赶后补核",
+    "next": "等 backlog 归零，然后 POST /cape/operation/inspect {\"generation\": 2}",
+    "generation": 2,
+    "elapsed_ms": 5.2,
+    "why": [
+     "面板：代次 2，阶段 paired，活动 headland，候选 channel，暂缓 0，积压 297，在途 {'headland': 0, 'channel': 0}",
+     "目录最新回执 307，摘要 7107cc9717eaa0fd…",
+     "证书 2：代次 2，侧 channel，卷 a1a50898，边界 6，缺 0，不符 0，可用",
+     "候选实读：可达，卷 a1a50898，布局 segmented，最新回执字节 缺",
+     "活动实读：可达，最新回执字节在",
+     "候选仍缺 297 个目录对象；最新回执在候选侧实读缺失。"
+    ],
+    "error": null,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 0,
+      "clearance": 2
+     },
+     "backlog": 297,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "certificate": {
+      "id": 2,
+      "generation": 2,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 6,
+      "missing": [],
+      "mismatch": [],
+      "checked": 6,
+      "verified_bytes": 36195,
+      "clear": true
+     },
+     "latest": {
+      "receipt": 307,
+      "digest": "7107cc9717eaa0fd95e196d09aaf1cc4d3012cf03c8365fe047a4989bd24c4f2"
+     }
+    },
+    "independent": {
+     "active": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+       "layout": "contiguous"
+      }
+     },
+     "candidate": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+       "layout": "segmented"
+      },
+      "latest": null,
+      "proof_reachable": null
+     }
+    }
+   },
+   "mid_proof": {
+    "identity": {
+     "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+     "layout": "segmented"
+    },
+    "facts": {
+     "7107cc9717eaa0fd95e196d09aaf1cc4d3012cf03c8365fe047a4989bd24c4f2": null
+    }
+   },
+   "caught": {
+    "tag": "C 面板：积压归零、证书停在旧边界",
+    "at": 1796859653.08,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 0,
+      "clearance": 2
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest": {
+      "receipt": 307,
+      "edition": "caught-259",
+      "digest": "7107cc9717eaa0fd95e196d09aaf1cc4d3012cf03c8365fe047a4989bd24c4f2",
+      "bytes": 65536
+     },
+     "certificate": {
+      "id": 2,
+      "generation": 2,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 6,
+      "missing": [],
+      "mismatch": [],
+      "checked": 6,
+      "verified_bytes": 36195,
+      "clear": true
+     }
+    }
+   },
+   "advice_stale": {
+    "decision": "reverify",
+    "label": "补核：边界后有新写",
+    "next": "POST /cape/operation/inspect {\"generation\": 2}。边界后内容虽已在候选落地，但按流程仍要补核，使证据覆盖最新回执",
+    "generation": 2,
+    "elapsed_ms": 3.5,
+    "why": [
+     "面板：代次 2，阶段 paired，活动 headland，候选 channel，暂缓 0，积压 0，在途 {'headland': 0, 'channel': 0}",
+     "目录最新回执 307，摘要 7107cc9717eaa0fd…",
+     "证书 2：代次 2，侧 channel，卷 a1a50898，边界 6，缺 0，不符 0，可用",
+     "候选实读：可达，卷 a1a50898，布局 segmented，最新回执字节 在",
+     "活动实读：可达，最新回执字节在",
+     "证书边界 6 小于最新回执 307；边界后内容已落地但未被证书实读覆盖。"
+    ],
+    "error": null,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 0,
+      "clearance": 2
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "certificate": {
+      "id": 2,
+      "generation": 2,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 6,
+      "missing": [],
+      "mismatch": [],
+      "checked": 6,
+      "verified_bytes": 36195,
+      "clear": true
+     },
+     "latest": {
+      "receipt": 307,
+      "digest": "7107cc9717eaa0fd95e196d09aaf1cc4d3012cf03c8365fe047a4989bd24c4f2"
+     }
+    },
+    "independent": {
+     "active": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+       "layout": "contiguous"
+      }
+     },
+     "candidate": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+       "layout": "segmented"
+      },
+      "latest": [
+       "7107cc9717eaa0fd95e196d09aaf1cc4d3012cf03c8365fe047a4989bd24c4f2",
+       65536
+      ],
+      "proof_reachable": null
+     }
+    }
+   },
+   "certificate": {
+    "id": 3,
+    "generation": 2,
+    "side": "channel",
+    "volume": "a1a5089838f043738a6a69354f90d5f0",
+    "edge": 307,
+    "missing": [],
+    "mismatch": [],
+    "checked": 307,
+    "verified_bytes": 17162475,
+    "clear": true
+   },
+   "fresh": {
+    "tag": "C 面板：新证书覆盖最新回执",
+    "at": 1796859653.168,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 0,
+      "clearance": 3
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest": {
+      "receipt": 307,
+      "edition": "caught-259",
+      "digest": "7107cc9717eaa0fd95e196d09aaf1cc4d3012cf03c8365fe047a4989bd24c4f2",
+      "bytes": 65536
+     },
+     "certificate": {
+      "id": 3,
+      "generation": 2,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 307,
+      "missing": [],
+      "mismatch": [],
+      "checked": 307,
+      "verified_bytes": 17162475,
+      "clear": true
+     }
+    }
+   },
+   "advice_ready": {
+    "decision": "continue:switch",
+    "label": "继续交接：换线",
+    "next": "POST /cape/operation/switch {\"generation\": 2}",
+    "generation": 2,
+    "elapsed_ms": 3.0,
+    "why": [
+     "面板：代次 2，阶段 paired，活动 headland，候选 channel，暂缓 0，积压 0，在途 {'headland': 0, 'channel': 0}",
+     "目录最新回执 307，摘要 7107cc9717eaa0fd…",
+     "证书 3：代次 2，侧 channel，卷 a1a50898，边界 307，缺 0，不符 0，可用",
+     "候选实读：可达，卷 a1a50898，布局 segmented，最新回执字节 在",
+     "活动实读：可达，最新回执字节在",
+     "积压为零，证书同代次、同候选卷且覆盖最新回执；可换线。"
+    ],
+    "error": null,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 2,
+      "paused": 0,
+      "clearance": 3
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "certificate": {
+      "id": 3,
+      "generation": 2,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 307,
+      "missing": [],
+      "mismatch": [],
+      "checked": 307,
+      "verified_bytes": 17162475,
+      "clear": true
+     },
+     "latest": {
+      "receipt": 307,
+      "digest": "7107cc9717eaa0fd95e196d09aaf1cc4d3012cf03c8365fe047a4989bd24c4f2"
+     }
+    },
+    "independent": {
+     "active": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+       "layout": "contiguous"
+      }
+     },
+     "candidate": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+       "layout": "segmented"
+      },
+      "latest": [
+       "7107cc9717eaa0fd95e196d09aaf1cc4d3012cf03c8365fe047a4989bd24c4f2",
+       65536
+      ],
+      "proof_reachable": null
+     }
+    }
+   },
+   "switch": {
+    "phase": "draining",
+    "active": "channel",
+    "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "other": "headland",
+    "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "generation": 3,
+    "paused": 0,
+    "clearance": null
+   },
+   "after": {
+    "tag": "C 面板：已换线",
+    "at": 1796859653.181,
+    "panel": {
+     "route": {
+      "phase": "draining",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 3,
+      "paused": 0,
+      "clearance": null
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest": {
+      "receipt": 307,
+      "edition": "caught-259",
+      "digest": "7107cc9717eaa0fd95e196d09aaf1cc4d3012cf03c8365fe047a4989bd24c4f2",
+      "bytes": 65536
+     },
+     "certificate": null
+    }
+   },
+   "continued_read": {
+    "name": "caught-259",
+    "begin": 0,
+    "end": 4095,
+    "line": "channel",
+    "generation": 3,
+    "profile": 1,
+    "etag": "\"7107cc9717eaa0fd95e196d09aaf1cc4d3012cf03c8365fe047a4989bd24c4f2\"",
+    "bytes": 4096,
+    "sha256": "24585f264553886cb46e81a197efece4cc232f3139403a0b576dfdf49749d309"
+   }
+  },
+  "D": {
+   "publications": {
+    "attempts": 2,
+    "receipts": [
+     308,
+     309
+    ],
+    "digests": [
+     "582b71709683ad12a9ba81067ff75dff6b8a54a6ca01d170d2305d3f1880f651",
+     "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d"
+    ]
+   },
+   "paused": {
+    "tag": "D 面板：边界前暂停",
+    "at": 1796859653.384,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 5,
+      "paused": 1,
+      "clearance": null
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest": {
+      "receipt": 308,
+      "edition": "long",
+      "digest": "582b71709683ad12a9ba81067ff75dff6b8a54a6ca01d170d2305d3f1880f651",
+      "bytes": 850000
+     },
+     "certificate": null
+    }
+   },
+   "certificate_at_edge": {
+    "id": 4,
+    "generation": 5,
+    "side": "headland",
+    "volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "edge": 308,
+    "missing": [],
+    "mismatch": [],
+    "checked": 308,
+    "verified_bytes": 18012475,
+    "clear": true
+   },
+   "written": {
+    "tag": "D 面板：边界后有新写",
+    "at": 1796859653.498,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 5,
+      "paused": 1,
+      "clearance": 4
+     },
+     "backlog": 1,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest": {
+      "receipt": 309,
+      "edition": "after-edge",
+      "digest": "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d",
+      "bytes": 13000
+     },
+     "certificate": {
+      "id": 4,
+      "generation": 5,
+      "side": "headland",
+      "volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "edge": 308,
+      "missing": [],
+      "mismatch": [],
+      "checked": 308,
+      "verified_bytes": 18012475,
+      "clear": true
+     }
+    }
+   },
+   "candidate_proof": {
+    "identity": {
+     "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+     "layout": "contiguous"
+    },
+    "facts": {
+     "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d": null
+    }
+   },
+   "switch_backlog": {
+    "status": 409,
+    "reason": "candidate-has-backlog"
+   },
+   "switch_stale": {
+    "status": 409,
+    "reason": "stale-generation"
+   },
+   "caught": {
+    "tag": "D 面板：积压归零、证书仍停在边界",
+    "at": 1796859653.619,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 5,
+      "paused": 0,
+      "clearance": 4
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest": {
+      "receipt": 309,
+      "edition": "after-edge",
+      "digest": "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d",
+      "bytes": 13000
+     },
+     "certificate": {
+      "id": 4,
+      "generation": 5,
+      "side": "headland",
+      "volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "edge": 308,
+      "missing": [],
+      "mismatch": [],
+      "checked": 308,
+      "verified_bytes": 18012475,
+      "clear": true
+     }
+    }
+   },
+   "advice_stale": {
+    "decision": "reverify",
+    "label": "补核：边界后有新写",
+    "next": "POST /cape/operation/inspect {\"generation\": 5}。边界后内容虽已在候选落地，但按流程仍要补核，使证据覆盖最新回执",
+    "generation": 5,
+    "elapsed_ms": 10.9,
+    "why": [
+     "面板：代次 5，阶段 paired，活动 channel，候选 headland，暂缓 0，积压 0，在途 {'headland': 0, 'channel': 0}",
+     "目录最新回执 309，摘要 27f4a66414da24ba…",
+     "证书 4：代次 5，侧 headland，卷 abb154aa，边界 308，缺 0，不符 0，可用",
+     "候选实读：可达，卷 abb154aa，布局 contiguous，最新回执字节 在",
+     "活动实读：可达，最新回执字节在",
+     "证书边界 308 小于最新回执 309；边界后内容已落地但未被证书实读覆盖。"
+    ],
+    "error": null,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 5,
+      "paused": 0,
+      "clearance": 4
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "certificate": {
+      "id": 4,
+      "generation": 5,
+      "side": "headland",
+      "volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "edge": 308,
+      "missing": [],
+      "mismatch": [],
+      "checked": 308,
+      "verified_bytes": 18012475,
+      "clear": true
+     },
+     "latest": {
+      "receipt": 309,
+      "digest": "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d"
+     }
+    },
+    "independent": {
+     "active": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+       "layout": "segmented"
+      }
+     },
+     "candidate": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+       "layout": "contiguous"
+      },
+      "latest": [
+       "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d",
+       13000
+      ],
+      "proof_reachable": null
+     }
+    }
+   },
+   "certificate_fresh": {
+    "id": 5,
+    "generation": 5,
+    "side": "headland",
+    "volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "edge": 309,
+    "missing": [],
+    "mismatch": [],
+    "checked": 309,
+    "verified_bytes": 18025475,
+    "clear": true
+   },
+   "fresh": {
+    "tag": "D 面板：证书覆盖边界后新写",
+    "at": 1796859653.788,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 5,
+      "paused": 0,
+      "clearance": 5
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest": {
+      "receipt": 309,
+      "edition": "after-edge",
+      "digest": "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d",
+      "bytes": 13000
+     },
+     "certificate": {
+      "id": 5,
+      "generation": 5,
+      "side": "headland",
+      "volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "edge": 309,
+      "missing": [],
+      "mismatch": [],
+      "checked": 309,
+      "verified_bytes": 18025475,
+      "clear": true
+     }
+    }
+   },
+   "advice_ready": {
+    "decision": "continue:switch",
+    "label": "继续交接：换线",
+    "next": "POST /cape/operation/switch {\"generation\": 5}",
+    "generation": 5,
+    "elapsed_ms": 4.5,
+    "why": [
+     "面板：代次 5，阶段 paired，活动 channel，候选 headland，暂缓 0，积压 0，在途 {'headland': 0, 'channel': 0}",
+     "目录最新回执 309，摘要 27f4a66414da24ba…",
+     "证书 5：代次 5，侧 headland，卷 abb154aa，边界 309，缺 0，不符 0，可用",
+     "候选实读：可达，卷 abb154aa，布局 contiguous，最新回执字节 在",
+     "活动实读：可达，最新回执字节在",
+     "积压为零，证书同代次、同候选卷且覆盖最新回执；可换线。"
+    ],
+    "error": null,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 5,
+      "paused": 0,
+      "clearance": 5
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "certificate": {
+      "id": 5,
+      "generation": 5,
+      "side": "headland",
+      "volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "edge": 309,
+      "missing": [],
+      "mismatch": [],
+      "checked": 309,
+      "verified_bytes": 18025475,
+      "clear": true
+     },
+     "latest": {
+      "receipt": 309,
+      "digest": "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d"
+     }
+    },
+    "independent": {
+     "active": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+       "layout": "segmented"
+      }
+     },
+     "candidate": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+       "layout": "contiguous"
+      },
+      "latest": [
+       "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d",
+       13000
+      ],
+      "proof_reachable": null
+     }
+    }
+   },
+   "after_switch": {
+    "tag": "D 面板：已换线",
+    "at": 1796859653.808,
+    "panel": {
+     "route": {
+      "phase": "draining",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 6,
+      "paused": 0,
+      "clearance": null
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 1,
+      "chunk_bytes": 16384,
+      "delay_ms": 0
+     },
+     "latest": {
+      "receipt": 309,
+      "edition": "after-edge",
+      "digest": "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d",
+      "bytes": 13000
+     },
+     "certificate": null
+    }
+   },
+   "continued_read": {
+    "name": "after-edge",
+    "begin": 0,
+    "end": 63,
+    "line": "headland",
+    "generation": 6,
+    "profile": 1,
+    "etag": "\"27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d\"",
+    "bytes": 64,
+    "sha256": "e9038fce958828e56d73585cdfffcaee1ffdd540ed9fa04d8c5f697165ea637f"
+   }
+  },
+  "E": {
+   "certificate": {
+    "id": 6,
+    "generation": 8,
+    "side": "channel",
+    "volume": "a1a5089838f043738a6a69354f90d5f0",
+    "edge": 309,
+    "missing": [],
+    "mismatch": [],
+    "checked": 309,
+    "verified_bytes": 18025475,
+    "clear": true
+   },
+   "profile": {
+    "rev": 2,
+    "chunk_bytes": 8192,
+    "delay_ms": 22
+   },
+   "opened": {
+    "tag": "E 面板：旧流打开、即将换线",
+    "at": 1796859654.01,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 8,
+      "paused": 0,
+      "clearance": 6
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 1,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 2,
+      "chunk_bytes": 8192,
+      "delay_ms": 22
+     },
+     "latest": {
+      "receipt": 309,
+      "edition": "after-edge",
+      "digest": "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d",
+      "bytes": 13000
+     },
+     "certificate": {
+      "id": 6,
+      "generation": 8,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 309,
+      "missing": [],
+      "mismatch": [],
+      "checked": 309,
+      "verified_bytes": 18025475,
+      "clear": true
+     }
+    }
+   },
+   "advice_before_switch": {
+    "decision": "continue:switch",
+    "label": "继续交接：换线",
+    "next": "POST /cape/operation/switch {\"generation\": 8}",
+    "generation": 8,
+    "elapsed_ms": 6.3,
+    "why": [
+     "面板：代次 8，阶段 paired，活动 headland，候选 channel，暂缓 0，积压 0，在途 {'headland': 1, 'channel': 0}",
+     "目录最新回执 309，摘要 27f4a66414da24ba…",
+     "证书 6：代次 8，侧 channel，卷 a1a50898，边界 309，缺 0，不符 0，可用",
+     "候选实读：可达，卷 a1a50898，布局 segmented，最新回执字节 在",
+     "活动实读：可达，最新回执字节在",
+     "积压为零，证书同代次、同候选卷且覆盖最新回执；可换线。"
+    ],
+    "error": null,
+    "panel": {
+     "route": {
+      "phase": "paired",
+      "active": "headland",
+      "active_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "other": "channel",
+      "other_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "generation": 8,
+      "paused": 0,
+      "clearance": 6
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 1,
+      "channel": 0
+     },
+     "certificate": {
+      "id": 6,
+      "generation": 8,
+      "side": "channel",
+      "volume": "a1a5089838f043738a6a69354f90d5f0",
+      "edge": 309,
+      "missing": [],
+      "mismatch": [],
+      "checked": 309,
+      "verified_bytes": 18025475,
+      "clear": true
+     },
+     "latest": {
+      "receipt": 309,
+      "digest": "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d"
+     }
+    },
+    "independent": {
+     "active": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+       "layout": "contiguous"
+      }
+     },
+     "candidate": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+       "layout": "segmented"
+      },
+      "latest": [
+       "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d",
+       13000
+      ],
+      "proof_reachable": null
+     }
+    }
+   },
+   "switch": {
+    "phase": "draining",
+    "active": "channel",
+    "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "other": "headland",
+    "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+    "generation": 9,
+    "paused": 0,
+    "clearance": null
+   },
+   "inflight": {
+    "tag": "E 面板：收尾、旧线在途 1",
+    "at": 1796859654.03,
+    "panel": {
+     "route": {
+      "phase": "draining",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 9,
+      "paused": 0,
+      "clearance": null
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 1,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 2,
+      "chunk_bytes": 8192,
+      "delay_ms": 22
+     },
+     "latest": {
+      "receipt": 309,
+      "edition": "after-edge",
+      "digest": "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d",
+      "bytes": 13000
+     },
+     "certificate": null
+    }
+   },
+   "advice_inflight": {
+    "decision": "wait:old-stream",
+    "label": "等待：旧流结束",
+    "next": "不要 finish；等在途归零后重新运行 advise",
+    "generation": 9,
+    "elapsed_ms": 6.6,
+    "why": [
+     "面板：代次 9，阶段 draining，活动 channel，候选 headland，暂缓 0，积压 0，在途 {'headland': 1, 'channel': 0}",
+     "目录最新回执 309，摘要 27f4a66414da24ba…",
+     "证书：无",
+     "候选实读：可达，卷 abb154aa，布局 contiguous，最新回执字节 在",
+     "活动实读：可达，最新回执字节在",
+     "旧线 headland 在途 1；新请求已走 channel，旧连接仍按接单时的线路和代次读完。"
+    ],
+    "error": null,
+    "panel": {
+     "route": {
+      "phase": "draining",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 9,
+      "paused": 0,
+      "clearance": null
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 1,
+      "channel": 0
+     },
+     "certificate": null,
+     "latest": {
+      "receipt": 309,
+      "digest": "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d"
+     }
+    },
+    "independent": {
+     "active": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+       "layout": "segmented"
+      }
+     },
+     "candidate": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+       "layout": "contiguous"
+      },
+      "latest": [
+       "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d",
+       13000
+      ],
+      "proof_reachable": null
+     }
+    }
+   },
+   "finish_refused": {
+    "status": 409,
+    "reason": "previous-line-busy"
+   },
+   "stream": {
+    "bytes": 850000,
+    "sha256": "582b71709683ad12a9ba81067ff75dff6b8a54a6ca01d170d2305d3f1880f651",
+    "pinned": {
+     "line": "headland",
+     "generation": 8,
+     "profile": 2,
+     "etag": "\"582b71709683ad12a9ba81067ff75dff6b8a54a6ca01d170d2305d3f1880f651\"",
+     "content_length": 850000
+    },
+    "at": 1796859656.667
+   },
+   "released": {
+    "tag": "E 面板：旧流已释放",
+    "at": 1796859656.667,
+    "panel": {
+     "route": {
+      "phase": "draining",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 9,
+      "paused": 0,
+      "clearance": null
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 2,
+      "chunk_bytes": 8192,
+      "delay_ms": 22
+     },
+     "latest": {
+      "receipt": 309,
+      "edition": "after-edge",
+      "digest": "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d",
+      "bytes": 13000
+     },
+     "certificate": null
+    }
+   },
+   "advice_after": {
+    "decision": "continue:finish",
+    "label": "继续交接：结束收尾",
+    "next": "POST /cape/operation/finish {\"generation\": 9}",
+    "generation": 9,
+    "elapsed_ms": 3.7,
+    "why": [
+     "面板：代次 9，阶段 draining，活动 channel，候选 headland，暂缓 0，积压 0，在途 {'headland': 0, 'channel': 0}",
+     "目录最新回执 309，摘要 27f4a66414da24ba…",
+     "证书：无",
+     "候选实读：可达，卷 abb154aa，布局 contiguous，最新回执字节 在",
+     "活动实读：可达，最新回执字节在",
+     "旧线在途为零且积压为零；可退回独送。"
+    ],
+    "error": null,
+    "panel": {
+     "route": {
+      "phase": "draining",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 9,
+      "paused": 0,
+      "clearance": null
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "certificate": null,
+     "latest": {
+      "receipt": 309,
+      "digest": "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d"
+     }
+    },
+    "independent": {
+     "active": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+       "layout": "segmented"
+      }
+     },
+     "candidate": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+       "layout": "contiguous"
+      },
+      "latest": [
+       "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d",
+       13000
+      ],
+      "proof_reachable": null
+     }
+    }
+   }
+  },
+  "F": {
+   "publications": {
+    "attempts": 1,
+    "receipts": [
+     310
+    ],
+    "digests": [
+     "a4f10bf553f8a6bae34c97902c7cbacb1a044807734e4aadc4c84f568e3e8dad"
+    ]
+   },
+   "start": {
+    "tag": "F 面板：收尾、零在途",
+    "at": 1796859656.672,
+    "panel": {
+     "route": {
+      "phase": "draining",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 9,
+      "paused": 0,
+      "clearance": null
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 2,
+      "chunk_bytes": 8192,
+      "delay_ms": 22
+     },
+     "latest": {
+      "receipt": 309,
+      "edition": "after-edge",
+      "digest": "27f4a66414da24ba3c82dc9e97abbce18cf856793124dc685dcd17ed16d4478d",
+      "bytes": 13000
+     },
+     "certificate": null
+    }
+   },
+   "backlog": {
+    "tag": "F 面板：收尾、零在途、积压 1",
+    "at": 1796859656.718,
+    "panel": {
+     "route": {
+      "phase": "draining",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 9,
+      "paused": 1,
+      "clearance": null
+     },
+     "backlog": 1,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 2,
+      "chunk_bytes": 8192,
+      "delay_ms": 22
+     },
+     "latest": {
+      "receipt": 310,
+      "edition": "during-drain",
+      "digest": "a4f10bf553f8a6bae34c97902c7cbacb1a044807734e4aadc4c84f568e3e8dad",
+      "bytes": 4000
+     },
+     "certificate": null
+    }
+   },
+   "advice_wait": {
+    "decision": "wait:replication",
+    "label": "等待：旧线补齐",
+    "next": "POST /cape/operation/resume {\"generation\": 9}",
+    "generation": 9,
+    "elapsed_ms": 3.6,
+    "why": [
+     "面板：代次 9，阶段 draining，活动 channel，候选 headland，暂缓 1，积压 1，在途 {'headland': 0, 'channel': 0}",
+     "目录最新回执 310，摘要 a4f10bf553f8a6ba…",
+     "证书：无",
+     "候选实读：可达，卷 abb154aa，布局 contiguous，最新回执字节 缺",
+     "活动实读：可达，最新回执字节在",
+     "旧线 headland 已无在途，但仍缺 1 个对象；这不是旧连接占线。"
+    ],
+    "error": null,
+    "panel": {
+     "route": {
+      "phase": "draining",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 9,
+      "paused": 1,
+      "clearance": null
+     },
+     "backlog": 1,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "certificate": null,
+     "latest": {
+      "receipt": 310,
+      "digest": "a4f10bf553f8a6bae34c97902c7cbacb1a044807734e4aadc4c84f568e3e8dad"
+     }
+    },
+    "independent": {
+     "active": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+       "layout": "segmented"
+      }
+     },
+     "candidate": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+       "layout": "contiguous"
+      },
+      "latest": null,
+      "proof_reachable": null
+     }
+    }
+   },
+   "finish_refused": {
+    "status": 409,
+    "reason": "previous-line-has-backlog"
+   },
+   "old_line_proof": {
+    "identity": {
+     "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+     "layout": "contiguous"
+    },
+    "facts": {
+     "a4f10bf553f8a6bae34c97902c7cbacb1a044807734e4aadc4c84f568e3e8dad": null
+    }
+   },
+   "caught": {
+    "tag": "F 面板：积压归零",
+    "at": 1796859656.839,
+    "panel": {
+     "route": {
+      "phase": "draining",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 9,
+      "paused": 0,
+      "clearance": null
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "profile": {
+      "rev": 2,
+      "chunk_bytes": 8192,
+      "delay_ms": 22
+     },
+     "latest": {
+      "receipt": 310,
+      "edition": "during-drain",
+      "digest": "a4f10bf553f8a6bae34c97902c7cbacb1a044807734e4aadc4c84f568e3e8dad",
+      "bytes": 4000
+     },
+     "certificate": null
+    }
+   },
+   "advice_ready": {
+    "decision": "continue:finish",
+    "label": "继续交接：结束收尾",
+    "next": "POST /cape/operation/finish {\"generation\": 9}",
+    "generation": 9,
+    "elapsed_ms": 5.2,
+    "why": [
+     "面板：代次 9，阶段 draining，活动 channel，候选 headland，暂缓 0，积压 0，在途 {'headland': 0, 'channel': 0}",
+     "目录最新回执 310，摘要 a4f10bf553f8a6ba…",
+     "证书：无",
+     "候选实读：可达，卷 abb154aa，布局 contiguous，最新回执字节 在",
+     "活动实读：可达，最新回执字节在",
+     "旧线在途为零且积压为零；可退回独送。"
+    ],
+    "error": null,
+    "panel": {
+     "route": {
+      "phase": "draining",
+      "active": "channel",
+      "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+      "other": "headland",
+      "other_volume": "abb154aa3f3c496089cb9f542a3dcc09",
+      "generation": 9,
+      "paused": 0,
+      "clearance": null
+     },
+     "backlog": 0,
+     "active_downloads": {
+      "headland": 0,
+      "channel": 0
+     },
+     "certificate": null,
+     "latest": {
+      "receipt": 310,
+      "digest": "a4f10bf553f8a6bae34c97902c7cbacb1a044807734e4aadc4c84f568e3e8dad"
+     }
+    },
+    "independent": {
+     "active": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "a1a5089838f043738a6a69354f90d5f0",
+       "layout": "segmented"
+      }
+     },
+     "candidate": {
+      "reachable": true,
+      "status": 200,
+      "json": {
+       "incarnation": "abb154aa3f3c496089cb9f542a3dcc09",
+       "layout": "contiguous"
+      },
+      "latest": [
+       "a4f10bf553f8a6bae34c97902c7cbacb1a044807734e4aadc4c84f568e3e8dad",
+       4000
+      ],
+      "proof_reachable": null
+     }
+    }
+   },
+   "finished": {
+    "phase": "solo",
+    "active": "channel",
+    "active_volume": "a1a5089838f043738a6a69354f90d5f0",
+    "other": null,
+    "other_volume": null,
+    "generation": 10,
+    "paused": 0,
+    "clearance": null
+   }
+  }
+ }
+}
