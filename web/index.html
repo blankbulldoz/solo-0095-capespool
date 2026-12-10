@@ -28,6 +28,10 @@
         <section><h2>传输设置 <small id="profile-rev"></small></h2>
           <form id="profile"><div class="fields"><label>分段字节数<input name="chunk_bytes" type="number" min="1024" max="65536" required></label><label>段间隔（毫秒）<input name="delay_ms" type="number" min="0" max="60" required></label></div><button>在线应用</button></form>
         </section>
+        <section><div class="section-top"><h2>退役版本</h2><span id="retired-count"></span></div><ol id="retired" class="events retired-list"></ol>
+          <form id="retire"><div class="fields"><label>系列<input name="family" required value="mast"></label><label>版号<input name="edition" required></label></div><label>原首发令牌<input name="ticket" required placeholder="首发时的 Idempotency-Key"></label><button>退役该版本</button></form>
+          <p class="muted">清单形式可一次退役多项；共享字节的版本只做逻辑退役，两侧对象在旧流结清后按卷释放。</p>
+        </section>
       </aside>
     </div>
     <p id="notice" role="status" class="notice" hidden></p>

@@ -5,6 +5,7 @@ const reasons = {
   'inspection-required':'当前候选线需要先通过校验。', 'previous-line-busy':'旧线仍有下载在途。',
   'previous-line-has-backlog':'旧线仍在同步收尾数据。', 'stale-generation':'线路代次已变化，请按当前状态重试。',
   'stale-profile':'传输设定已变化，请刷新后重试。', 'phase-conflict':'当前阶段无法执行此操作。',
+  'edition-retired':'该版本已退役，不能再领取或恢复。', 'invalid-retirement-list':'退役清单格式不正确。',
   'depot-unavailable':'配送端暂不可达。', 'payload-too-large':'标定包上限为 2 MiB。',
 };
 

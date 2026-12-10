@@ -70,6 +70,12 @@
       "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow evidence",
       "expected": "两侧对象内容相同且每侧实际落地一次",
       "evidence": "真实多容器演练工作流的可观察摘要"
+    },
+    {
+      "workflow_id": "retire",
+      "command": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow retire",
+      "expected": "退役版号不可领取或恢复，共享字节与旧下载完整交付，恢复复制并结清后两侧专用对象消失",
+      "evidence": "真实多容器演练工作流的可观察摘要"
     }
   ]
 }

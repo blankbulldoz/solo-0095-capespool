@@ -116,6 +116,16 @@
         "drill/overlap.py",
         "drill/report.py"
       ]
+    },
+    {
+      "id": "retirement",
+      "name": "退役",
+      "responsibility": "提交退役清单、区分逻辑退役与两侧物理释放并以控制序号封住迟到投递",
+      "consumers": "由网关操作、收尾释放、分发缺口与独立核验共同读取",
+      "paths": [
+        "cape/retirement.py",
+        "cape/pins.py"
+      ]
     }
   ],
   "workflows": [
@@ -301,6 +311,28 @@
       "success": "两侧对象内容相同且每侧实际落地一次",
       "failure": "证据发现缺项、身份变化或字节差异即失败",
       "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow evidence"
+    },
+    {
+      "id": "retire",
+      "name": "退役旧版本清单",
+      "entry": "POST /cape/retire",
+      "module_ids": [
+        "http",
+        "publication",
+        "catalog",
+        "depot",
+        "ferry",
+        "handoff",
+        "drill"
+      ],
+      "steps": [
+        "单事务提交逻辑退役、终结令牌墓碑、两侧释放计划与控制序号",
+        "共享摘要只逻辑退役；暂缓复制时计划保持待释放",
+        "恢复复制并结清旧流后由网关按卷物理收回"
+      ],
+      "success": "退役版号不可领取、不可借原令牌恢复，共享字节与已接通旧下载仍完整交付，两侧专用对象消失",
+      "failure": "退役版号仍可恢复、共享对象被收回或迟到投递重新占用空间",
+      "verification": "docker compose up -d --wait && docker compose run --rm --no-deps client python -m drill.run --workflow retire"
     }
   ],
   "complexity": {

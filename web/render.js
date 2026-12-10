@@ -1,6 +1,7 @@
-export const opLabels = {pair:'开通双送',pause:'暂缓复制',resume:'恢复复制',inspect:'校验候选',switch:'换线',finish:'结束收尾',profile:'更新传输设置',inspection:'校验候选','new-volume':'发现新卷'};
+export const opLabels = {pair:'开通双送',pause:'暂缓复制',resume:'恢复复制',inspect:'校验候选',switch:'换线',finish:'结束收尾',profile:'更新传输设置',inspection:'校验候选','new-volume':'发现新卷',retire:'退役旧版本',reclaim:'释放退役对象'};
 const sideNames = {headland:'岬侧',channel:'航道侧'};
 const phaseNames = {solo:'独送',paired:'双送',draining:'收尾'};
+const releaseNames = {pending:'待释放',removed:'已移除',absent:'本无对象',sharing:'共享保留',none:'未规划'};
 const $ = id => document.getElementById(id);
 function el(tag, text, className){
   const node = document.createElement(tag);
@@ -23,7 +24,7 @@ function card(side, state){
 }
 
 export function render(state, busy){
-  const {route, certificate, profile, recent, events} = state;
+  const {route, certificate, profile, recent, events, retired} = state;
   $('generation').textContent = `线路代次 ${route.generation}`;
   $('phase').textContent = phaseNames[route.phase];
   $('lanes').replaceChildren(card('headland', state),card('channel', state));
@@ -38,6 +39,16 @@ export function render(state, busy){
     if (!form.elements[key].dataset.edited) form.elements[key].value = profile[key];
   }
   $('receipt-limit').textContent = recent.length ? `最近 ${recent.length} 条` : '';
+  const retiredList = retired ?? [];
+  $('retired-count').textContent = retiredList.length ? `已退役 ${retiredList.length} 项` : '尚无退役';
+  $('retired').replaceChildren(...(retiredList.length ? retiredList.map(record => {
+    const row = el('li');
+    const physical = record.shared
+      ? `共享保留 · 与在役版本 ${record.digest.slice(0,8)} 同字节`
+      : `岬侧 ${releaseNames[record.physical.headland] ?? record.physical.headland} · 航道侧 ${releaseNames[record.physical.channel] ?? record.physical.channel}`;
+    row.append(el('strong', `${record.family} / ${record.edition}`), el('span', physical));
+    return row;
+  }) : [el('li','尚无退役版本','empty')]));
   $('editions').replaceChildren(...(recent.length ? recent.map(record => {
     const row = el('tr');
     const download = el('a', '下载');

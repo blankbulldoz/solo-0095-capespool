@@ -55,6 +55,17 @@ $('profile').addEventListener('submit', event => {
     return `传输设置已更新至修订 ${result.rev}。`;
   });
 });
+$('retire').addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.target;
+  run(async () => {
+    const family = form.elements.family.value, edition = form.elements.edition.value;
+    const result = await api('retire', config('POST', {generation: state.route.generation, entries: [
+      {family, edition, ticket: form.elements.ticket.value.trim()}]}));
+    const item = result.retired[0];
+    return `已退役 ${item.family} / ${item.edition}（${item.reason === 'retired-shared' ? '共享字节，仅逻辑退役' : '专用字节，待两侧释放'}）。`;
+  });
+});
 let upload;
 $('publish').addEventListener('submit', event => {
   event.preventDefault();

@@ -29,6 +29,9 @@ def finish(db, state):
         raise Rejected(409, 'previous-line-busy')
     if landings.missing(db, state.other, state.other_volume):
         raise Rejected(409, 'previous-line-has-backlog')
+    # The old line has no in-flight downloads and no backlog.  The gateway
+    # sweeps release plans after this transaction commits; any plan for this
+    # line can settle, since every live receipt is now on the other side.
     db.execute("UPDATE route SET phase='solo',other=NULL,other_volume=NULL,generation=generation+1,paused=0,clearance=NULL")
 
 

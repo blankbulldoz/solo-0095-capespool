@@ -18,6 +18,16 @@ def adopt(state):
     return True
 
 
+def _epoch(db, key):
+    # The control epoch of the newest live life of these bytes.  A key whose
+    # last live edition was retired has no epoch and must not be delivered;
+    # the depot would fence it anyway, but skipping it keeps the ferry from
+    # even attempting to reoccupy released space.
+    row = db.execute('SELECT MAX(epoch) FROM publication WHERE digest=? AND retired=0',
+                     (key,)).fetchone()
+    return row[0]
+
+
 def work():
     with catalog.open_db() as db:
         state = route.current(db)
@@ -35,10 +45,17 @@ def work():
             if (observed.phase, observed.generation, observed.paused, observed.other_volume) != (
                     state.phase, state.generation, state.paused, state.other_volume):
                 break
+            epoch = _epoch(db, key)
+            if epoch is None:
+                continue
             raw = db.execute('SELECT body FROM blob WHERE digest=?', (key,)).fetchone()[0]
-        landed = depotclient.put(state.other, key, raw)
+        landed = depotclient.put(state.other, key, raw, epoch)
         if landed['identity']['incarnation'] != state.other_volume:
             break
+        if not landed['stored']:
+            # A released object or a fenced late delivery.  Do not count it
+            # as landed: a retired digest must not look replicated.
+            continue
         delivered.append(key)
     if delivered:
         with catalog.open_db(write=True) as db:

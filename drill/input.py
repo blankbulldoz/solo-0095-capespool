@@ -21,9 +21,10 @@ class Edition:
 
 
 class Inputs:
-    def __init__(self):
+    def __init__(self, size=65536):
         self.family = f'jetty-{uuid.uuid4().hex[:10]}'
+        self.size = size
 
-    def edition(self, name, size, seed=None):
-        body = random.Random(seed if seed is not None else self.family + name).randbytes(size)
+    def edition(self, name, size=None, seed=None):
+        body = random.Random(seed if seed is not None else self.family + name).randbytes(size or self.size)
         return Edition(self.family, name, f'{self.family}.{name}', body)

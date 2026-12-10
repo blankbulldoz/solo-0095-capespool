@@ -8,7 +8,7 @@ def read(db):
 
 def replace(settings):
     rev, chunk, delay = [settings.get(field) for field in ('rev', 'chunk_bytes', 'delay_ms')]
-    if type(rev) is not int or type(chunk) is not int or not 1024 <= chunk <= 65536 or type(delay) is not int or not 0 <= delay <= 60:
+    if type(rev) is not int or type(chunk) is not int or not 1024 <= chunk <= 65536 or type(delay) is not int or not 0 <= delay <= 2000:
         raise Rejected(400, 'invalid-transmission-profile')
     with catalog.open_db(write=True) as db:
         if db.execute('UPDATE profile SET rev=rev+1,chunk_bytes=?,delay_ms=? WHERE rev=?', (chunk, delay, rev)).rowcount != 1:

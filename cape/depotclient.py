@@ -18,8 +18,12 @@ def identity(side):
     return json.loads(request(side, '/health')[1])['incarnation']
 
 
-def put(side, key, data):
-    return json.loads(request(side, '/object/' + key, 'PUT', data)[1])
+def put(side, key, data, epoch=0):
+    return json.loads(request(side, '/object/' + key + f'?epoch={epoch}', 'PUT', data)[1])
+
+
+def retire(side, key, epoch):
+    return json.loads(request(side, f'/retired/{key}?epoch={epoch}', 'POST')[1])
 
 
 def read(side, volume, key, begin, end):
