@@ -1,5 +1,5 @@
 from cape import assets, bell, blobkey, catalog, certificates, depotclient, handoff, profile, publications, route, status, transfer
-from cape.config import MAX_BLOB
+from cape.config import BIND_PORT, MAX_BLOB
 from cape.failures import Rejected
 from cape.wire import Handler, Server
 
@@ -14,6 +14,8 @@ class Switchboard(Handler):
             assets.serve(self, path[0])
         elif method == 'GET' and path == ['cape', 'state']:
             self.json(200, status.overview())
+        elif method == 'GET' and path == ['cape', 'probe']:
+            self.json(200, status.probe())
         elif method == 'POST' and len(path) == 3 and path[:2] == ['cape', 'operation']:
             operation = path[-1]
             expected = route.generation(self.read_json().get('generation'))
@@ -41,6 +43,6 @@ class Switchboard(Handler):
 
 
 if __name__ == '__main__':
-    with Server(('0.0.0.0', 8080), Switchboard) as server:
+    with Server(('0.0.0.0', BIND_PORT), Switchboard) as server:
         catalog.init(lambda: depotclient.identity('headland'))
         server.serve_forever()

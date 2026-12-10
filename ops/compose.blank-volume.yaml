@@ -1,0 +1,38 @@
+# 空卷接替（就地轮换）编排
+#
+# 用途：把「已经退下的一侧」的持久卷必须换成空卷，同时另一侧继续服务；
+# 下一次交接时，这个新空卷被分发进程补齐成可接任的候选。
+#
+# 启动方式（两个文件同时使用，命令见 ops/ROTATION-RUNBOOK.md）：
+#
+#   cp -n .env.volgen.example .env.volgen        # 首次；之后换卷只改这一份
+#   docker compose -f compose.yaml -f ops/compose.blank-volume.yaml \
+#     -p capespool --env-file .env.volgen up -d --build --wait
+#
+# 两个卷名由 .env.volgen 提供，本文件只把它们接到服务上：
+#   CAPE_VOLGEN_HEADLAND  → 卷 capespool_headland_gN
+#   CAPE_VOLGEN_CHANNEL   → 卷 capespool_channel_gN
+# （compose 的 `name:` 会做插值；务必用 `--env-file .env.volgen`，不要依赖
+#   项目根目录的默认 .env。）
+#
+# 注意事项
+# - 卷名带生成号（g1、g2…）。换卷时只把「已退下那一侧」的行递增，另一侧不动。
+#   新生成号对应一个此前不存在的卷；旧卷保留不删，便于回看或复原。
+# - 旧卷里的数据不会被新卷继承：目录里的落地事实以 (side, volume, digest)
+#   为键，depot 首次挂载空卷时写入新 incarnation，目录据此重算缺口。
+# - 换卷用 `docker compose rm -sf <side>` 再 `up -d --no-deps <side>`；
+#   不要用 `down`，那会连另一侧和目录一起停。
+# - `ferry` 是独立进程，不随 depot 换卷重启；它按目录缺口重算并 adopt 新卷身份。
+# - 任何一步执行前先用 ops/rotate.py 的 `preflight` 确认目标侧不是正在服务的
+#   一侧、也没有在途下载；refuse 即为「不会误停当前线路」的证据。
+volumes:
+  headland:
+    name: "${CAPE_VOLGEN_HEADLAND:-capespool_headland_g1}"
+  channel:
+    name: "${CAPE_VOLGEN_CHANNEL:-capespool_channel_g1}"
+
+services:
+  headland:
+    volumes: [headland:/state]
+  channel:
+    volumes: [channel:/state]

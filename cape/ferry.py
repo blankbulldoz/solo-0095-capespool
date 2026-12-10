@@ -3,6 +3,11 @@ import time
 from cape import bell, catalog, depotclient, journal, landings, route
 from cape.failures import Rejected
 
+# Wall time between catalog checks while the bell cannot wake us. Bounded so a
+# lost message never turns into an unbounded stall; the catalog gap is the
+# authority either way.
+RECOVERY_INTERVAL = 0.3
+
 
 def adopt(state):
     volume = depotclient.identity(state.other)
@@ -47,11 +52,20 @@ def work():
     return len(delivered)
 
 
+def wait():
+    # BLPOP on a live bell, a short sleep when it is unreachable. Either way the
+    # next call re-reads the catalog and picks up any gap left by a lost wake.
+    try:
+        bell.wait()
+    except OSError:
+        time.sleep(RECOVERY_INTERVAL)
+
+
 if __name__ == '__main__':
     while True:
         try:
             if not work():
-                bell.wait()
+                wait()
         except (Rejected, OSError) as error:
             print(f'replication retry: {error}', flush=True)
             time.sleep(0.25)

@@ -2,7 +2,7 @@ import os
 from urllib.parse import parse_qs, urlsplit
 
 from cape import blobkey
-from cape.config import MAX_BLOB, STATE
+from cape.config import BIND_PORT, MAX_BLOB, STATE
 from cape.depotdb import Depot
 from cape.failures import Rejected
 from cape.wire import Handler, Server
@@ -42,6 +42,6 @@ class DepotHandler(Handler):
 
 
 if __name__ == '__main__':
-    with Server(('0.0.0.0', 8080), DepotHandler) as server:
+    with Server(('0.0.0.0', BIND_PORT), DepotHandler) as server:
         server.depot = Depot(STATE / 'payload.sqlite', os.environ['CAPE_LAYOUT'])
         server.serve_forever()

@@ -8,7 +8,10 @@ from cape.failures import Rejected
 def start(db, state):
     side = opposite(state.active)
     volume = depotclient.identity(side)
-    db.execute("UPDATE route SET phase='paired',other=?,other_volume=?,generation=generation+1 WHERE singleton=1",
+    # Re-pairing always starts a fresh, unpaused replica window with no
+    # carried-over certificate: a pause or clearance left over from an earlier
+    # rotation must not silently bind the new candidate volume.
+    db.execute("UPDATE route SET phase='paired',other=?,other_volume=?,generation=generation+1,paused=0,clearance=NULL WHERE singleton=1",
                (side, volume))
 
 

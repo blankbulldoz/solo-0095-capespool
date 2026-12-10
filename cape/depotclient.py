@@ -18,6 +18,10 @@ def identity(side):
     return json.loads(request(side, '/health')[1])['incarnation']
 
 
+def inventory(side):
+    return json.loads(request(side, '/inventory')[1])
+
+
 def put(side, key, data):
     return json.loads(request(side, '/object/' + key, 'PUT', data)[1])
 

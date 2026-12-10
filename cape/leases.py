@@ -15,9 +15,13 @@ def lease(locator, select):
         policy = profile.read(db)
         key, size = publications.resolve(db, locator)
         selection = select(key, size)
-        ACTIVE[state.active] += 1
+        leased = state.active
+        ACTIVE[leased] += 1
     try:
         yield state, policy, key, size, selection
     finally:
         with GATE:
-            ACTIVE[state.active] -= 1
+            # Release the side the transfer was pinned to, not whatever side is
+            # active now: a switch during the stream must leave the old line's
+            # in-flight count for finish to check.
+            ACTIVE[leased] -= 1
